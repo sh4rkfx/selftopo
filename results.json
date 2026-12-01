@@ -2,22 +2,22 @@
  "schema": 1,
  "run": {
   "repository": "sh4rkfx/selftopo",
-  "commit": "ea50fa04e66d5bfd2dae8de07f12de0e7e68dd87",
-  "subject": "Reports: unambiguous values are entered by themselves (2.21.0) (#149)",
+  "commit": "49bf18d5edc386f80e85c3669ccbefa50bed2048",
+  "subject": "Sync: fibre per day from YAZIO's single entries (2.22.0) (#153)",
   "branch": "main",
   "event": "push",
-  "run_url": "https://github.com/sh4rkfx/selftopo/actions/runs/45623702219",
+  "run_url": "https://github.com/sh4rkfx/selftopo/actions/runs/46597799847",
   "local_changes": null,
   "python": "3.12.16",
   "pytest": "9.2.0",
   "platform": "Linux",
-  "started": "2026-11-25T13:27:25+00:00",
-  "finished": "2026-11-25T13:27:43+00:00",
-  "wall_s": 18.176
+  "started": "2026-12-01T07:22:45+00:00",
+  "finished": "2026-12-01T07:23:04+00:00",
+  "wall_s": 18.743
  },
  "summary": {
-  "total": 302,
-  "passed": 302,
+  "total": 308,
+  "passed": 308,
   "failed": 0,
   "critical_failed": 0,
   "not_executable": 0,
@@ -26,7 +26,7 @@
   "light": "green",
   "reason": "all_passed",
   "red_share": 0.1,
-  "duration_s": 15.905
+  "duration_s": 16.193
  },
  "groups": {
   "tests/test_analyze.py": {
@@ -136,6 +136,10 @@
   "tests/test_yazio.py": {
    "title": "YAZIO",
    "description": "Parsing the daily summary, token handling and the replace-the-window sync."
+  },
+  "tests/test_yazio_fiber.py": {
+   "title": "Fibre per day from YAZIO's single entries",
+   "description": "The daily summary has no fibre, so it is summed from the day's entries: product amount × fibre per\ngram, recipe portions × fibre per portion, quick entries with their own value. The share of the\nday's kcal with a known fibre value is kept as coverage, so the dashboard can leave out days that\nare not covered well."
   }
  },
  "tests": [
@@ -213,11 +217,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.004486,
-    "call": 0.05644,
-    "teardown": 0.000124
+    "setup": 0.004948,
+    "call": 0.070595,
+    "teardown": 0.00015
    },
-   "duration_s": 0.06105
+   "duration_s": 0.075693
   },
   {
    "id": "tests/test_analyze.py::test_false_alarm_rate_on_pure_noise_stays_near_the_fdr_level",
@@ -267,11 +271,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000205,
-    "call": 2.087571,
-    "teardown": 0.000137
+    "setup": 0.000278,
+    "call": 2.636701,
+    "teardown": 0.000159
    },
-   "duration_s": 2.087913
+   "duration_s": 2.637138
   },
   {
    "id": "tests/test_analyze.py::test_circular_garmin_pairs_are_not_tested",
@@ -335,11 +339,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00022,
-    "call": 0.00186,
-    "teardown": 8.2e-05
+    "setup": 0.000306,
+    "call": 0.002447,
+    "teardown": 0.000128
    },
-   "duration_s": 0.002162
+   "duration_s": 0.002881
   },
   {
    "id": "tests/test_analyze.py::test_output_is_valid_json_without_nan",
@@ -385,11 +389,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000178,
-    "call": 0.052772,
-    "teardown": 0.000125
+    "setup": 0.000246,
+    "call": 0.066204,
+    "teardown": 0.000132
    },
-   "duration_s": 0.053075
+   "duration_s": 0.066582
   },
   {
    "id": "tests/test_analyze.py::test_empty_data_gives_a_note",
@@ -427,11 +431,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000214,
-    "call": 0.000495,
-    "teardown": 8.1e-05
+    "setup": 0.000258,
+    "call": 0.000576,
+    "teardown": 0.000107
    },
-   "duration_s": 0.00079
+   "duration_s": 0.000941
   },
   {
    "id": "tests/test_analyze.py::test_load_daily_reads_all_three_files",
@@ -555,11 +559,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000897,
-    "call": 0.021562,
-    "teardown": 0.000124
+    "setup": 0.00113,
+    "call": 0.02787,
+    "teardown": 0.000128
    },
-   "duration_s": 0.022583
+   "duration_s": 0.029128
   },
   {
    "id": "tests/test_analyze.py::test_nutrition_is_tested_against_the_following_night_and_next_training_day",
@@ -636,11 +640,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000204,
-    "call": 0.002242,
-    "teardown": 0.000104
+    "setup": 0.000276,
+    "call": 0.003015,
+    "teardown": 0.000109
    },
-   "duration_s": 0.00255
+   "duration_s": 0.0034
   },
   {
    "id": "tests/test_analyze.py::test_incomplete_and_unlogged_food_days_stay_empty",
@@ -708,11 +712,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000519,
-    "call": 0.007913,
-    "teardown": 0.000102
+    "setup": 0.000601,
+    "call": 0.010563,
+    "teardown": 0.000139
    },
-   "duration_s": 0.008534
+   "duration_s": 0.011303
   },
   {
    "id": "tests/test_autosync.py::test_starts_after_eight_when_nothing_ran_today[2026-11-23T07:41-2026-11-24T08:05-True]",
@@ -766,11 +770,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000328,
-    "call": 2.0915,
-    "teardown": 0.000146
+    "setup": 0.000517,
+    "call": 0.17453,
+    "teardown": 0.000177
    },
-   "duration_s": 2.091974
+   "duration_s": 0.175224
   },
   {
    "id": "tests/test_autosync.py::test_starts_after_eight_when_nothing_ran_today[2026-11-23T07:41-2026-11-24T07:55-False]",
@@ -824,11 +828,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000327,
-    "call": 0.025389,
-    "teardown": 0.000141
+    "setup": 0.000472,
+    "call": 0.02864,
+    "teardown": 0.000147
    },
-   "duration_s": 0.025857
+   "duration_s": 0.029259
   },
   {
    "id": "tests/test_autosync.py::test_starts_after_eight_when_nothing_ran_today[2026-11-24T00:10-2026-11-24T10:20-False]",
@@ -882,11 +886,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000371,
-    "call": 0.02434,
-    "teardown": 0.000143
+    "setup": 0.000466,
+    "call": 0.028897,
+    "teardown": 0.000162
    },
-   "duration_s": 0.024854
+   "duration_s": 0.029525
   },
   {
    "id": "tests/test_autosync.py::test_starts_after_eight_when_nothing_ran_today[2026-11-20T07:41-2026-11-24T21:00-True]",
@@ -940,11 +944,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000364,
-    "call": 0.025026,
-    "teardown": 0.000141
+    "setup": 0.000481,
+    "call": 0.029388,
+    "teardown": 0.000194
    },
-   "duration_s": 0.025531
+   "duration_s": 0.030063
   },
   {
    "id": "tests/test_autosync.py::test_at_most_once_in_three_hours",
@@ -995,11 +999,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000254,
-    "call": 0.053318,
-    "teardown": 0.00012
+    "setup": 0.000295,
+    "call": 0.059054,
+    "teardown": 0.000137
    },
-   "duration_s": 0.053692
+   "duration_s": 0.059486
   },
   {
    "id": "tests/test_autosync.py::test_switched_off_or_paused_without_permission",
@@ -1063,11 +1067,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000259,
-    "call": 0.071417,
-    "teardown": 0.000117
+    "setup": 0.000293,
+    "call": 0.091439,
+    "teardown": 0.000156
    },
-   "duration_s": 0.071793
+   "duration_s": 0.091888
   },
   {
    "id": "tests/test_autosync.py::test_no_sync_status_no_automatic_sync",
@@ -1105,11 +1109,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000239,
-    "call": 0.026409,
-    "teardown": 0.000154
+    "setup": 0.000311,
+    "call": 0.028576,
+    "teardown": 0.000146
    },
-   "duration_s": 0.026802
+   "duration_s": 0.029033
   },
   {
    "id": "tests/test_bloodpressure.py::test_parse_finds_readings_anywhere_and_drops_notes",
@@ -1167,11 +1171,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000275,
-    "call": 0.001755,
-    "teardown": 8.5e-05
+    "setup": 0.000363,
+    "call": 0.00228,
+    "teardown": 0.000115
    },
-   "duration_s": 0.002115
+   "duration_s": 0.002758
   },
   {
    "id": "tests/test_bloodpressure.py::test_sync_replaces_the_window_in_chunks",
@@ -1234,11 +1238,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000552,
-    "call": 0.001459,
-    "teardown": 0.000123
+    "setup": 0.000659,
+    "call": 0.001839,
+    "teardown": 0.000119
    },
-   "duration_s": 0.002134
+   "duration_s": 0.002617
   },
   {
    "id": "tests/test_climbs.py::test_one_row_per_boulder_with_the_rest_that_follows",
@@ -1319,11 +1323,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000194,
-    "call": 0.002057,
-    "teardown": 8.7e-05
+    "setup": 0.000287,
+    "call": 0.002557,
+    "teardown": 0.000102
    },
-   "duration_s": 0.002338
+   "duration_s": 0.002946
   },
   {
    "id": "tests/test_climbs.py::test_rest_before_the_first_boulder_and_other_split_types_are_ignored",
@@ -1374,11 +1378,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000195,
-    "call": 0.000442,
-    "teardown": 7.4e-05
+    "setup": 0.000265,
+    "call": 0.000607,
+    "teardown": 9.7e-05
    },
-   "duration_s": 0.000711
+   "duration_s": 0.000969
   },
   {
    "id": "tests/test_climbs.py::test_session_summary_with_self_evaluation",
@@ -1424,11 +1428,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000171,
-    "call": 0.000519,
-    "teardown": 7.5e-05
+    "setup": 0.000223,
+    "call": 0.000724,
+    "teardown": 9.7e-05
    },
-   "duration_s": 0.000765
+   "duration_s": 0.001044
   },
   {
    "id": "tests/test_climbs.py::test_missing_self_evaluation_stays_empty",
@@ -1489,11 +1493,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000153,
-    "call": 0.000597,
-    "teardown": 0.000103
+    "setup": 0.000221,
+    "call": 0.00081,
+    "teardown": 0.0001
    },
-   "duration_s": 0.000853
+   "duration_s": 0.001131
   },
   {
    "id": "tests/test_climbs.py::test_sync_fetches_new_and_recent_sessions_and_keeps_older_ones",
@@ -1586,11 +1590,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000473,
-    "call": 0.002522,
-    "teardown": 9.7e-05
+    "setup": 0.000637,
+    "call": 0.003421,
+    "teardown": 0.000124
    },
-   "duration_s": 0.003092
+   "duration_s": 0.004182
   },
   {
    "id": "tests/test_climbs.py::test_failed_request_keeps_the_stored_session",
@@ -1636,11 +1640,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000429,
-    "call": 0.001155,
-    "teardown": 0.000122
+    "setup": 0.00061,
+    "call": 0.001496,
+    "teardown": 0.000129
    },
-   "duration_s": 0.001706
+   "duration_s": 0.002235
   },
   {
    "id": "tests/test_config.py::test_load_settings_missing_and_broken",
@@ -1717,11 +1721,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000409,
-    "call": 0.00128,
-    "teardown": 8.3e-05
+    "setup": 0.000614,
+    "call": 0.00162,
+    "teardown": 0.000109
    },
-   "duration_s": 0.001772
+   "duration_s": 0.002343
   },
   {
    "id": "tests/test_config.py::test_load_settings_reads_object",
@@ -1759,11 +1763,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000386,
-    "call": 0.000417,
-    "teardown": 8e-05
+    "setup": 0.000564,
+    "call": 0.000516,
+    "teardown": 0.000108
    },
-   "duration_s": 0.000883
+   "duration_s": 0.001188
   },
   {
    "id": "tests/test_config.py::test_timezone_environment_beats_settings_and_default_is_utc",
@@ -1831,11 +1835,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000151,
-    "call": 0.005677,
-    "teardown": 8.3e-05
+    "setup": 0.000223,
+    "call": 0.005703,
+    "teardown": 0.000101
    },
-   "duration_s": 0.005911
+   "duration_s": 0.006027
   },
   {
    "id": "tests/test_config.py::test_unknown_timezone_falls_back_with_a_problem",
@@ -1886,11 +1890,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000169,
-    "call": 0.001031,
-    "teardown": 7.8e-05
+    "setup": 0.000229,
+    "call": 0.001318,
+    "teardown": 9.9e-05
    },
-   "duration_s": 0.001278
+   "duration_s": 0.001646
   },
   {
    "id": "tests/test_config.py::test_grip_exercises_from_settings_or_defaults",
@@ -1971,11 +1975,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000164,
-    "call": 0.000748,
-    "teardown": 7.7e-05
+    "setup": 0.000224,
+    "call": 0.001036,
+    "teardown": 0.000117
    },
-   "duration_s": 0.000989
+   "duration_s": 0.001377
   },
   {
    "id": "tests/test_dashboard.py::test_dictionary_is_valid_and_has_no_empty_entries",
@@ -2039,11 +2043,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000182,
-    "call": 0.003725,
-    "teardown": 8.1e-05
+    "setup": 0.000286,
+    "call": 0.004518,
+    "teardown": 0.0001
    },
-   "duration_s": 0.003988
+   "duration_s": 0.004904
   },
   {
    "id": "tests/test_dashboard.py::test_every_translated_literal_has_an_english_entry",
@@ -2098,11 +2102,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000161,
-    "call": 0.013815,
-    "teardown": 8.9e-05
+    "setup": 0.000225,
+    "call": 0.016613,
+    "teardown": 0.000101
    },
-   "duration_s": 0.014065
+   "duration_s": 0.016939
   },
   {
    "id": "tests/test_dashboard.py::test_placeholders_match",
@@ -2153,11 +2157,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000207,
-    "call": 0.004838,
-    "teardown": 8.3e-05
+    "setup": 0.000253,
+    "call": 0.006177,
+    "teardown": 0.0001
    },
-   "duration_s": 0.005128
+   "duration_s": 0.00653
   },
   {
    "id": "tests/test_dashboard.py::test_service_worker_has_a_version",
@@ -2179,9 +2183,9 @@
      "expr": "re.search(r'const VERSION = \"\\d+\";', sw)",
      "ok": true,
      "op": "truthy",
-     "left": "<re.Match object; span=(440, 461), match='const VERSION = \"31\";'>",
+     "left": "<re.Match object; span=(440, 461), match='const VERSION = \"32\";'>",
      "right": null,
-     "detail": "where <re.Match object; span=(440, 461), match='const VERSION = \"31\";'> = <function search>('const VERSION = \"\\\\d+\";', '// Service worker of the selftopo dashboard: makes it installable and opens it offline.\\n//\\n// App files in this fol...it open.navigate(url).catch(() => {});\\n      return;\\n    }\\n    await self.clients.openWindow(url);\\n  })());\\n});\\n')\nwhere <function search> = re.search"
+     "detail": "where <re.Match object; span=(440, 461), match='const VERSION = \"32\";'> = <function search>('const VERSION = \"\\\\d+\";', '// Service worker of the selftopo dashboard: makes it installable and opens it offline.\\n//\\n// App files in this fol...it open.navigate(url).catch(() => {});\\n      return;\\n    }\\n    await self.clients.openWindow(url);\\n  })());\\n});\\n')\nwhere <function search> = re.search"
     }
    ],
    "planned": [
@@ -2195,11 +2199,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000167,
-    "call": 0.000385,
-    "teardown": 7.6e-05
+    "setup": 0.000229,
+    "call": 0.000487,
+    "teardown": 0.000102
    },
-   "duration_s": 0.000628
+   "duration_s": 0.000818
   },
   {
    "id": "tests/test_energy.py::test_reference_uses_complete_plausible_days",
@@ -2278,11 +2282,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000449,
-    "call": 0.087612,
-    "teardown": 0.000147
+    "setup": 0.000625,
+    "call": 0.0587,
+    "teardown": 0.000139
    },
-   "duration_s": 0.088208
+   "duration_s": 0.059464
   },
   {
    "id": "tests/test_energy.py::test_few_reference_days_warn",
@@ -2357,11 +2361,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000644,
-    "call": 0.037931,
-    "teardown": 0.000119
+    "setup": 0.000643,
+    "call": 0.043678,
+    "teardown": 0.000151
    },
-   "duration_s": 0.038694
+   "duration_s": 0.044472
   },
   {
    "id": "tests/test_energy.py::test_factor_and_override",
@@ -2453,11 +2457,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000508,
-    "call": 0.069196,
-    "teardown": 0.000119
+    "setup": 0.000645,
+    "call": 0.083049,
+    "teardown": 0.000147
    },
-   "duration_s": 0.069823
+   "duration_s": 0.083841
   },
   {
    "id": "tests/test_energy.py::test_invalid_energy_settings_mean_off[settings0-1]",
@@ -2550,11 +2554,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000304,
-    "call": 0.030007,
-    "teardown": 0.000125
+    "setup": 0.000423,
+    "call": 0.035742,
+    "teardown": 0.000142
    },
-   "duration_s": 0.030436
+   "duration_s": 0.036307
   },
   {
    "id": "tests/test_energy.py::test_invalid_energy_settings_mean_off[settings1-1]",
@@ -2647,11 +2651,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00032,
-    "call": 0.031044,
-    "teardown": 0.000133
+    "setup": 0.000379,
+    "call": 0.037888,
+    "teardown": 0.000135
    },
-   "duration_s": 0.031497
+   "duration_s": 0.038402
   },
   {
    "id": "tests/test_energy.py::test_invalid_energy_settings_mean_off[settings2-1]",
@@ -2744,11 +2748,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000319,
-    "call": 0.030737,
-    "teardown": 0.000121
+    "setup": 0.000359,
+    "call": 0.036853,
+    "teardown": 0.000136
    },
-   "duration_s": 0.031177
+   "duration_s": 0.037348
   },
   {
    "id": "tests/test_energy.py::test_invalid_energy_settings_mean_off[settings3-0]",
@@ -2841,11 +2845,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000279,
-    "call": 0.030247,
-    "teardown": 0.000132
+    "setup": 0.000368,
+    "call": 0.037358,
+    "teardown": 0.000174
    },
-   "duration_s": 0.030658
+   "duration_s": 0.0379
   },
   {
    "id": "tests/test_energy.py::test_modes_factor_absolute_and_today_prorated",
@@ -2947,11 +2951,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000524,
-    "call": 0.07777,
-    "teardown": 0.000131
+    "setup": 0.000714,
+    "call": 0.090239,
+    "teardown": 0.000153
    },
-   "duration_s": 0.078425
+   "duration_s": 0.091106
   },
   {
    "id": "tests/test_energy.py::test_validity_periods_and_only_confirmed",
@@ -3032,11 +3036,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000513,
-    "call": 0.041516,
-    "teardown": 0.000126
+    "setup": 0.000625,
+    "call": 0.051334,
+    "teardown": 0.000153
    },
-   "duration_s": 0.042155
+   "duration_s": 0.052112
   },
   {
    "id": "tests/test_energy.py::test_measured_rmr_replaces_garmin_resting",
@@ -3142,11 +3146,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000536,
-    "call": 0.039402,
-    "teardown": 0.000128
+    "setup": 0.00069,
+    "call": 0.04943,
+    "teardown": 0.000185
    },
-   "duration_s": 0.040066
+   "duration_s": 0.050305
   },
   {
    "id": "tests/test_energy.py::test_all_off_output_unchanged",
@@ -3232,11 +3236,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000541,
-    "call": 0.128213,
-    "teardown": 0.000162
+    "setup": 0.000632,
+    "call": 0.157169,
+    "teardown": 0.000148
    },
-   "duration_s": 0.128916
+   "duration_s": 0.157949
   },
   {
    "id": "tests/test_energy.py::test_python_and_dashboard_agree",
@@ -3947,11 +3951,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000582,
-    "call": 0.999554,
-    "teardown": 0.000137
+    "setup": 0.000716,
+    "call": 1.257399,
+    "teardown": 0.000174
    },
-   "duration_s": 1.000273
+   "duration_s": 1.258289
   },
   {
    "id": "tests/test_energy.py::test_tef_macro_example",
@@ -4020,11 +4024,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000581,
-    "call": 0.045603,
-    "teardown": 0.000131
+    "setup": 0.000663,
+    "call": 0.058559,
+    "teardown": 0.000152
    },
-   "duration_s": 0.046315
+   "duration_s": 0.059374
   },
   {
    "id": "tests/test_energy.py::test_tef_low_high",
@@ -4103,11 +4107,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000541,
-    "call": 0.090351,
-    "teardown": 0.000113
+    "setup": 0.000625,
+    "call": 0.115613,
+    "teardown": 0.000171
    },
-   "duration_s": 0.091005
+   "duration_s": 0.116409
   },
   {
    "id": "tests/test_energy.py::test_tef_flat",
@@ -4169,11 +4173,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000503,
-    "call": 0.088479,
-    "teardown": 0.000122
+    "setup": 0.000695,
+    "call": 0.114972,
+    "teardown": 0.000176
    },
-   "duration_s": 0.089104
+   "duration_s": 0.115843
   },
   {
    "id": "tests/test_energy.py::test_missing_day_fallback_marked",
@@ -4268,11 +4272,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000492,
-    "call": 0.049107,
-    "teardown": 0.000119
+    "setup": 0.000629,
+    "call": 0.065438,
+    "teardown": 0.000147
    },
-   "duration_s": 0.049718
+   "duration_s": 0.066214
   },
   {
    "id": "tests/test_energy.py::test_alcohol_when_available",
@@ -4317,11 +4321,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000508,
-    "call": 0.045527,
-    "teardown": 0.000127
+    "setup": 0.000649,
+    "call": 0.057209,
+    "teardown": 0.00015
    },
-   "duration_s": 0.046162
+   "duration_s": 0.058008
   },
   {
    "id": "tests/test_energy.py::test_tef_today_uses_intake_so_far",
@@ -4372,11 +4376,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00056,
-    "call": 0.043557,
-    "teardown": 0.000129
+    "setup": 0.000633,
+    "call": 0.053859,
+    "teardown": 0.000147
    },
-   "duration_s": 0.044246
+   "duration_s": 0.054639
   },
   {
    "id": "tests/test_energy.py::test_tef_is_added_exactly_once",
@@ -4444,11 +4448,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000543,
-    "call": 0.091486,
-    "teardown": 0.000123
+    "setup": 0.000649,
+    "call": 0.115054,
+    "teardown": 0.000145
    },
-   "duration_s": 0.092152
+   "duration_s": 0.115848
   },
   {
    "id": "tests/test_energy.py::test_tef_never_added_to_adaptive_tdee",
@@ -4497,11 +4501,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000258,
-    "call": 0.040369,
-    "teardown": 0.000121
+    "setup": 0.000289,
+    "call": 0.045669,
+    "teardown": 0.000183
    },
-   "duration_s": 0.040748
+   "duration_s": 0.046141
   },
   {
    "id": "tests/test_energy.py::test_total_is_component_sum",
@@ -4574,11 +4578,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000535,
-    "call": 0.082835,
-    "teardown": 0.000123
+    "setup": 0.000644,
+    "call": 0.103405,
+    "teardown": 0.000144
    },
-   "duration_s": 0.083493
+   "duration_s": 0.104193
   },
   {
    "id": "tests/test_energy.py::test_range_root_sum_square",
@@ -4661,11 +4665,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000508,
-    "call": 0.08574,
-    "teardown": 0.000121
+    "setup": 0.000642,
+    "call": 0.10577,
+    "teardown": 0.000141
    },
-   "duration_s": 0.086369
+   "duration_s": 0.106553
   },
   {
    "id": "tests/test_energy.py::test_balance_uses_corrected_total",
@@ -4729,11 +4733,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000528,
-    "call": 0.050595,
-    "teardown": 0.000129
+    "setup": 0.000652,
+    "call": 0.0655,
+    "teardown": 0.000147
    },
-   "duration_s": 0.051252
+   "duration_s": 0.066299
   },
   {
    "id": "tests/test_energy.py::test_adaptive_tdee_smoothing_and_window",
@@ -4792,11 +4796,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00022,
-    "call": 0.090337,
-    "teardown": 0.000173
+    "setup": 0.000282,
+    "call": 0.107018,
+    "teardown": 0.000146
    },
-   "duration_s": 0.09073
+   "duration_s": 0.107446
   },
   {
    "id": "tests/test_energy.py::test_coverage_threshold",
@@ -4870,11 +4874,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000236,
-    "call": 0.096241,
-    "teardown": 0.000147
+    "setup": 0.00029,
+    "call": 0.112939,
+    "teardown": 0.000142
    },
-   "duration_s": 0.096624
+   "duration_s": 0.113371
   },
   {
    "id": "tests/test_energy.py::test_difference_kcal_and_percent",
@@ -4947,11 +4951,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000237,
-    "call": 0.33188,
-    "teardown": 0.000121
+    "setup": 0.000286,
+    "call": 0.113888,
+    "teardown": 0.000141
    },
-   "duration_s": 0.332238
+   "duration_s": 0.114315
   },
   {
    "id": "tests/test_energy.py::test_hint_over_ten_percent_never_automatic",
@@ -5092,11 +5096,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000255,
-    "call": 0.148124,
-    "teardown": 0.000114
+    "setup": 0.000327,
+    "call": 0.174028,
+    "teardown": 0.000137
    },
-   "duration_s": 0.148493
+   "duration_s": 0.174492
   },
   {
    "id": "tests/test_energy.py::test_adaptive_compares_the_logged_days",
@@ -5138,11 +5142,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000222,
-    "call": 0.030783,
-    "teardown": 0.000104
+    "setup": 0.000318,
+    "call": 0.036943,
+    "teardown": 0.000128
    },
-   "duration_s": 0.031109
+   "duration_s": 0.037389
   },
   {
    "id": "tests/test_energy.py::test_adaptive_uses_the_weighed_interval",
@@ -5180,11 +5184,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000216,
-    "call": 0.032536,
-    "teardown": 0.000107
+    "setup": 0.000274,
+    "call": 0.039373,
+    "teardown": 0.000123
    },
-   "duration_s": 0.032859
+   "duration_s": 0.03977
   },
   {
    "id": "tests/test_energy.py::test_adaptive_waits_for_a_window_after_the_correction",
@@ -5254,11 +5258,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000213,
-    "call": 0.047288,
-    "teardown": 0.000136
+    "setup": 0.000268,
+    "call": 0.056595,
+    "teardown": 0.000129
    },
-   "duration_s": 0.047637
+   "duration_s": 0.056992
   },
   {
    "id": "tests/test_energy.py::test_adaptive_needs_three_weighins_at_each_end",
@@ -5307,11 +5311,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000225,
-    "call": 0.034795,
-    "teardown": 0.000115
+    "setup": 0.000273,
+    "call": 0.038794,
+    "teardown": 0.00012
    },
-   "duration_s": 0.035135
+   "duration_s": 0.039187
   },
   {
    "id": "tests/test_energy.py::test_adaptive_hint_needs_a_28_day_weight_span",
@@ -5357,11 +5361,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000228,
-    "call": 0.031097,
-    "teardown": 0.000115
+    "setup": 0.000263,
+    "call": 0.038154,
+    "teardown": 0.000199
    },
-   "duration_s": 0.03144
+   "duration_s": 0.038616
   },
   {
    "id": "tests/test_energy.py::test_newest_measurement_bounds_the_check_without_a_factor",
@@ -5399,11 +5403,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000228,
-    "call": 0.024986,
-    "teardown": 0.000133
+    "setup": 0.000477,
+    "call": 0.032801,
+    "teardown": 0.000128
    },
-   "duration_s": 0.025347
+   "duration_s": 0.033406
   },
   {
    "id": "tests/test_energy.py::test_adaptive_sample_needs_garmin_days_too",
@@ -5452,11 +5456,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00023,
-    "call": 0.031183,
-    "teardown": 0.000106
+    "setup": 0.000273,
+    "call": 0.038875,
+    "teardown": 0.000137
    },
-   "duration_s": 0.031519
+   "duration_s": 0.039285
   },
   {
    "id": "tests/test_energy.py::test_adaptive_stays_fast_with_a_long_sparse_history",
@@ -5469,7 +5473,7 @@
    "inputs": [
     {
      "name": "ms",
-     "value": "173"
+     "value": "44"
     }
    ],
    "checks": [
@@ -5478,7 +5482,7 @@
      "expr": "ms < 1000",
      "ok": true,
      "op": "<",
-     "left": "173",
+     "left": "44",
      "right": "1000",
      "detail": null
     }
@@ -5494,11 +5498,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000232,
-    "call": 0.34558,
-    "teardown": 0.000123
+    "setup": 0.000281,
+    "call": 0.082065,
+    "teardown": 0.00015
    },
-   "duration_s": 0.345935
+   "duration_s": 0.082496
   },
   {
    "id": "tests/test_energy.py::test_adaptive_sample_needs_both_garmin_columns",
@@ -5547,11 +5551,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000229,
-    "call": 0.032848,
-    "teardown": 0.000117
+    "setup": 0.000315,
+    "call": 0.038203,
+    "teardown": 0.000135
    },
-   "duration_s": 0.033194
+   "duration_s": 0.038653
   },
   {
    "id": "tests/test_energy_dashboard.py::test_settings_show_factor_and_basis",
@@ -5657,11 +5661,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000267,
-    "call": 0.210101,
-    "teardown": 0.000121
+    "setup": 0.000333,
+    "call": 0.257049,
+    "teardown": 0.000155
    },
-   "duration_s": 0.210489
+   "duration_s": 0.257537
   },
   {
    "id": "tests/test_energy_dashboard.py::test_settings_form_has_the_energy_fields",
@@ -5784,11 +5788,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000254,
-    "call": 0.051318,
-    "teardown": 0.000113
+    "setup": 0.000293,
+    "call": 0.062128,
+    "teardown": 0.000132
    },
-   "duration_s": 0.051685
+   "duration_s": 0.062553
   },
   {
    "id": "tests/test_energy_dashboard.py::test_a_changed_measurement_rebuilds_the_expenditure",
@@ -5846,11 +5850,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000241,
-    "call": 0.098065,
-    "teardown": 0.000117
+    "setup": 0.000275,
+    "call": 0.113482,
+    "teardown": 0.000144
    },
-   "duration_s": 0.098423
+   "duration_s": 0.113901
   },
   {
    "id": "tests/test_energy_dashboard.py::test_macro_suggested_with_measurement",
@@ -5990,11 +5994,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000229,
-    "call": 0.148416,
-    "teardown": 0.000112
+    "setup": 0.000339,
+    "call": 0.173304,
+    "teardown": 0.000148
    },
-   "duration_s": 0.148757
+   "duration_s": 0.173791
   },
   {
    "id": "tests/test_energy_dashboard.py::test_breakdown_text",
@@ -6062,11 +6066,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000244,
-    "call": 0.085268,
-    "teardown": 0.000116
+    "setup": 0.000293,
+    "call": 0.105029,
+    "teardown": 0.000139
    },
-   "duration_s": 0.085628
+   "duration_s": 0.105461
   },
   {
    "id": "tests/test_energy_dashboard.py::test_chart_marks_correction_start",
@@ -6172,11 +6176,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000268,
-    "call": 0.228794,
-    "teardown": 0.000124
+    "setup": 0.000315,
+    "call": 0.275895,
+    "teardown": 0.000139
    },
-   "duration_s": 0.229186
+   "duration_s": 0.276349
   },
   {
    "id": "tests/test_energy_dashboard.py::test_breakdown_leaves_out_unfinished_days",
@@ -6244,11 +6248,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000234,
-    "call": 0.051943,
-    "teardown": 0.000116
+    "setup": 0.000302,
+    "call": 0.061341,
+    "teardown": 0.000137
    },
-   "duration_s": 0.052293
+   "duration_s": 0.06178
   },
   {
    "id": "tests/test_energy_dashboard.py::test_correction_is_named_only_where_it_applies",
@@ -6286,11 +6290,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000236,
-    "call": 0.118029,
-    "teardown": 0.000119
+    "setup": 0.00034,
+    "call": 0.150124,
+    "teardown": 0.00014
    },
-   "duration_s": 0.118384
+   "duration_s": 0.150604
   },
   {
    "id": "tests/test_energy_dashboard.py::test_adaptive_line_in_chart",
@@ -6407,11 +6411,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000258,
-    "call": 0.258742,
-    "teardown": 0.000156
+    "setup": 0.000369,
+    "call": 0.309942,
+    "teardown": 0.000152
    },
-   "duration_s": 0.259156
+   "duration_s": 0.310463
   },
   {
    "id": "tests/test_fitness.py::test_endpoints_are_parsed_per_day",
@@ -6500,11 +6504,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000308,
-    "call": 0.001978,
-    "teardown": 7.9e-05
+    "setup": 0.000363,
+    "call": 0.002526,
+    "teardown": 0.000111
    },
-   "duration_s": 0.002365
+   "duration_s": 0.003
   },
   {
    "id": "tests/test_fitness.py::test_status_of_the_primary_device",
@@ -6576,11 +6580,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000187,
-    "call": 0.00071,
-    "teardown": 6.8e-05
+    "setup": 0.000229,
+    "call": 0.000961,
+    "teardown": 0.000107
    },
-   "duration_s": 0.000965
+   "duration_s": 0.001297
   },
   {
    "id": "tests/test_fitness.py::test_sync_replaces_the_window_and_writes_today",
@@ -6669,11 +6673,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000502,
-    "call": 0.001871,
-    "teardown": 8.5e-05
+    "setup": 0.000669,
+    "call": 0.002468,
+    "teardown": 0.000121
    },
-   "duration_s": 0.002458
+   "duration_s": 0.003258
   },
   {
    "id": "tests/test_lifestyle.py::test_parse_yes_no_amount_and_unanswered",
@@ -6751,11 +6755,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000237,
-    "call": 0.002035,
-    "teardown": 7.5e-05
+    "setup": 0.000282,
+    "call": 0.002666,
+    "teardown": 0.000101
    },
-   "duration_s": 0.002347
+   "duration_s": 0.003049
   },
   {
    "id": "tests/test_lifestyle.py::test_sync_skips_stored_days_and_keeps_them_on_failure",
@@ -6818,11 +6822,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00044,
-    "call": 0.001388,
-    "teardown": 0.000206
+    "setup": 0.000597,
+    "call": 0.00179,
+    "teardown": 0.000241
    },
-   "duration_s": 0.002034
+   "duration_s": 0.002628
   },
   {
    "id": "tests/test_lifestyle.py::test_sync_stops_when_nothing_is_set_up",
@@ -6893,11 +6897,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000407,
-    "call": 0.001854,
-    "teardown": 8.1e-05
+    "setup": 0.000575,
+    "call": 0.002374,
+    "teardown": 0.000116
    },
-   "duration_s": 0.002342
+   "duration_s": 0.003065
   },
   {
    "id": "tests/test_lifestyle.py::test_sync_remembers_empty_days_before_first_use",
@@ -6965,11 +6969,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000403,
-    "call": 0.002006,
-    "teardown": 8.4e-05
+    "setup": 0.000546,
+    "call": 0.002624,
+    "teardown": 0.00011
    },
-   "duration_s": 0.002493
+   "duration_s": 0.00328
   },
   {
    "id": "tests/test_lifestyle.py::test_sync_without_library_support_does_nothing",
@@ -7002,11 +7006,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000365,
-    "call": 0.00031,
-    "teardown": 7.7e-05
+    "setup": 0.000553,
+    "call": 0.000457,
+    "teardown": 0.000105
    },
-   "duration_s": 0.000752
+   "duration_s": 0.001115
   },
   {
    "id": "tests/test_measurements.py::test_unreadable_rows_are_counted_not_shown",
@@ -7051,11 +7055,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00022,
-    "call": 0.031379,
-    "teardown": 0.000114
+    "setup": 0.000275,
+    "call": 0.034924,
+    "teardown": 0.000195
    },
-   "duration_s": 0.031713
+   "duration_s": 0.035394
   },
   {
    "id": "tests/test_measurements.py::test_decimal_comma_and_reference_range",
@@ -7101,11 +7105,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000226,
-    "call": 0.025719,
-    "teardown": 0.000101
+    "setup": 0.000281,
+    "call": 0.031972,
+    "teardown": 0.000133
    },
-   "duration_s": 0.026046
+   "duration_s": 0.032386
   },
   {
    "id": "tests/test_measurements.py::test_reference_states",
@@ -7143,11 +7147,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000216,
-    "call": 0.099412,
-    "teardown": 0.00012
+    "setup": 0.000283,
+    "call": 0.12461,
+    "teardown": 0.000151
    },
-   "duration_s": 0.099748
+   "duration_s": 0.125044
   },
   {
    "id": "tests/test_measurements.py::test_card_shows_newest_per_measure_with_rer_and_without_proposals",
@@ -7185,11 +7189,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000258,
-    "call": 0.120428,
-    "teardown": 0.000118
+    "setup": 0.000291,
+    "call": 0.047855,
+    "teardown": 0.000182
    },
-   "duration_s": 0.120804
+   "duration_s": 0.048328
   },
   {
    "id": "tests/test_measurements.py::test_numbers_in_german_or_english_notation",
@@ -7227,11 +7231,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000234,
-    "call": 0.029468,
-    "teardown": 0.000127
+    "setup": 0.000286,
+    "call": 0.035462,
+    "teardown": 0.000151
    },
-   "duration_s": 0.029829
+   "duration_s": 0.035899
   },
   {
    "id": "tests/test_measurements.py::test_rmr_with_rer_becomes_two_rows",
@@ -7244,7 +7248,7 @@
    "inputs": [
     {
      "name": "rows",
-     "value": "[{'date': '2026-11-23',\n  'source': 'Kalorimetrie',\n  'file': '',\n  'status': 'confirmed',\n  'id': '2026-11-23-rmr_kcal-gni7',\n  'kind': 'rmr_kcal',\n  'name': '',\n  'value': '2455',\n  'unit': 'kcal/d',\n  'ref_low': '',\n  'ref_high': '',\n  'note': '',\n  'range95_low': '',\n  'range95_high': '',\n  'range99_low': '',\n  'range99_high': ''},\n {'date': '2026-11-23',\n  'source': 'Kalorimetrie',\n  'file': '',\n  'status': 'confirmed',\n  'id': '2026-11-23-rer-bnvi',\n  'kind': 'rer',\n  'name': '',\n  'value': '0.77',\n  'unit': '',\n  'ref_low': '',\n  'ref_high': '',\n  'note': ''}]"
+     "value": "[{'date': '2026-11-23',\n  'source': 'Kalorimetrie',\n  'file': '',\n  'status': 'confirmed',\n  'id': '2026-11-23-rmr_kcal-eu80',\n  'kind': 'rmr_kcal',\n  'name': '',\n  'value': '2455',\n  'unit': 'kcal/d',\n  'ref_low': '',\n  'ref_high': '',\n  'note': '',\n  'range95_low': '',\n  'range95_high': '',\n  'range99_low': '',\n  'range99_high': ''},\n {'date': '2026-11-23',\n  'source': 'Kalorimetrie',\n  'file': '',\n  'status': 'confirmed',\n  'id': '2026-11-23-rer-kipk',\n  'kind': 'rer',\n  'name': '',\n  'value': '0.77',\n  'unit': '',\n  'ref_low': '',\n  'ref_high': '',\n  'note': ''}]"
     }
    ],
    "checks": [
@@ -7269,11 +7273,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000222,
-    "call": 0.028527,
-    "teardown": 0.000107
+    "setup": 0.000278,
+    "call": 0.041936,
+    "teardown": 0.000163
    },
-   "duration_s": 0.028856
+   "duration_s": 0.042377
   },
   {
    "id": "tests/test_measurements.py::test_out_of_range_future_and_missing_fields_are_explained",
@@ -7319,8 +7323,8 @@
      "expr": "set(blood) == {\"name\", \"unit\", \"ref\"}",
      "ok": true,
      "op": "==",
-     "left": "{'unit', 'name', 'ref'}",
-     "right": "{'unit', 'name', 'ref'}",
+     "left": "{'ref', 'unit', 'name'}",
+     "right": "{'ref', 'unit', 'name'}",
      "detail": null
     },
     {
@@ -7352,11 +7356,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000212,
-    "call": 0.099161,
-    "teardown": 0.000146
+    "setup": 0.000616,
+    "call": 0.139241,
+    "teardown": 0.00014
    },
-   "duration_s": 0.099519
+   "duration_s": 0.139997
   },
   {
    "id": "tests/test_measurements.py::test_change_replaces_by_id_and_csv_is_sorted_and_quoted",
@@ -7394,11 +7398,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000226,
-    "call": 0.028219,
-    "teardown": 0.000105
+    "setup": 0.000283,
+    "call": 0.03404,
+    "teardown": 0.000125
    },
-   "duration_s": 0.02855
+   "duration_s": 0.034448
   },
   {
    "id": "tests/test_measurements.py::test_lab_report_lines_with_reference_ranges",
@@ -7449,11 +7453,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000216,
-    "call": 0.037922,
-    "teardown": 9.9e-05
+    "setup": 0.000319,
+    "call": 0.048302,
+    "teardown": 0.000139
    },
-   "duration_s": 0.038237
+   "duration_s": 0.04876
   },
   {
    "id": "tests/test_measurements.py::test_metabolic_test_finds_measured_rmr_and_rer_not_the_formula",
@@ -7504,11 +7508,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000206,
-    "call": 0.038158,
-    "teardown": 0.000104
+    "setup": 0.000282,
+    "call": 0.047066,
+    "teardown": 0.000136
    },
-   "duration_s": 0.038468
+   "duration_s": 0.047484
   },
   {
    "id": "tests/test_measurements.py::test_formula_and_predicted_lines_are_never_measurements",
@@ -7563,11 +7567,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000215,
-    "call": 0.076125,
-    "teardown": 0.000142
+    "setup": 0.000281,
+    "call": 0.084217,
+    "teardown": 0.000147
    },
-   "duration_s": 0.076482
+   "duration_s": 0.084645
   },
   {
    "id": "tests/test_measurements.py::test_cpet_takes_relative_vo2max_only",
@@ -7605,11 +7609,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000231,
-    "call": 0.035751,
-    "teardown": 0.000106
+    "setup": 0.000298,
+    "call": 0.042166,
+    "teardown": 0.000177
    },
-   "duration_s": 0.036088
+   "duration_s": 0.042641
   },
   {
    "id": "tests/test_measurements.py::test_dexa_report",
@@ -7647,11 +7651,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000218,
-    "call": 0.035638,
-    "teardown": 0.000105
+    "setup": 0.000279,
+    "call": 0.043541,
+    "teardown": 0.000125
    },
-   "duration_s": 0.035961
+   "duration_s": 0.043945
   },
   {
    "id": "tests/test_measurements.py::test_slash_dates_only_when_unambiguous[Collection date: 11/23/2026\\nRMR 2.455 kcal/day-2026-11-23-False]",
@@ -7714,11 +7718,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000338,
-    "call": 0.035581,
-    "teardown": 0.000125
+    "setup": 0.000456,
+    "call": 0.043727,
+    "teardown": 0.000176
    },
-   "duration_s": 0.036044
+   "duration_s": 0.044359
   },
   {
    "id": "tests/test_measurements.py::test_slash_dates_only_when_unambiguous[Date of test: 23/11/2026\\nRMR 2.455 kcal/day-2026-11-23-False]",
@@ -7781,11 +7785,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000301,
-    "call": 0.035736,
-    "teardown": 0.000121
+    "setup": 0.000436,
+    "call": 0.044477,
+    "teardown": 0.000144
    },
-   "duration_s": 0.036158
+   "duration_s": 0.045057
   },
   {
    "id": "tests/test_measurements.py::test_slash_dates_only_when_unambiguous[Date: 11/10/2026\\nRMR 2.455 kcal/day-None-True]",
@@ -7848,11 +7852,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000341,
-    "call": 0.035646,
-    "teardown": 0.000141
+    "setup": 0.000462,
+    "call": 0.042994,
+    "teardown": 0.000154
    },
-   "duration_s": 0.036128
+   "duration_s": 0.04361
   },
   {
    "id": "tests/test_measurements.py::test_thousands_separators_follow_the_report",
@@ -7924,11 +7928,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000215,
-    "call": 0.104208,
-    "teardown": 0.000125
+    "setup": 0.000302,
+    "call": 0.132723,
+    "teardown": 0.000141
    },
-   "duration_s": 0.104548
+   "duration_s": 0.133166
   },
   {
    "id": "tests/test_measurements.py::test_birth_date_is_never_the_report_date",
@@ -7983,11 +7987,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000235,
-    "call": 0.072484,
-    "teardown": 0.000123
+    "setup": 0.000278,
+    "call": 0.085646,
+    "teardown": 0.000141
    },
-   "duration_s": 0.072842
+   "duration_s": 0.086065
   },
   {
    "id": "tests/test_measurements.py::test_bounds_and_dates_are_no_values",
@@ -8042,11 +8046,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000228,
-    "call": 0.071434,
-    "teardown": 0.000117
+    "setup": 0.000335,
+    "call": 0.084653,
+    "teardown": 0.000139
    },
-   "duration_s": 0.071779
+   "duration_s": 0.085127
   },
   {
    "id": "tests/test_measurements.py::test_nothing_found_and_no_future_date",
@@ -8084,11 +8088,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000223,
-    "call": 0.036628,
-    "teardown": 0.000108
+    "setup": 0.000286,
+    "call": 0.042194,
+    "teardown": 0.00012
    },
-   "duration_s": 0.036959
+   "duration_s": 0.0426
   },
   {
    "id": "tests/test_measurements.py::test_proposals_are_grouped_by_file_and_confirmed_unchanged",
@@ -8143,11 +8147,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000221,
-    "call": 0.031957,
-    "teardown": 0.000106
+    "setup": 0.000264,
+    "call": 0.040824,
+    "teardown": 0.000123
    },
-   "duration_s": 0.032284
+   "duration_s": 0.041211
   },
   {
    "id": "tests/test_measurements.py::test_rmr_range_columns_are_optional",
@@ -8164,7 +8168,7 @@
     },
     {
      "name": "row",
-     "value": "{'date': '2026-11-23',\n 'source': '',\n 'file': '',\n 'status': 'confirmed',\n 'id': '2026-11-23-rmr_kcal-fzbv',\n 'kind': 'rmr_kcal',\n 'name': '',\n 'value': '2390',\n 'unit': 'kcal/d',\n 'ref_low': '',\n 'ref_high': '',\n 'note': '',\n 'range95_low': '2110',\n 'range95_high': '2670',\n 'range99_low': '2020',\n 'range99_high': '2760'}"
+     "value": "{'date': '2026-11-23',\n 'source': '',\n 'file': '',\n 'status': 'confirmed',\n 'id': '2026-11-23-rmr_kcal-nytu',\n 'kind': 'rmr_kcal',\n 'name': '',\n 'value': '2390',\n 'unit': 'kcal/d',\n 'ref_low': '',\n 'ref_high': '',\n 'note': '',\n 'range95_low': '2110',\n 'range95_high': '2670',\n 'range99_low': '2020',\n 'range99_high': '2760'}"
     },
     {
      "name": "half",
@@ -8242,11 +8246,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000209,
-    "call": 0.147891,
-    "teardown": 0.000125
+    "setup": 0.000307,
+    "call": 0.178526,
+    "teardown": 0.000145
    },
-   "duration_s": 0.148225
+   "duration_s": 0.178978
   },
   {
    "id": "tests/test_navigation.py::test_reload_starts_at_the_overview",
@@ -8288,11 +8292,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000261,
-    "call": 0.028099,
-    "teardown": 9.7e-05
+    "setup": 0.000333,
+    "call": 0.03238,
+    "teardown": 0.000139
    },
-   "duration_s": 0.028457
+   "duration_s": 0.032852
   },
   {
    "id": "tests/test_navigation.py::test_reload_without_area_starts_at_the_top",
@@ -8334,11 +8338,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000246,
-    "call": 0.024992,
-    "teardown": 9.5e-05
+    "setup": 0.000347,
+    "call": 0.030845,
+    "teardown": 0.000137
    },
-   "duration_s": 0.025333
+   "duration_s": 0.031329
   },
   {
    "id": "tests/test_navigation.py::test_link_to_an_area_still_opens_it",
@@ -8380,11 +8384,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000208,
-    "call": 0.025692,
-    "teardown": 0.000112
+    "setup": 0.000283,
+    "call": 0.029126,
+    "teardown": 0.000129
    },
-   "duration_s": 0.026012
+   "duration_s": 0.029538
   },
   {
    "id": "tests/test_navigation.py::test_unknown_area_opens_the_overview",
@@ -8426,11 +8430,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000257,
-    "call": 0.025622,
-    "teardown": 0.000107
+    "setup": 0.000281,
+    "call": 0.029916,
+    "teardown": 0.000147
    },
-   "duration_s": 0.025986
+   "duration_s": 0.030344
   },
   {
    "id": "tests/test_navigation.py::test_scroll_restoration_is_switched_off",
@@ -8448,7 +8452,7 @@
      "ok": true,
      "op": "in",
      "left": "'history.scrollRestoration = \"manual\"'",
-     "right": "('<script>\\n'\n '(() => {\\n'\n '  \"use strict\";\\n'\n '\\n'\n '  // ------------------------------------------------------------------ language\\n'\n '\\n'\n '  // German is the source text everywhere. In English, T() looks the German text up in the\\n'\n '  // dictionary of the script block i18n-en; a missing entry stays German and is listed in\\n'\n '  // window.selftopoI18nMissing, which the tests check. Placeholders: T(\"{0} Tage\", [n]).\\n'\n '  // (Not t: that name is the time variable throughout this script.)\\n'\n '  const LANG_KEY = \"selftopo.lang\";\\n'\n '  function pickLanguage() {\\n'\n '    const asked = new URLSearchParams(location.search).get(\"lang\");\\n'\n '    if (asked === \"de\" || asked === \"en\") return asked;\\n'\n '    try {\\n'\n '      const saved = localStorage.getItem(LANG_KEY);\\n'\n '      if (saved === \"de\" || saved === \"en\") return saved;\\n'\n '    } catch { /* storage unavailable */ }\\n'\n '    const first = (navigator.languages && navigator.languages[0]) || navigator.language || '\n '\"de\";\\n'\n '    return /^de\\\\b/i.test(first) ? \"de\" : \"en\";\\n'\n '  }\\n'\n '  const LANG = pickLanguage();\\n'\n '  const LOCALE = LANG === \"de\" ? \"de-DE\" : \"en-GB\";\\n'\n '  const DATE_LOCALE = LANG === \"de\" ? \"de-AT\" : \"en-GB\";\\n'\n '  // Semantic version of this dashboard, the same as selftopo.__version__ and the newest '\n 'entry in\\n'\n '  // CHANGELOG.md (tests/test_versions.py keeps the three equal)\\n'\n '  const APP_VERSION = \"2.21.0\";\\n'\n '  // Day and month: \"24.11.\" in German; in English \"24 Nov\", be … (+456617)",
+     "right": "('<script>\\n'\n '(() => {\\n'\n '  \"use strict\";\\n'\n '\\n'\n '  // ------------------------------------------------------------------ language\\n'\n '\\n'\n '  // German is the source text everywhere. In English, T() looks the German text up in the\\n'\n '  // dictionary of the script block i18n-en; a missing entry stays German and is listed in\\n'\n '  // window.selftopoI18nMissing, which the tests check. Placeholders: T(\"{0} Tage\", [n]).\\n'\n '  // (Not t: that name is the time variable throughout this script.)\\n'\n '  const LANG_KEY = \"selftopo.lang\";\\n'\n '  function pickLanguage() {\\n'\n '    const asked = new URLSearchParams(location.search).get(\"lang\");\\n'\n '    if (asked === \"de\" || asked === \"en\") return asked;\\n'\n '    try {\\n'\n '      const saved = localStorage.getItem(LANG_KEY);\\n'\n '      if (saved === \"de\" || saved === \"en\") return saved;\\n'\n '    } catch { /* storage unavailable */ }\\n'\n '    const first = (navigator.languages && navigator.languages[0]) || navigator.language || '\n '\"de\";\\n'\n '    return /^de\\\\b/i.test(first) ? \"de\" : \"en\";\\n'\n '  }\\n'\n '  const LANG = pickLanguage();\\n'\n '  const LOCALE = LANG === \"de\" ? \"de-DE\" : \"en-GB\";\\n'\n '  const DATE_LOCALE = LANG === \"de\" ? \"de-AT\" : \"en-GB\";\\n'\n '  // Semantic version of this dashboard, the same as selftopo.__version__ and the newest '\n 'entry in\\n'\n '  // CHANGELOG.md (tests/test_versions.py keeps the three equal)\\n'\n '  const APP_VERSION = \"2.22.0\";\\n'\n '  // Day and month: \"24.11.\" in German; in English \"24 Nov\", be … (+456617)",
      "detail": null
     }
    ],
@@ -8463,11 +8467,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000148,
-    "call": 0.02158,
-    "teardown": 9.7e-05
+    "setup": 0.000181,
+    "call": 0.028546,
+    "teardown": 0.000142
    },
-   "duration_s": 0.021825
+   "duration_s": 0.028869
   },
   {
    "id": "tests/test_overview.py::test_weight_tile_follows_bmi_classes[None-]",
@@ -8513,11 +8517,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000305,
-    "call": 0.026842,
-    "teardown": 0.000112
+    "setup": 0.000435,
+    "call": 0.034338,
+    "teardown": 0.000149
    },
-   "duration_s": 0.027259
+   "duration_s": 0.034922
   },
   {
    "id": "tests/test_overview.py::test_weight_tile_follows_bmi_classes[17.9-crit]",
@@ -8563,11 +8567,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000311,
-    "call": 0.023798,
-    "teardown": 0.000105
+    "setup": 0.000435,
+    "call": 0.030282,
+    "teardown": 0.000137
    },
-   "duration_s": 0.024214
+   "duration_s": 0.030854
   },
   {
    "id": "tests/test_overview.py::test_weight_tile_follows_bmi_classes[18.5-good]",
@@ -8613,11 +8617,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000269,
-    "call": 0.023888,
-    "teardown": 0.000108
+    "setup": 0.000358,
+    "call": 0.028754,
+    "teardown": 0.000145
    },
-   "duration_s": 0.024265
+   "duration_s": 0.029257
   },
   {
    "id": "tests/test_overview.py::test_weight_tile_follows_bmi_classes[24.9-good]",
@@ -8663,11 +8667,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000277,
-    "call": 0.024232,
-    "teardown": 0.0001
+    "setup": 0.000386,
+    "call": 0.028472,
+    "teardown": 0.000144
    },
-   "duration_s": 0.024609
+   "duration_s": 0.029002
   },
   {
    "id": "tests/test_overview.py::test_weight_tile_follows_bmi_classes[25.0-warn]",
@@ -8713,11 +8717,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000296,
-    "call": 0.02458,
-    "teardown": 0.000117
+    "setup": 0.000387,
+    "call": 0.031295,
+    "teardown": 0.000133
    },
-   "duration_s": 0.024993
+   "duration_s": 0.031815
   },
   {
    "id": "tests/test_overview.py::test_weight_tile_follows_bmi_classes[29.9-warn]",
@@ -8763,11 +8767,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00028,
-    "call": 0.024326,
-    "teardown": 0.000116
+    "setup": 0.000398,
+    "call": 0.029578,
+    "teardown": 0.000128
    },
-   "duration_s": 0.024722
+   "duration_s": 0.030104
   },
   {
    "id": "tests/test_overview.py::test_weight_tile_follows_bmi_classes[30.0-crit]",
@@ -8813,11 +8817,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000288,
-    "call": 0.023032,
-    "teardown": 0.000111
+    "setup": 0.000364,
+    "call": 0.028052,
+    "teardown": 0.000157
    },
-   "duration_s": 0.023431
+   "duration_s": 0.028573
   },
   {
    "id": "tests/test_overview.py::test_weight_tile_follows_bmi_classes[34.2-crit]",
@@ -8863,11 +8867,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000283,
-    "call": 0.024958,
-    "teardown": 0.000108
+    "setup": 0.000366,
+    "call": 0.03134,
+    "teardown": 0.000145
    },
-   "duration_s": 0.025349
+   "duration_s": 0.031851
   },
   {
    "id": "tests/test_overview.py::test_calorie_tile_follows_the_energy_balance[None-]",
@@ -8913,11 +8917,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000312,
-    "call": 0.024495,
-    "teardown": 0.000114
+    "setup": 0.000376,
+    "call": 0.028839,
+    "teardown": 0.000178
    },
-   "duration_s": 0.024921
+   "duration_s": 0.029393
   },
   {
    "id": "tests/test_overview.py::test_calorie_tile_follows_the_energy_balance[-335-good]",
@@ -8963,11 +8967,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000304,
-    "call": 0.023511,
-    "teardown": 0.000115
+    "setup": 0.000384,
+    "call": 0.02977,
+    "teardown": 0.000153
    },
-   "duration_s": 0.02393
+   "duration_s": 0.030307
   },
   {
    "id": "tests/test_overview.py::test_calorie_tile_follows_the_energy_balance[-1-good]",
@@ -9013,11 +9017,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000277,
-    "call": 0.026439,
-    "teardown": 0.000133
+    "setup": 0.000435,
+    "call": 0.030133,
+    "teardown": 0.00015
    },
-   "duration_s": 0.026849
+   "duration_s": 0.030718
   },
   {
    "id": "tests/test_overview.py::test_calorie_tile_follows_the_energy_balance[0-]",
@@ -9063,11 +9067,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000315,
-    "call": 0.025074,
-    "teardown": 0.000133
+    "setup": 0.000389,
+    "call": 0.029833,
+    "teardown": 0.000146
    },
-   "duration_s": 0.025522
+   "duration_s": 0.030368
   },
   {
    "id": "tests/test_overview.py::test_calorie_tile_follows_the_energy_balance[1-crit]",
@@ -9113,11 +9117,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000289,
-    "call": 0.028403,
-    "teardown": 0.000138
+    "setup": 0.000433,
+    "call": 0.02927,
+    "teardown": 0.000153
    },
-   "duration_s": 0.02883
+   "duration_s": 0.029856
   },
   {
    "id": "tests/test_overview.py::test_calorie_tile_follows_the_energy_balance[420-crit]",
@@ -9163,11 +9167,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000311,
-    "call": 0.026445,
-    "teardown": 0.000148
+    "setup": 0.000398,
+    "call": 0.029658,
+    "teardown": 0.00014
    },
-   "duration_s": 0.026904
+   "duration_s": 0.030196
   },
   {
    "id": "tests/test_overview.py::test_summary_counts_states_in_order_and_skips_zero",
@@ -9218,11 +9222,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000288,
-    "call": 0.052154,
-    "teardown": 0.00013
+    "setup": 0.000304,
+    "call": 0.057256,
+    "teardown": 0.000145
    },
-   "duration_s": 0.052572
+   "duration_s": 0.057705
   },
   {
    "id": "tests/test_overview.py::test_tiles_without_a_value_are_not_counted_as_neutral",
@@ -9260,11 +9264,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000275,
-    "call": 0.025341,
-    "teardown": 0.00012
+    "setup": 0.000343,
+    "call": 0.029091,
+    "teardown": 0.000122
    },
-   "duration_s": 0.025736
+   "duration_s": 0.029556
   },
   {
    "id": "tests/test_overview.py::test_every_state_has_an_icon_and_a_word",
@@ -9295,7 +9299,7 @@
      "expr": "{\"check\", \"mid\", \"alert\"} <= icons",
      "ok": true,
      "op": "<=",
-     "left": "{'check', 'mid', 'alert'}",
+     "left": "{'alert', 'mid', 'check'}",
      "right": "{'aktivitaeten', 'alert', 'balance', 'bars', 'bolt', 'calendar', 'check', 'chevron', 'clock',\n 'cloud', 'daten', 'down', 'drop', 'egg', 'empfehlungen', 'erholung', 'ernaehrung', 'fitness',\n 'flame', 'flat', 'gear', 'hand', 'heart', 'hold', 'info', 'install', 'koerper', 'kraft',\n 'layers', 'list', 'mid', 'pie', 'pulse', 'pyramid', 'refresh', 'schlaf', 'slider', 'sport',\n 'steps', 'table', 'target', 'trend', 'ueberblick', 'up', 'wall', 'zusammenhaenge'}",
      "detail": null
     }
@@ -9315,11 +9319,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000269,
-    "call": 0.027127,
-    "teardown": 0.000124
+    "setup": 0.000313,
+    "call": 0.031148,
+    "teardown": 0.000126
    },
-   "duration_s": 0.02752
+   "duration_s": 0.031587
   },
   {
    "id": "tests/test_overview.py::test_one_week_is_the_first_range",
@@ -9370,11 +9374,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000268,
-    "call": 0.026517,
-    "teardown": 0.000126
+    "setup": 0.000302,
+    "call": 0.030337,
+    "teardown": 0.000122
    },
-   "duration_s": 0.026911
+   "duration_s": 0.030761
   },
   {
    "id": "tests/test_overview.py::test_week_axis_has_a_tick_per_day",
@@ -9429,11 +9433,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000251,
-    "call": 0.076363,
-    "teardown": 0.000152
+    "setup": 0.00035,
+    "call": 0.090598,
+    "teardown": 0.000153
    },
-   "duration_s": 0.076766
+   "duration_s": 0.091101
   },
   {
    "id": "tests/test_overview.py::test_state_colours_are_readable_in_light_and_dark",
@@ -9484,11 +9488,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000235,
-    "call": 0.001068,
-    "teardown": 7.7e-05
+    "setup": 0.000295,
+    "call": 0.001388,
+    "teardown": 0.000108
    },
-   "duration_s": 0.00138
+   "duration_s": 0.001791
   },
   {
    "id": "tests/test_overview.py::test_fonts_of_design_d_are_loaded",
@@ -9526,11 +9530,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00021,
-    "call": 0.000334,
-    "teardown": 6.6e-05
+    "setup": 0.000247,
+    "call": 0.000494,
+    "teardown": 9.9e-05
    },
-   "duration_s": 0.00061
+   "duration_s": 0.00084
   },
   {
    "id": "tests/test_overview.py::test_english_dates_name_the_month",
@@ -9581,11 +9585,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000153,
-    "call": 0.086554,
-    "teardown": 0.000121
+    "setup": 0.000225,
+    "call": 0.09467,
+    "teardown": 0.000151
    },
-   "duration_s": 0.086828
+   "duration_s": 0.095046
   },
   {
    "id": "tests/test_parsers.py::test_body_composition_keeps_first_weigh_in_and_converts_grams",
@@ -9649,11 +9653,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000321,
-    "call": 0.001306,
-    "teardown": 7.6e-05
+    "setup": 0.000334,
+    "call": 0.001608,
+    "teardown": 0.000102
    },
-   "duration_s": 0.001703
+   "duration_s": 0.002044
   },
   {
    "id": "tests/test_parsers.py::test_sleep_times_are_local_across_daylight_saving",
@@ -9725,11 +9729,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000207,
-    "call": 0.00048,
-    "teardown": 6.7e-05
+    "setup": 0.000234,
+    "call": 0.000698,
+    "teardown": 9.8e-05
    },
-   "duration_s": 0.000754
+   "duration_s": 0.00103
   },
   {
    "id": "tests/test_parsers.py::test_missing_payloads_give_empty_values",
@@ -9793,11 +9797,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000196,
-    "call": 0.000345,
-    "teardown": 6.3e-05
+    "setup": 0.000262,
+    "call": 0.00048,
+    "teardown": 9.4e-05
    },
-   "duration_s": 0.000604
+   "duration_s": 0.000836
   },
   {
    "id": "tests/test_parsers.py::test_negative_stress_means_not_enough_data",
@@ -9835,11 +9839,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000143,
-    "call": 0.000197,
-    "teardown": 6.1e-05
+    "setup": 0.00022,
+    "call": 0.000245,
+    "teardown": 9.1e-05
    },
-   "duration_s": 0.000401
+   "duration_s": 0.000556
   },
   {
    "id": "tests/test_parsers.py::test_readiness_prefers_the_morning_value",
@@ -9877,11 +9881,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000138,
-    "call": 0.000364,
-    "teardown": 6.3e-05
+    "setup": 0.000252,
+    "call": 0.000497,
+    "teardown": 9.3e-05
    },
-   "duration_s": 0.000565
+   "duration_s": 0.000842
   },
   {
    "id": "tests/test_parsers.py::test_activity_units",
@@ -9958,11 +9962,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00015,
-    "call": 0.000854,
-    "teardown": 6.7e-05
+    "setup": 0.000222,
+    "call": 0.001229,
+    "teardown": 9.7e-05
    },
-   "duration_s": 0.001071
+   "duration_s": 0.001548
   },
   {
    "id": "tests/test_parsers.py::test_activity_without_distance_has_empty_distance",
@@ -10000,11 +10004,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000153,
-    "call": 0.000213,
-    "teardown": 6e-05
+    "setup": 0.000258,
+    "call": 0.000305,
+    "teardown": 9.4e-05
    },
-   "duration_s": 0.000426
+   "duration_s": 0.000657
   },
   {
    "id": "tests/test_parsers.py::test_hevy_dates_use_local_time",
@@ -10046,11 +10050,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000161,
-    "call": 0.000316,
-    "teardown": 6.1e-05
+    "setup": 0.000263,
+    "call": 0.000439,
+    "teardown": 9.3e-05
    },
-   "duration_s": 0.000538
+   "duration_s": 0.000795
   },
   {
    "id": "tests/test_parsers.py::test_ci_password_login_stores_tokens",
@@ -10109,11 +10113,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000476,
-    "call": 0.000775,
-    "teardown": 0.000102
+    "setup": 0.000637,
+    "call": 0.001031,
+    "teardown": 0.000115
    },
-   "duration_s": 0.001353
+   "duration_s": 0.001783
   },
   {
    "id": "tests/test_parsers.py::test_ci_password_login_with_mfa_explains_the_local_way",
@@ -10167,11 +10171,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000379,
-    "call": 0.000534,
-    "teardown": 7.9e-05
+    "setup": 0.000541,
+    "call": 0.000694,
+    "teardown": 0.000114
    },
-   "duration_s": 0.000992
+   "duration_s": 0.001349
   },
   {
    "id": "tests/test_parsers.py::test_ci_password_login_refused",
@@ -10212,11 +10216,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000394,
-    "call": 0.000239,
-    "teardown": 7.6e-05
+    "setup": 0.000593,
+    "call": 0.000282,
+    "teardown": 0.00011
    },
-   "duration_s": 0.000709
+   "duration_s": 0.000985
   },
   {
    "id": "tests/test_parsers.py::test_ci_without_tokens_or_password_names_both_ways",
@@ -10270,11 +10274,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00036,
-    "call": 0.000528,
-    "teardown": 7.8e-05
+    "setup": 0.000558,
+    "call": 0.000681,
+    "teardown": 0.000121
    },
-   "duration_s": 0.000966
+   "duration_s": 0.00136
   },
   {
    "id": "tests/test_push.py::test_keys_have_the_formats_the_browser_and_pywebpush_need",
@@ -10287,7 +10291,7 @@
    "inputs": [
     {
      "name": "public",
-     "value": "'BBW6UUt7xuDS…'"
+     "value": "'BMDXwdRmZD4L…'"
     },
     {
      "name": "private",
@@ -10318,7 +10322,7 @@
      "op": "==",
      "left": "32",
      "right": "32",
-     "detail": "where 32 = len(b'qF\\xf5k\\x9a\\r^1\\xc2@R\\x12\\x97\\txwStE\\xe1#\\xf2\\xfduH\\xf8\\x1b\\xdb\\xf2\\xb6p\\x90')\nwhere b'qF\\xf5k\\x9a\\r^1\\xc2@R\\x12\\x97\\txwStE\\xe1#\\xf2\\xfduH\\xf8\\x1b\\xdb\\xf2\\xb6p\\x90' = _unb64('cUb1a5oNXjHCQFISlwl4d1N0ReEj8v11SPgb2_K2cJA')"
+     "detail": "where 32 = len(b\"\\xf8\\x8er=\\n\\xad\\x97o\\xb9A\\xd6\\x88\\xa0'F\\x89\\x1d\\xc1OK2\\x0ep\\xdb\\r$\\r\\x82\\xdf\\x1dQ\\xbf\")\nwhere b\"\\xf8\\x8er=\\n\\xad\\x97o\\xb9A\\xd6\\x88\\xa0'F\\x89\\x1d\\xc1OK2\\x0ep\\xdb\\r$\\r\\x82\\xdf\\x1dQ\\xbf\" = _unb64('-I5yPQqtl2-5QdaIoCdGiR3BT0syDnDbDSQNgt8dUb8')"
     },
     {
      "line": 46,
@@ -10326,7 +10330,7 @@
      "ok": true,
      "op": "not in",
      "left": "'='",
-     "right": "'BBW6UUt7xuDSmP3fcd3sX7ILSZqgiCp1fDjURzGqZqIHc6Ll-JJoXwNNe8UT3F7PrITrFiCLOYAOKSoWAg3YaOMcUb1a5oNXjHCQFISlwl4d1N0ReEj8v11SPgb2_K2cJA'",
+     "right": "'BMDXwdRmZD4LNVslq5K8q4VdG0y9Xzfjk9uutt78AMkcr4CjaM9eL-G0CYBJc6zp9bLUcoqS3bPfyDyl58ad5oI-I5yPQqtl2-5QdaIoCdGiR3BT0syDnDbDSQNgt8dUb8'",
      "detail": null
     },
     {
@@ -10336,7 +10340,7 @@
      "op": "is not",
      "left": "<cryptography.hazmat.bindings._rust.openssl.ec.ECPublicKey object>",
      "right": "None",
-     "detail": "where <cryptography.hazmat.bindings._rust.openssl.ec.ECPublicKey object> = <py_vapid.Vapid02 object>.public_key\nwhere <py_vapid.Vapid02 object> = from_raw(b'cUb1a5oNXjHCQFISlwl4d1N0ReEj8v11SPgb2_K2cJA')\nwhere from_raw = <class 'py_vapid.Vapid02'>.from_raw\nwhere <built-in method encode of str object> = 'cUb1a5oNXjHCQFISlwl4d1N0ReEj8v11SPgb2_K2cJA'.encode"
+     "detail": "where <cryptography.hazmat.bindings._rust.openssl.ec.ECPublicKey object> = <py_vapid.Vapid02 object>.public_key\nwhere <py_vapid.Vapid02 object> = from_raw(b'-I5yPQqtl2-5QdaIoCdGiR3BT0syDnDbDSQNgt8dUb8')\nwhere from_raw = <class 'py_vapid.Vapid02'>.from_raw\nwhere <built-in method encode of str object> = '-I5yPQqtl2-5QdaIoCdGiR3BT0syDnDbDSQNgt8dUb8'.encode"
     }
    ],
    "planned": [
@@ -10362,11 +10366,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000211,
-    "call": 0.016747,
-    "teardown": 8.6e-05
+    "setup": 0.000311,
+    "call": 0.021299,
+    "teardown": 0.000126
    },
-   "duration_s": 0.017044
+   "duration_s": 0.021736
   },
   {
    "id": "tests/test_push.py::test_message_texts_in_german_and_english",
@@ -10443,11 +10447,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.0002,
-    "call": 0.000937,
-    "teardown": 6.9e-05
+    "setup": 0.000293,
+    "call": 0.0013,
+    "teardown": 9.8e-05
    },
-   "duration_s": 0.001206
+   "duration_s": 0.001691
   },
   {
    "id": "tests/test_push.py::test_numbers_dates_and_lists_are_formatted_per_language",
@@ -10498,11 +10502,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000157,
-    "call": 0.000485,
-    "teardown": 6.7e-05
+    "setup": 0.000252,
+    "call": 0.00069,
+    "teardown": 0.000116
    },
-   "duration_s": 0.000709
+   "duration_s": 0.001058
   },
   {
    "id": "tests/test_push.py::test_no_message_without_a_today_card_for_today",
@@ -10553,11 +10557,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000149,
-    "call": 0.00043,
-    "teardown": 6.3e-05
+    "setup": 0.000223,
+    "call": 0.000622,
+    "teardown": 9.6e-05
    },
-   "duration_s": 0.000642
+   "duration_s": 0.000941
   },
   {
    "id": "tests/test_push.py::test_incomplete_subscriptions_are_skipped",
@@ -10615,11 +10619,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000151,
-    "call": 0.000975,
-    "teardown": 7e-05
+    "setup": 0.00022,
+    "call": 0.001399,
+    "teardown": 9.9e-05
    },
-   "duration_s": 0.001196
+   "duration_s": 0.001718
   },
   {
    "id": "tests/test_push.py::test_expired_subscriptions_are_counted_not_fatal",
@@ -10677,11 +10681,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.188122,
-    "call": 0.001388,
-    "teardown": 0.000106
+    "setup": 0.174661,
+    "call": 0.001655,
+    "teardown": 0.000148
    },
-   "duration_s": 0.189616
+   "duration_s": 0.176464
   },
   {
    "id": "tests/test_push.py::test_run_sends_the_today_card_in_each_devices_language",
@@ -10745,11 +10749,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000638,
-    "call": 0.004198,
-    "teardown": 9.9e-05
+    "setup": 0.000773,
+    "call": 0.005416,
+    "teardown": 0.000126
    },
-   "duration_s": 0.004935
+   "duration_s": 0.006315
   },
   {
    "id": "tests/test_push.py::test_run_sends_nothing_without_secret_card_or_device",
@@ -10826,11 +10830,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000523,
-    "call": 0.004283,
-    "teardown": 0.0001
+    "setup": 0.000667,
+    "call": 0.005294,
+    "teardown": 0.000128
    },
-   "duration_s": 0.004906
+   "duration_s": 0.006089
   },
   {
    "id": "tests/test_push.py::test_run_test_sends_a_test_message_even_without_a_card",
@@ -10881,11 +10885,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000529,
-    "call": 0.003143,
-    "teardown": 9.3e-05
+    "setup": 0.000701,
+    "call": 0.003913,
+    "teardown": 0.00012
    },
-   "duration_s": 0.003765
+   "duration_s": 0.004734
   },
   {
    "id": "tests/test_push.py::test_dashboard_keeps_other_devices_when_saving",
@@ -10927,11 +10931,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000173,
-    "call": 0.029036,
-    "teardown": 0.00012
+    "setup": 0.000238,
+    "call": 0.03079,
+    "teardown": 0.000145
    },
-   "duration_s": 0.029329
+   "duration_s": 0.031173
   },
   {
    "id": "tests/test_push.py::test_every_push_text_has_an_english_translation",
@@ -10969,11 +10973,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000225,
-    "call": 0.001554,
-    "teardown": 8.8e-05
+    "setup": 0.000284,
+    "call": 0.001789,
+    "teardown": 0.000104
    },
-   "duration_s": 0.001867
+   "duration_s": 0.002177
   },
   {
    "id": "tests/test_push.py::test_real_signing_and_encryption_reach_the_push_service",
@@ -11033,9 +11037,9 @@
      "expr": "f\"k={public}\" in headers[\"authorization\"].replace(\" \", \"\")",
      "ok": true,
      "op": "in",
-     "left": "'k=BHZQ_5rGhKUxT3DwHrU5-JosTlJJhdfu_XbFzGPRI0v5Xse7K6cMIB-ZzORleGjKovpqEvnRtgKhY4ClShDmI24'",
-     "right": "'vapidt=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL3dlYi5wdXNoLmFwcGxlLmNvbSIsImV4cCI6MTc5NTY1NjQ1OSwic3ViIjoiaHR0cHM6Ly9zb21lLXVzZXIuZ2l0aHViLmlvIn0.1Uc8hc3v6zTcBKs0R_fk_84kTS5AIZTZ8Eke8qAHh0zMAwA7dqrIIPZKbX9fMsH2rY3MWN6sg6Y8xEzorB2C1Q,k=BHZQ_5rGhKUxT3DwHrU5-JosTlJJhdfu_XbFzGPRI0v5Xse7K6cMIB-ZzORleGjKovpqEvnRtgKhY4ClShDmI24'",
-     "detail": "where 'vapidt=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL3dlYi5wdXNoLmFwcGxlLmNvbSIsImV4cCI6MTc5NTY1NjQ1OSwic...9fMsH2rY3MWN6sg6Y8xEzorB2C1Q,k=BHZQ_5rGhKUxT3DwHrU5-JosTlJJhdfu_XbFzGPRI0v5Xse7K6cMIB-ZzORleGjKovpqEvnRtgKhY4ClShDmI24' = <built-in method replace of str object>(' ', '')\nwhere <built-in method replace of str object> = 'vapid t=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL3dlYi5wdXNoLmFwcGxlLmNvbSIsImV4cCI6MTc5NTY1NjQ1OSwi...9fMsH2rY3MWN6sg6Y8xEzorB2C1Q,k=BHZQ_5rGhKUxT3DwHrU5-JosTlJJhdfu_XbFzGPRI0v5Xse7K6cMIB-ZzORleGjKovpqEvnRtgKhY4ClShDmI24'.replace"
+     "left": "'k=BBsDQEvdy83XZnbZIKJFeGAS7YIdyEFpq-dLqe9RnECXyonAaMEhjsBK3tacmHYrH6XLdFXoECcyRtjL04TAWiA'",
+     "right": "'vapidt=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL3dlYi5wdXNoLmFwcGxlLmNvbSIsImV4cCI6MTc5NjE1Mjk3OSwic3ViIjoiaHR0cHM6Ly9zb21lLXVzZXIuZ2l0aHViLmlvIn0.9jtg1XA-rkh47P4tauADNStmyirA9owVxUgOb-z_eZcD488iIkvDmVdyBsO77uY46bIgelXl9Ec7Cs9xRbHj4w,k=BBsDQEvdy83XZnbZIKJFeGAS7YIdyEFpq-dLqe9RnECXyonAaMEhjsBK3tacmHYrH6XLdFXoECcyRtjL04TAWiA'",
+     "detail": "where 'vapidt=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL3dlYi5wdXNoLmFwcGxlLmNvbSIsImV4cCI6MTc5NjE1Mjk3OSwic...O77uY46bIgelXl9Ec7Cs9xRbHj4w,k=BBsDQEvdy83XZnbZIKJFeGAS7YIdyEFpq-dLqe9RnECXyonAaMEhjsBK3tacmHYrH6XLdFXoECcyRtjL04TAWiA' = <built-in method replace of str object>(' ', '')\nwhere <built-in method replace of str object> = 'vapid t=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL3dlYi5wdXNoLmFwcGxlLmNvbSIsImV4cCI6MTc5NjE1Mjk3OSwi...O77uY46bIgelXl9Ec7Cs9xRbHj4w,k=BBsDQEvdy83XZnbZIKJFeGAS7YIdyEFpq-dLqe9RnECXyonAaMEhjsBK3tacmHYrH6XLdFXoECcyRtjL04TAWiA'.replace"
     },
     {
      "line": 203,
@@ -11043,7 +11047,7 @@
      "ok": true,
      "op": "not in",
      "left": "b'selftopo'",
-     "right": "(b'!\\x8d\"oL\\xdbJP\\xd2R@?3\\xf7\\xa9\\xa7\\x00\\x00\\x10\\x00A\\x04\\xa7\\xa7\\xe6,&\\x08\\xfb >\\r'\n b'\\xed\\xb5\\xd9\\x83\\\\\\xe9\\xd2\\x16\\xbe\\xd3:\\x95\\xe9bF \\x85\\x01q\\x07-\\xaf\\x14C\\xa5\\x1c=_'\n b'jP\\x9e\\xdb\\xe9\\xd5\\x18\\xd4CV\\xbc\\xb6\\xba\\xca,\\xc7\\xbc\\x98\\xfa\\xdek5t\\xdb~\\xc5\\xbc\\x003bm\\x82'\n b\"\\xe9\\xb0v\\x06]HK\\xbd\\x132\\x99y]b>Y\\x87\\xafS6\\xd6u*1\\x8f'\\xd2\\xb6\\xfb\\x02}h\\xa2\\xc0F\\xbd\"\n b'\\x8b\\xee\\x9c\\xa2\\xc2\\xbcR\\xbaG\\xcf>?{\\xb4\\t\\xc5\\\\\\xa3\\xeb\\x15\\xf3\\x1fp\\xd2\\xea\\xd0\\xd25'\n b'\\xf8\\xf2\\xfa\\xe17\\xa8\\xb7\\x8e\\xf4\\xa3\\xf8\\x92C\\xf0\\xe3eu\\x0e\\xed\\xa9\\x8f\\x04\\xdd1'\n b\"\\x13'\\xa7\\xe5\\xe6#\\xe3\\x1a\\xc5w\\xdf\\xbf\\x95:*\\xban\\xcb\\xb1\\x05 q\\xe1W\\x8e\\x9bZ/q\\x85,\\x8f\"\n b'\\x87\\xb5\\x9e\\x10K\\x90\\n)\\x94z\\x9f\\xc6\\x94I<\\x82\\xdcuF')",
+     "right": "(b'\\xe1\\x0eLkJ\\x86\\xe6\\xa5\\x0fi\\xd46\\xb8\\xe3\\xe0\\xe2\\x00\\x00\\x10\\x00A\\x04\\x82\\x9e\\x1d\\x1e\\x88\\n'\n b'`\\xd9$\\xae\\x00o\\x7f\\xb6\\xf0\\xcc\\x9a\\xd6?H\\xa9R\\xff\\xd5\\xab\\x1e\\xc8\\xd0\\xd4\\x82'\n b'\\xf6\\x82\\x07\\x06\\x7f\\xa7r\\\\q\\x07\\xf9H>\\xb4\\x00\\xe5\\x95\\xc5\\xf9kZv}\\x94!\\xde-\\xfb'\n b'\\xa1\\xc3\\xd1\\xbe(\\xe8(\\xea\\xaf\\x8e\\xc9\\xaa#\\xb9\\xe6i\\xa5T\\xa5zr\\xe2\\xe4\\xfa\\xa7\\xb1\\xbeb'\n b'\\xd2\\x8a\\x87\\x17\\x8e/\\xcf!o\"\\xa2\\xb2\\x82M\\xfb\\x03\\x9e\\xed\\xb4)p1\\x1f1\\xf3\\x85\\xe01'\n b'\\xdf\\xe6>\\xf7,(\\xf26\\xb4P\\x0fz\\x97\"\\x96\\xb16i?\\xf2\\xb7\\xdfs\\xfb\\x84\\x19mS)\\xe3g\\xf4'\n b\"\\x00\\x8f\\xa6\\x01\\xf2\\xfa\\xd2ed5\\x12\\nw\\x8a \\x00'i7.%vV\\x1d\\x19(\\x9e\\x83\\xc8\\x17\\xe7\\xfc\"\n b'ekK\\xcc\\x9d\\x99\\x8e\\xabk\\xea\\x98\\xcbf\\r0mB\\xee\\xe0\\xec\\x84\\xf5\\x0b96 ~D\\xe5^\\xcb')",
      "detail": null
     }
    ],
@@ -11074,11 +11078,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000195,
-    "call": 0.003953,
-    "teardown": 9.4e-05
+    "setup": 0.000248,
+    "call": 0.005277,
+    "teardown": 0.000118
    },
-   "duration_s": 0.004242
+   "duration_s": 0.005643
   },
   {
    "id": "tests/test_recommend.py::test_goals_are_read_per_area_and_bad_entries_reported",
@@ -11162,11 +11166,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000233,
-    "call": 0.004802,
-    "teardown": 9.9e-05
+    "setup": 0.000322,
+    "call": 0.005735,
+    "teardown": 0.000134
    },
-   "duration_s": 0.005134
+   "duration_s": 0.006191
   },
   {
    "id": "tests/test_recommend.py::test_without_goals_only_today_and_safety_appear",
@@ -11227,11 +11231,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000537,
-    "call": 0.01924,
-    "teardown": 0.000109
+    "setup": 0.000628,
+    "call": 0.026068,
+    "teardown": 0.000139
    },
-   "duration_s": 0.019886
+   "duration_s": 0.026835
   },
   {
    "id": "tests/test_recommend.py::test_weight_goal_shows_pace_forecast_and_the_missing_deficit",
@@ -11340,11 +11344,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000494,
-    "call": 0.023939,
-    "teardown": 0.000113
+    "setup": 0.00063,
+    "call": 0.036158,
+    "teardown": 0.00016
    },
-   "duration_s": 0.024546
+   "duration_s": 0.036948
   },
   {
    "id": "tests/test_recommend.py::test_weight_rule_never_suggests_more_than_one_percent_a_week",
@@ -11399,11 +11403,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00051,
-    "call": 0.022366,
-    "teardown": 0.000115
+    "setup": 0.000677,
+    "call": 0.03337,
+    "teardown": 0.000168
    },
-   "duration_s": 0.022991
+   "duration_s": 0.034215
   },
   {
    "id": "tests/test_recommend.py::test_no_weight_loss_advice_towards_a_bmi_below_20",
@@ -11435,7 +11439,7 @@
      "op": "not in",
      "left": "'weight-pace'",
      "right": "[]",
-     "detail": "where [] = rules({'schema': 1, 'generated_at': '2026-11-25T13:27:39+00:00', 'as_of': '2026-11-10', 'today': None, ...})"
+     "detail": "where [] = rules({'schema': 1, 'generated_at': '2026-12-01T07:22:59+00:00', 'as_of': '2026-11-10', 'today': None, ...})"
     }
    ],
    "planned": [
@@ -11449,11 +11453,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000483,
-    "call": 0.021434,
-    "teardown": 0.000129
+    "setup": 0.000714,
+    "call": 0.03166,
+    "teardown": 0.000176
    },
-   "duration_s": 0.022046
+   "duration_s": 0.03255
   },
   {
    "id": "tests/test_recommend.py::test_no_weight_loss_advice_without_bmi_or_energy_data",
@@ -11477,7 +11481,7 @@
      "op": "not in",
      "left": "'weight-pace'",
      "right": "[]",
-     "detail": "where [] = rules({'schema': 1, 'generated_at': '2026-11-25T13:27:39+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-11-25T13:27:39+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [], insights={}, has_nutrition=False), goals={'koerper': {'metric': 'weight', 'target': 75, 'by': '2027-01-05'}})"
+     "detail": "where [] = rules({'schema': 1, 'generated_at': '2026-12-01T07:22:59+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-12-01T07:22:59+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [], insights={}, has_nutrition=False), goals={'koerper': {'metric': 'weight', 'target': 75, 'by': '2027-01-05'}})"
     },
     {
      "line": 180,
@@ -11486,7 +11490,7 @@
      "op": "not in",
      "left": "'weight-pace'",
      "right": "[]",
-     "detail": "where [] = rules({'schema': 1, 'generated_at': '2026-11-25T13:27:39+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-11-25T13:27:39+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [], insights={}, has_nutrition=False), goals={'koerper': {'metric': 'weight', 'target': 75, 'by': '2027-01-05'}})"
+     "detail": "where [] = rules({'schema': 1, 'generated_at': '2026-12-01T07:22:59+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-12-01T07:22:59+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [], insights={}, has_nutrition=False), goals={'koerper': {'metric': 'weight', 'target': 75, 'by': '2027-01-05'}})"
     }
    ],
    "planned": [
@@ -11504,11 +11508,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000481,
-    "call": 0.054574,
-    "teardown": 0.000141
+    "setup": 0.000643,
+    "call": 0.078748,
+    "teardown": 0.000197
    },
-   "duration_s": 0.055196
+   "duration_s": 0.079588
   },
   {
    "id": "tests/test_recommend.py::test_calorie_advice_never_goes_below_resting_metabolism",
@@ -11550,11 +11554,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000541,
-    "call": 0.026337,
-    "teardown": 0.000115
+    "setup": 0.000687,
+    "call": 0.037993,
+    "teardown": 0.000154
    },
-   "duration_s": 0.026993
+   "duration_s": 0.038834
   },
   {
    "id": "tests/test_recommend.py::test_floor_uses_corrected_resting",
@@ -11604,11 +11608,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000494,
-    "call": 0.093976,
-    "teardown": 0.000146
+    "setup": 0.000688,
+    "call": 0.138217,
+    "teardown": 0.000175
    },
-   "duration_s": 0.094616
+   "duration_s": 0.13908
   },
   {
    "id": "tests/test_recommend.py::test_today_card_on_low_readiness",
@@ -11672,11 +11676,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000554,
-    "call": 0.017858,
-    "teardown": 0.000114
+    "setup": 0.000689,
+    "call": 0.025216,
+    "teardown": 0.000158
    },
-   "duration_s": 0.018526
+   "duration_s": 0.026063
   },
   {
    "id": "tests/test_recommend.py::test_today_card_says_pause_when_it_looks_like_an_infection",
@@ -11725,11 +11729,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000483,
-    "call": 0.017433,
-    "teardown": 0.000107
+    "setup": 0.000686,
+    "call": 0.024868,
+    "teardown": 0.00016
    },
-   "duration_s": 0.018023
+   "duration_s": 0.025714
   },
   {
    "id": "tests/test_recommend.py::test_no_today_card_on_a_normal_day",
@@ -11771,11 +11775,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000453,
-    "call": 0.016236,
-    "teardown": 0.000117
+    "setup": 0.000678,
+    "call": 0.023327,
+    "teardown": 0.000144
    },
-   "duration_s": 0.016806
+   "duration_s": 0.024149
   },
   {
    "id": "tests/test_recommend.py::test_high_blood_pressure_only_advises_a_check_and_stops_experiments",
@@ -11834,11 +11838,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000477,
-    "call": 0.023459,
-    "teardown": 0.000123
+    "setup": 0.000661,
+    "call": 0.033751,
+    "teardown": 0.000156
    },
-   "duration_s": 0.024059
+   "duration_s": 0.034568
   },
   {
    "id": "tests/test_recommend.py::test_elevated_blood_pressure_suggests_endurance_and_less_salt",
@@ -11883,11 +11887,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000497,
-    "call": 0.024445,
-    "teardown": 0.000135
+    "setup": 0.000641,
+    "call": 0.034207,
+    "teardown": 0.000155
    },
-   "duration_s": 0.025077
+   "duration_s": 0.035003
   },
   {
    "id": "tests/test_recommend.py::test_too_few_blood_pressure_readings_say_nothing",
@@ -11925,11 +11929,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000557,
-    "call": 0.023435,
-    "teardown": 0.000127
+    "setup": 0.000645,
+    "call": 0.033029,
+    "teardown": 0.000141
    },
-   "duration_s": 0.024119
+   "duration_s": 0.033815
   },
   {
    "id": "tests/test_recommend.py::test_short_sleep_and_irregular_weekends",
@@ -11961,7 +11965,7 @@
      "op": "<=",
      "left": "{'sleep-regularity', 'sleep-duration'}",
      "right": "{'sleep-regularity', 'sleep-duration'}",
-     "detail": "where {'sleep-duration', 'sleep-regularity'} = set(['sleep-duration', 'sleep-regularity'])\nwhere ['sleep-duration', 'sleep-regularity'] = rules({'schema': 1, 'generated_at': '2026-11-25T13:27:40+00:00', 'as_of': '2026-11-10', 'today': None, ...})"
+     "detail": "where {'sleep-duration', 'sleep-regularity'} = set(['sleep-duration', 'sleep-regularity'])\nwhere ['sleep-duration', 'sleep-regularity'] = rules({'schema': 1, 'generated_at': '2026-12-01T07:22:59+00:00', 'as_of': '2026-11-10', 'today': None, ...})"
     }
    ],
    "planned": [
@@ -11975,11 +11979,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000506,
-    "call": 0.021749,
-    "teardown": 0.000102
+    "setup": 0.000689,
+    "call": 0.031939,
+    "teardown": 0.000158
    },
-   "duration_s": 0.022357
+   "duration_s": 0.032786
   },
   {
    "id": "tests/test_recommend.py::test_protein_steps_and_weighing",
@@ -12009,9 +12013,9 @@
      "expr": "{\"protein\", \"steps\", \"weighing\"} <= set(rules(result))",
      "ok": true,
      "op": "<=",
-     "left": "{'protein', 'steps', 'weighing'}",
-     "right": "{'protein', 'steps', 'weighing'}",
-     "detail": "where {'protein', 'steps', 'weighing'} = set(['protein', 'steps', 'weighing'])\nwhere ['protein', 'steps', 'weighing'] = rules({'schema': 1, 'generated_at': '2026-11-25T13:27:40+00:00', 'as_of': '2026-11-10', 'today': None, ...})"
+     "left": "{'steps', 'weighing', 'protein'}",
+     "right": "{'weighing', 'steps', 'protein'}",
+     "detail": "where {'protein', 'steps', 'weighing'} = set(['protein', 'steps', 'weighing'])\nwhere ['protein', 'steps', 'weighing'] = rules({'schema': 1, 'generated_at': '2026-12-01T07:22:59+00:00', 'as_of': '2026-11-10', 'today': None, ...})"
     },
     {
      "line": 301,
@@ -12038,11 +12042,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000463,
-    "call": 0.025889,
-    "teardown": 0.000109
+    "setup": 0.000675,
+    "call": 0.037833,
+    "teardown": 0.000154
    },
-   "duration_s": 0.026461
+   "duration_s": 0.038662
   },
   {
    "id": "tests/test_recommend.py::test_few_endurance_sessions_for_a_resting_hr_goal",
@@ -12070,7 +12074,7 @@
      "op": "in",
      "left": "'endurance'",
      "right": "['activity-minutes', 'endurance']",
-     "detail": "where ['activity-minutes', 'endurance'] = rules({'schema': 1, 'generated_at': '2026-11-25T13:27:40+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-11-25T13:27:40+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [], insights={}, has_nutrition=False), goals={'erholung': {'metric': 'resting_hr', 'target': 46}})"
+     "detail": "where ['activity-minutes', 'endurance'] = rules({'schema': 1, 'generated_at': '2026-12-01T07:22:59+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-12-01T07:22:59+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [], insights={}, has_nutrition=False), goals={'erholung': {'metric': 'resting_hr', 'target': 46}})"
     },
     {
      "line": 310,
@@ -12079,7 +12083,7 @@
      "op": "not in",
      "left": "'endurance'",
      "right": "['activity-minutes']",
-     "detail": "where ['activity-minutes'] = rules({'schema': 1, 'generated_at': '2026-11-25T13:27:40+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-11-25T13:27:40+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [], insights={}, has_nutrition=False), goals={'erholung': {'metric': 'resting_hr', 'target': 46}})"
+     "detail": "where ['activity-minutes'] = rules({'schema': 1, 'generated_at': '2026-12-01T07:22:59+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-12-01T07:22:59+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [], insights={}, has_nutrition=False), goals={'erholung': {'metric': 'resting_hr', 'target': 46}})"
     }
    ],
    "planned": [
@@ -12097,11 +12101,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000486,
-    "call": 0.051652,
-    "teardown": 0.000131
+    "setup": 0.000676,
+    "call": 0.075779,
+    "teardown": 0.000177
    },
-   "duration_s": 0.052269
+   "duration_s": 0.076632
   },
   {
    "id": "tests/test_recommend.py::test_training_volume_names_the_muscle_groups_below_ten_sets",
@@ -12143,11 +12147,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000495,
-    "call": 0.036003,
-    "teardown": 0.00015
+    "setup": 0.000694,
+    "call": 0.051803,
+    "teardown": 0.000171
    },
-   "duration_s": 0.036648
+   "duration_s": 0.052668
   },
   {
    "id": "tests/test_recommend.py::test_at_most_three_cards_the_rest_one_level_deeper",
@@ -12217,11 +12221,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000501,
-    "call": 0.023561,
-    "teardown": 0.000116
+    "setup": 0.000697,
+    "call": 0.033808,
+    "teardown": 0.000167
    },
-   "duration_s": 0.024178
+   "duration_s": 0.034672
   },
   {
    "id": "tests/test_recommend.py::test_hidden_recommendations_stay_away_until_their_date",
@@ -12243,9 +12247,9 @@
      "expr": "{\"steps\", \"sleep-duration\"} <= set(rules(build(data, goals=goals)))",
      "ok": true,
      "op": "<=",
-     "left": "{'steps', 'sleep-duration'}",
-     "right": "{'activity-minutes', 'steps', 'sleep-duration'}",
-     "detail": "where {'activity-minutes', 'sleep-duration', 'steps'} = set(['activity-minutes', 'steps', 'sleep-duration'])\nwhere ['activity-minutes', 'steps', 'sleep-duration'] = rules({'schema': 1, 'generated_at': '2026-11-25T13:27:40+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-11-25T13:27:40+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [] … (+150)"
+     "left": "{'sleep-duration', 'steps'}",
+     "right": "{'sleep-duration', 'steps', 'activity-minutes'}",
+     "detail": "where {'activity-minutes', 'sleep-duration', 'steps'} = set(['activity-minutes', 'steps', 'sleep-duration'])\nwhere ['activity-minutes', 'steps', 'sleep-duration'] = rules({'schema': 1, 'generated_at': '2026-12-01T07:23:00+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-12-01T07:23:00+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [] … (+150)"
     },
     {
      "line": 352,
@@ -12254,7 +12258,7 @@
      "op": "falsy",
      "left": "({'sleep-duration', 'steps'} & {'activity-minutes'})",
      "right": null,
-     "detail": "where {'activity-minutes'} = set(['activity-minutes'])\nwhere ['activity-minutes'] = rules({'schema': 1, 'generated_at': '2026-11-25T13:27:40+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-11-25T13:27:40+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [], insights={}, has_nutrition=False), goals={'aktivitaeten': {'metric': 'steps', ' … (+167)"
+     "detail": "where {'activity-minutes'} = set(['activity-minutes'])\nwhere ['activity-minutes'] = rules({'schema': 1, 'generated_at': '2026-12-01T07:23:00+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-12-01T07:23:00+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [], insights={}, has_nutrition=False), goals={'aktivitaeten': {'metric': 'steps', ' … (+167)"
     },
     {
      "line": 354,
@@ -12263,7 +12267,7 @@
      "op": "in",
      "left": "'steps'",
      "right": "['activity-minutes', 'steps', 'sleep-duration']",
-     "detail": "where ['activity-minutes', 'steps', 'sleep-duration'] = rules({'schema': 1, 'generated_at': '2026-11-25T13:27:40+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-11-25T13:27:40+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [], insights={}, has_nutrition=False), goals={'aktivitaeten': {'metric': 'steps', 'target': 10000}, 'schlaf': { … (+100)"
+     "detail": "where ['activity-minutes', 'steps', 'sleep-duration'] = rules({'schema': 1, 'generated_at': '2026-12-01T07:23:00+00:00', 'as_of': '2026-11-10', 'today': None, ...})\nwhere {'schema': 1, 'generated_at': '2026-12-01T07:23:00+00:00', 'as_of': '2026-11-10', 'today': None, ...} = build(Data(today=datetime.date(2026, 11, 10), days=            hrv  resting_hr  ...  expenditure_low  expenditure_high\\n2026-...pty DataFrame\\nColumns: []\\nIndex: [], lifestyle=Empty DataFrame\\nColumns: []\\nIndex: [], insights={}, has_nutrition=False), goals={'aktivitaeten': {'metric': 'steps', 'target': 10000}, 'schlaf': { … (+100)"
     }
    ],
    "planned": [
@@ -12285,11 +12289,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000501,
-    "call": 0.050324,
-    "teardown": 0.00013
+    "setup": 0.000695,
+    "call": 0.075595,
+    "teardown": 0.00018
    },
-   "duration_s": 0.050955
+   "duration_s": 0.07647
   },
   {
    "id": "tests/test_recommend.py::test_alcohol_experiment_when_hrv_is_lower_after_drinking",
@@ -12351,11 +12355,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000538,
-    "call": 0.02796,
-    "teardown": 0.000131
+    "setup": 0.000722,
+    "call": 0.041954,
+    "teardown": 0.000154
    },
-   "duration_s": 0.028629
+   "duration_s": 0.04283
   },
   {
    "id": "tests/test_recommend.py::test_own_data_bedtime_finding_becomes_an_experiment",
@@ -12419,11 +12423,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00055,
-    "call": 0.023447,
-    "teardown": 0.000125
+    "setup": 0.000647,
+    "call": 0.033164,
+    "teardown": 0.000145
    },
-   "duration_s": 0.024122
+   "duration_s": 0.033956
   },
   {
    "id": "tests/test_recommend.py::test_experiment_result_needs_ten_days_per_phase",
@@ -12512,11 +12516,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000496,
-    "call": 0.021723,
-    "teardown": 0.00011
+    "setup": 0.00064,
+    "call": 0.030181,
+    "teardown": 0.000145
    },
-   "duration_s": 0.022329
+   "duration_s": 0.030966
   },
   {
    "id": "tests/test_recommend.py::test_running_experiment_hides_its_card",
@@ -12561,11 +12565,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000484,
-    "call": 0.023221,
-    "teardown": 0.000109
+    "setup": 0.00063,
+    "call": 0.033937,
+    "teardown": 0.000148
    },
-   "duration_s": 0.023814
+   "duration_s": 0.034715
   },
   {
    "id": "tests/test_recommend.py::test_output_is_valid_json_for_the_dashboard",
@@ -12588,7 +12592,7 @@
      "ok": true,
      "op": "not in",
      "left": "'NaN'",
-     "right": "('{\\n'\n '  \"schema\": 1,\\n'\n '  \"generated_at\": \"2026-11-25T13:27:40+00:00\",\\n'\n '  \"as_of\": \"2026-11-10\",\\n'\n '  \"today\": null,\\n'\n '  \"safety\": [],\\n'\n '  \"goals\": [\\n'\n '    {\\n'\n '      \"area\": \"aktivitaeten\",\\n'\n '      \"metric\": \"steps\",\\n'\n '      \"target\": 10000,\\n'\n '      \"by\": null,\\n'\n '      \"current\": 5000.0,\\n'\n '      \"pace_per_week\": 0.0,\\n'\n '      \"needed_per_week\": null,\\n'\n '      \"eta\": null,\\n'\n '      \"status\": \"off-track\",\\n'\n '      \"remaining\": 5000.0\\n'\n '    }\\n'\n '  ],\\n'\n '  \"cards\": [\\n'\n '    {\\n'\n '      \"rule\": \"activity-minutes\",\\n'\n '      \"number\": 17,\\n'\n '      \"kind\": \"lever\",\\n'\n '      \"evidence\": \"guideline\",\\n'\n '      \"areas\": [\\n'\n '        \"aktivitaeten\",\\n'\n '        \"erholung\",\\n'\n '        \"fitness\"\\n'\n '      ],\\n'\n '      \"sources\": [\\n'\n '        \"bull2020\"\\n'\n '      ],\\n'\n '      \"title\": {\\n'\n '        \"text\": \"Auf 150–300 Minuten Bewegung pro Woche kommen\",\\n'\n '        \"vars\": []\\n'\n '      },\\n'\n '      \"why\": {\\n'\n '        \"text\": \"Deine Aktivitäten der Uhr ergeben {0} min pro Woche. Die WHO empfiehlt '\n 'Erwachsenen 150–300 min mäßige oder 75–150 min intensive Bewegung pro Woche; zügiges Gehen '\n 'zählt.\",\\n'\n '        \"vars\": [\\n'\n '          {\\n'\n '            \"n\": 135.0,\\n'\n '            \"d\": 0\\n'\n '          }\\n'\n '        ]\\n'\n '      },\\n'\n '      \"measure\": {\\n'\n '        \"text\": \"Aktive Minuten pro Woche\",\\n'\n '        \"vars\": []\\n'\n '      },\\n'\n '      \"current\": {\\n'\n '        \"text\": \"{0} min/Woche\",\\n' … (+4509)"
+     "right": "('{\\n'\n '  \"schema\": 1,\\n'\n '  \"generated_at\": \"2026-12-01T07:23:00+00:00\",\\n'\n '  \"as_of\": \"2026-11-10\",\\n'\n '  \"today\": null,\\n'\n '  \"safety\": [],\\n'\n '  \"goals\": [\\n'\n '    {\\n'\n '      \"area\": \"aktivitaeten\",\\n'\n '      \"metric\": \"steps\",\\n'\n '      \"target\": 10000,\\n'\n '      \"by\": null,\\n'\n '      \"current\": 5000.0,\\n'\n '      \"pace_per_week\": 0.0,\\n'\n '      \"needed_per_week\": null,\\n'\n '      \"eta\": null,\\n'\n '      \"status\": \"off-track\",\\n'\n '      \"remaining\": 5000.0\\n'\n '    }\\n'\n '  ],\\n'\n '  \"cards\": [\\n'\n '    {\\n'\n '      \"rule\": \"activity-minutes\",\\n'\n '      \"number\": 17,\\n'\n '      \"kind\": \"lever\",\\n'\n '      \"evidence\": \"guideline\",\\n'\n '      \"areas\": [\\n'\n '        \"aktivitaeten\",\\n'\n '        \"erholung\",\\n'\n '        \"fitness\"\\n'\n '      ],\\n'\n '      \"sources\": [\\n'\n '        \"bull2020\"\\n'\n '      ],\\n'\n '      \"title\": {\\n'\n '        \"text\": \"Auf 150–300 Minuten Bewegung pro Woche kommen\",\\n'\n '        \"vars\": []\\n'\n '      },\\n'\n '      \"why\": {\\n'\n '        \"text\": \"Deine Aktivitäten der Uhr ergeben {0} min pro Woche. Die WHO empfiehlt '\n 'Erwachsenen 150–300 min mäßige oder 75–150 min intensive Bewegung pro Woche; zügiges Gehen '\n 'zählt.\",\\n'\n '        \"vars\": [\\n'\n '          {\\n'\n '            \"n\": 135.0,\\n'\n '            \"d\": 0\\n'\n '          }\\n'\n '        ]\\n'\n '      },\\n'\n '      \"measure\": {\\n'\n '        \"text\": \"Aktive Minuten pro Woche\",\\n'\n '        \"vars\": []\\n'\n '      },\\n'\n '      \"current\": {\\n'\n '        \"text\": \"{0} min/Woche\",\\n' … (+4509)"
     },
     {
      "line": 426,
@@ -12623,11 +12627,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000465,
-    "call": 0.037883,
-    "teardown": 0.000127
+    "setup": 0.000645,
+    "call": 0.05445,
+    "teardown": 0.000203
    },
-   "duration_s": 0.038475
+   "duration_s": 0.055298
   },
   {
    "id": "tests/test_recommend.py::test_daily_analysis_also_refreshes_the_recommendations",
@@ -12678,11 +12682,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000468,
-    "call": 0.068364,
-    "teardown": 0.000124
+    "setup": 0.00068,
+    "call": 0.101855,
+    "teardown": 0.000183
    },
-   "duration_s": 0.068956
+   "duration_s": 0.102718
   },
   {
    "id": "tests/test_recommend_dashboard.py::test_today_card_matches_the_python_rule",
@@ -12773,11 +12777,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000274,
-    "call": 0.103646,
-    "teardown": 0.000127
+    "setup": 0.000444,
+    "call": 0.12051,
+    "teardown": 0.000148
    },
-   "duration_s": 0.104047
+   "duration_s": 0.121102
   },
   {
    "id": "tests/test_recommend_dashboard.py::test_today_card_says_pause_on_the_infection_pattern",
@@ -12839,11 +12843,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000232,
-    "call": 0.051946,
-    "teardown": 0.000128
+    "setup": 0.000288,
+    "call": 0.065599,
+    "teardown": 0.000144
    },
-   "duration_s": 0.052306
+   "duration_s": 0.066031
   },
   {
    "id": "tests/test_recommend_dashboard.py::test_texts_from_the_file_are_formatted_for_the_language",
@@ -12894,11 +12898,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000236,
-    "call": 0.069231,
-    "teardown": 0.000132
+    "setup": 0.000324,
+    "call": 0.080612,
+    "teardown": 0.000153
    },
-   "duration_s": 0.069599
+   "duration_s": 0.081089
   },
   {
    "id": "tests/test_recommend_dashboard.py::test_goals_in_settings_are_checked_like_in_python",
@@ -12964,11 +12968,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000236,
-    "call": 0.028044,
-    "teardown": 0.000124
+    "setup": 0.000296,
+    "call": 0.031476,
+    "teardown": 0.000152
    },
-   "duration_s": 0.028404
+   "duration_s": 0.031924
   },
   {
    "id": "tests/test_recommend_dashboard.py::test_goal_metrics_match_the_python_rules",
@@ -13006,11 +13010,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000232,
-    "call": 0.027745,
-    "teardown": 0.000128
+    "setup": 0.000345,
+    "call": 0.030257,
+    "teardown": 0.000136
    },
-   "duration_s": 0.028105
+   "duration_s": 0.030738
   },
   {
    "id": "tests/test_recommend_dashboard.py::test_every_text_of_the_rules_has_an_english_translation",
@@ -13061,11 +13065,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000236,
-    "call": 0.022761,
-    "teardown": 0.000117
+    "setup": 0.00033,
+    "call": 0.026354,
+    "teardown": 0.000121
    },
-   "duration_s": 0.023114
+   "duration_s": 0.026805
   },
   {
    "id": "tests/test_release.py::test_versions_are_read_with_pull_request_and_notes",
@@ -13103,11 +13107,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000317,
-    "call": 0.00091,
-    "teardown": 7.9e-05
+    "setup": 0.000368,
+    "call": 0.001098,
+    "teardown": 0.000127
    },
-   "duration_s": 0.001306
+   "duration_s": 0.001593
   },
   {
    "id": "tests/test_release.py::test_tag_goes_on_the_squash_commit_of_the_pull_request",
@@ -13165,11 +13169,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000182,
-    "call": 0.000728,
-    "teardown": 7e-05
+    "setup": 0.000227,
+    "call": 0.000955,
+    "teardown": 9.8e-05
    },
-   "duration_s": 0.00098
+   "duration_s": 0.00128
   },
   {
    "id": "tests/test_release.py::test_only_untagged_versions_are_published_oldest_first",
@@ -13218,11 +13222,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00018,
-    "call": 0.000618,
-    "teardown": 6.7e-05
+    "setup": 0.000223,
+    "call": 0.000814,
+    "teardown": 0.00013
    },
-   "duration_s": 0.000865
+   "duration_s": 0.001167
   },
   {
    "id": "tests/test_release.py::test_a_tag_without_its_release_is_completed",
@@ -13260,11 +13264,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000162,
-    "call": 0.000298,
-    "teardown": 6.2e-05
+    "setup": 0.000222,
+    "call": 0.000402,
+    "teardown": 0.000112
    },
-   "duration_s": 0.000522
+   "duration_s": 0.000736
   },
   {
    "id": "tests/test_release.py::test_a_version_without_its_commit_stops",
@@ -13301,11 +13305,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000145,
-    "call": 0.000206,
-    "teardown": 6.2e-05
+    "setup": 0.000215,
+    "call": 0.00024,
+    "teardown": 9.2e-05
    },
-   "duration_s": 0.000413
+   "duration_s": 0.000547
   },
   {
    "id": "tests/test_release.py::test_workflow_runs_after_green_tests_on_main_and_by_hand",
@@ -13404,11 +13408,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000143,
-    "call": 0.001576,
-    "teardown": 7.2e-05
+    "setup": 0.000214,
+    "call": 0.002094,
+    "teardown": 0.000152
    },
-   "duration_s": 0.001791
+   "duration_s": 0.00246
   },
   {
    "id": "tests/test_reports.py::test_only_new_reports_are_pending",
@@ -13446,11 +13450,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000682,
-    "call": 0.003012,
-    "teardown": 9e-05
+    "setup": 0.000825,
+    "call": 0.003749,
+    "teardown": 0.000116
    },
-   "duration_s": 0.003784
+   "duration_s": 0.00469
   },
   {
    "id": "tests/test_reports.py::test_symlinks_are_never_sent",
@@ -13488,11 +13492,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000509,
-    "call": 0.000743,
-    "teardown": 8.2e-05
+    "setup": 0.000667,
+    "call": 0.000963,
+    "teardown": 0.000112
    },
-   "duration_s": 0.001334
+   "duration_s": 0.001742
   },
   {
    "id": "tests/test_reports.py::test_a_linked_files_folder_is_not_read",
@@ -13530,11 +13534,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00046,
-    "call": 0.000463,
-    "teardown": 8e-05
+    "setup": 0.000651,
+    "call": 0.000608,
+    "teardown": 0.000114
    },
-   "duration_s": 0.001003
+   "duration_s": 0.001373
   },
   {
    "id": "tests/test_reports.py::test_tool_result_becomes_checked_rows",
@@ -13547,7 +13551,7 @@
    "inputs": [
     {
      "name": "rows",
-     "value": "[{'id': '2026-11-23-rmr_kcal-fa2eb55176bc',\n  'date': '2026-11-23',\n  'kind': 'rmr_kcal',\n  'name': '',\n  'value': '2455',\n  'unit': 'kcal/d',\n  'ref_low': '',\n  'ref_high': '',\n  'source': 'automatisch gelesen',\n  'note': 'Claude',\n  'file': 'files/x.pdf',\n  'status': 'confirmed',\n  'range95_low': '',\n  'range95_high': '',\n  'range99_low': '',\n  'range99_high': ''},\n {'id': '2026-11-23-rer-efc707630797',\n  'date': '2026-11-23',\n  'kind': 'rer',\n  'name': '',\n  'value': '0.77',\n  'unit': '',\n  'ref_low': '',\n  'ref_high': '',\n  'source': 'automatisch gelesen',\n  'note': 'Claude',\n  'file': 'files/x.pdf',\n  'status': 'confirmed',\n  'range95_low': '',\n  'range95_high': '',\n  'range99_low': '',\n  'range99_high': ''},\n {'id': '2026-11-23-blood-3a099bcce879',\n  'date': '2026-11-23',\n  'kind': 'blood',\n  'name': 'Ferritin',\n  'value': '86',\n  'unit': 'µg/l',\n  'ref_low': '30',\n  'ref_high': '400',\n  'source': 'automatisch gelesen',\n  'note': 'Claude',\n  'file': 'files/x.pdf',\n  'status': 'proposed',\n  'range95_low': '',\n  'range95_high': '',\n  'range99_low': '',\n  'range99_high': ''}]"
+     "value": "[{'id': '2026-11-23-rmr_kcal-3c2fd0941bcd',\n  'date': '2026-11-23',\n  'kind': 'rmr_kcal',\n  'name': '',\n  'value': '2455',\n  'unit': 'kcal/d',\n  'ref_low': '',\n  'ref_high': '',\n  'source': 'automatisch gelesen',\n  'note': 'Claude',\n  'file': 'files/x.pdf',\n  'status': 'confirmed',\n  'range95_low': '',\n  'range95_high': '',\n  'range99_low': '',\n  'range99_high': ''},\n {'id': '2026-11-23-rer-1cdef599dc1f',\n  'date': '2026-11-23',\n  'kind': 'rer',\n  'name': '',\n  'value': '0.77',\n  'unit': '',\n  'ref_low': '',\n  'ref_high': '',\n  'source': 'automatisch gelesen',\n  'note': 'Claude',\n  'file': 'files/x.pdf',\n  'status': 'confirmed',\n  'range95_low': '',\n  'range95_high': '',\n  'range99_low': '',\n  'range99_high': ''},\n {'id': '2026-11-23-blood-3aa72745fa9f',\n  'date': '2026-11-23',\n  'kind': 'blood',\n  'name': 'Ferritin',\n  'value': '86',\n  'unit': 'µg/l',\n  'ref_low': '30',\n  'ref_high': '400',\n  'source': 'automatisch gelesen',\n  'note': 'Claude',\n  'file': 'files/x.pdf',\n  'status': 'proposed',\n  'range95_low': '',\n  'range95_high': '',\n  'range99_low': '',\n  'range99_high': ''}]"
     }
    ],
    "checks": [
@@ -13605,11 +13609,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000153,
-    "call": 0.001393,
-    "teardown": 8.5e-05
+    "setup": 0.000222,
+    "call": 0.001847,
+    "teardown": 0.0001
    },
-   "duration_s": 0.001631
+   "duration_s": 0.002169
   },
   {
    "id": "tests/test_reports.py::test_no_rows_without_a_valid_past_date",
@@ -13647,11 +13651,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000163,
-    "call": 0.00031,
-    "teardown": 6.5e-05
+    "setup": 0.000237,
+    "call": 0.000414,
+    "teardown": 0.000139
    },
-   "duration_s": 0.000538
+   "duration_s": 0.00079
   },
   {
    "id": "tests/test_reports.py::test_upload_date_in_the_file_name_when_the_report_has_none",
@@ -13664,11 +13668,11 @@
    "inputs": [
     {
      "name": "none",
-     "value": "[{'id': '2026-11-20-waist_cm-511343d9b22d',\n  'date': '2026-11-20',\n  'kind': 'waist_cm',\n  'name': '',\n  'value': '90',\n  'unit': 'cm',\n  'ref_low': '',\n  'ref_high': '',\n  'source': 'automatisch gelesen',\n  'note': 'Claude',\n  'file': 'files/2026-11-20-scan.jpg',\n  'status': 'proposed',\n  'range95_low': '',\n  'range95_high': '',\n  'range99_low': '',\n  'range99_high': ''}]"
+     "value": "[{'id': '2026-11-20-waist_cm-af441cd0aa4b',\n  'date': '2026-11-20',\n  'kind': 'waist_cm',\n  'name': '',\n  'value': '90',\n  'unit': 'cm',\n  'ref_low': '',\n  'ref_high': '',\n  'source': 'automatisch gelesen',\n  'note': 'Claude',\n  'file': 'files/2026-11-20-scan.jpg',\n  'status': 'proposed',\n  'range95_low': '',\n  'range95_high': '',\n  'range99_low': '',\n  'range99_high': ''}]"
     },
     {
      "name": "read",
-     "value": "[{'id': '2026-11-18-waist_cm-d004b4b42875',\n  'date': '2026-11-18',\n  'kind': 'waist_cm',\n  'name': '',\n  'value': '90',\n  'unit': 'cm',\n  'ref_low': '',\n  'ref_high': '',\n  'source': 'automatisch gelesen',\n  'note': 'Claude',\n  'file': 'files/2026-11-20-scan.jpg',\n  'status': 'confirmed',\n  'range95_low': '',\n  'range95_high': '',\n  'range99_low': '',\n  'range99_high': ''}]"
+     "value": "[{'id': '2026-11-18-waist_cm-29aad679480c',\n  'date': '2026-11-18',\n  'kind': 'waist_cm',\n  'name': '',\n  'value': '90',\n  'unit': 'cm',\n  'ref_low': '',\n  'ref_high': '',\n  'source': 'automatisch gelesen',\n  'note': 'Claude',\n  'file': 'files/2026-11-20-scan.jpg',\n  'status': 'confirmed',\n  'range95_low': '',\n  'range95_high': '',\n  'range99_low': '',\n  'range99_high': ''}]"
     }
    ],
    "checks": [
@@ -13700,11 +13704,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000158,
-    "call": 0.000676,
-    "teardown": 6.6e-05
+    "setup": 0.000222,
+    "call": 0.000948,
+    "teardown": 9.8e-05
    },
-   "duration_s": 0.0009
+   "duration_s": 0.001268
   },
   {
    "id": "tests/test_reports.py::test_evaluate_enters_values_and_remembers_files",
@@ -13721,7 +13725,7 @@
     },
     {
      "name": "ledger",
-     "value": "{'files/chatty.png': {'at': '2026-11-25T13:27:40Z',\n                      'result': 'no_answer',\n                      'model': 'claude-sonnet-5-5'},\n 'files/lab.pdf': {'at': '2026-11-25T13:27:40Z',\n                   'result': 'entered',\n                   'values': 1,\n                   'confirmed': 1,\n                   'model': 'claude-sonnet-5-5'},\n 'files/photo.jpg': {'at': '2026-11-25T13:27:40Z',\n                     'result': 'nothing',\n                     'values': 0,\n                     'confirmed': 0,\n                     'model': 'claude-sonnet-5-5'}}"
+     "value": "{'files/chatty.png': {'at': '2026-12-01T07:23:00Z',\n                      'result': 'no_answer',\n                      'model': 'claude-sonnet-5-5'},\n 'files/lab.pdf': {'at': '2026-12-01T07:23:00Z',\n                   'result': 'entered',\n                   'values': 1,\n                   'confirmed': 1,\n                   'model': 'claude-sonnet-5-5'},\n 'files/photo.jpg': {'at': '2026-12-01T07:23:00Z',\n                     'result': 'nothing',\n                     'values': 0,\n                     'confirmed': 0,\n                     'model': 'claude-sonnet-5-5'}}"
     }
    ],
    "checks": [
@@ -13825,11 +13829,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000503,
-    "call": 0.019773,
-    "teardown": 0.000128
+    "setup": 0.000675,
+    "call": 0.006224,
+    "teardown": 0.000129
    },
-   "duration_s": 0.020404
+   "duration_s": 0.007028
   },
   {
    "id": "tests/test_reports.py::test_a_refused_file_is_remembered_a_busy_api_or_wrong_setup_is_not[400-True]",
@@ -13854,7 +13858,7 @@
     },
     {
      "name": "ledger",
-     "value": "{'files/a.png': {'at': '2026-11-25T13:27:40Z', 'result': 'error_400', 'model': 'm1'},\n 'files/b.png': {'at': '2026-11-25T13:27:40Z', 'result': 'error_400', 'model': 'm1'}}"
+     "value": "{'files/a.png': {'at': '2026-12-01T07:23:00Z', 'result': 'error_400', 'model': 'm1'},\n 'files/b.png': {'at': '2026-12-01T07:23:00Z', 'result': 'error_400', 'model': 'm1'}}"
     },
     {
      "name": "calls",
@@ -13896,11 +13900,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000679,
-    "call": 0.001648,
-    "teardown": 0.000118
+    "setup": 0.000761,
+    "call": 0.002045,
+    "teardown": 0.000135
    },
-   "duration_s": 0.002445
+   "duration_s": 0.002941
   },
   {
    "id": "tests/test_reports.py::test_a_refused_file_is_remembered_a_busy_api_or_wrong_setup_is_not[413-True]",
@@ -13925,7 +13929,7 @@
     },
     {
      "name": "ledger",
-     "value": "{'files/a.png': {'at': '2026-11-25T13:27:40Z', 'result': 'error_413', 'model': 'm1'},\n 'files/b.png': {'at': '2026-11-25T13:27:40Z', 'result': 'error_413', 'model': 'm1'}}"
+     "value": "{'files/a.png': {'at': '2026-12-01T07:23:00Z', 'result': 'error_413', 'model': 'm1'},\n 'files/b.png': {'at': '2026-12-01T07:23:00Z', 'result': 'error_413', 'model': 'm1'}}"
     },
     {
      "name": "calls",
@@ -13967,11 +13971,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000587,
-    "call": 0.001534,
-    "teardown": 0.0001
+    "setup": 0.00081,
+    "call": 0.002234,
+    "teardown": 0.000135
    },
-   "duration_s": 0.002221
+   "duration_s": 0.003179
   },
   {
    "id": "tests/test_reports.py::test_a_refused_file_is_remembered_a_busy_api_or_wrong_setup_is_not[429-False]",
@@ -14038,11 +14042,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000561,
-    "call": 0.001537,
-    "teardown": 0.000101
+    "setup": 0.000815,
+    "call": 0.002112,
+    "teardown": 0.000165
    },
-   "duration_s": 0.002199
+   "duration_s": 0.003092
   },
   {
    "id": "tests/test_reports.py::test_a_refused_file_is_remembered_a_busy_api_or_wrong_setup_is_not[529-False]",
@@ -14109,11 +14113,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00056,
-    "call": 0.001558,
-    "teardown": 9.7e-05
+    "setup": 0.00086,
+    "call": 0.002048,
+    "teardown": 0.000132
    },
-   "duration_s": 0.002215
+   "duration_s": 0.00304
   },
   {
    "id": "tests/test_reports.py::test_a_refused_file_is_remembered_a_busy_api_or_wrong_setup_is_not[401-False]",
@@ -14180,11 +14184,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000566,
-    "call": 0.001343,
-    "teardown": 9.5e-05
+    "setup": 0.0008,
+    "call": 0.00181,
+    "teardown": 0.000129
    },
-   "duration_s": 0.002004
+   "duration_s": 0.002739
   },
   {
    "id": "tests/test_reports.py::test_a_refused_file_is_remembered_a_busy_api_or_wrong_setup_is_not[404-False]",
@@ -14251,11 +14255,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000561,
-    "call": 0.001323,
-    "teardown": 0.000136
+    "setup": 0.000809,
+    "call": 0.00183,
+    "teardown": 0.00013
    },
-   "duration_s": 0.00202
+   "duration_s": 0.002769
   },
   {
    "id": "tests/test_reports.py::test_a_refused_file_is_tried_again_with_another_model",
@@ -14304,11 +14308,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000468,
-    "call": 0.001319,
-    "teardown": 8.3e-05
+    "setup": 0.000687,
+    "call": 0.001815,
+    "teardown": 0.000116
    },
-   "duration_s": 0.00187
+   "duration_s": 0.002618
   },
   {
    "id": "tests/test_reports.py::test_ids_are_unique_among_existing_rows",
@@ -14346,11 +14350,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000486,
-    "call": 0.038248,
-    "teardown": 0.000125
+    "setup": 0.000687,
+    "call": 0.00167,
+    "teardown": 0.000116
    },
-   "duration_s": 0.038859
+   "duration_s": 0.002473
   },
   {
    "id": "tests/test_reports.py::test_without_api_key_it_explains",
@@ -14387,11 +14391,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000542,
-    "call": 0.000208,
-    "teardown": 7.7e-05
+    "setup": 0.000707,
+    "call": 0.000228,
+    "teardown": 0.000114
    },
-   "duration_s": 0.000827
+   "duration_s": 0.001049
   },
   {
    "id": "tests/test_reports.py::test_request_sends_pdf_as_document_with_a_strict_tool",
@@ -14481,11 +14485,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000445,
-    "call": 0.002278,
-    "teardown": 8.4e-05
+    "setup": 0.000687,
+    "call": 0.003173,
+    "teardown": 0.000119
    },
-   "duration_s": 0.002807
+   "duration_s": 0.003979
   },
   {
    "id": "tests/test_reports.py::test_values_already_entered_are_not_entered_again",
@@ -14523,11 +14527,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000491,
-    "call": 0.096835,
-    "teardown": 0.00014
+    "setup": 0.000666,
+    "call": 0.001753,
+    "teardown": 0.000116
    },
-   "duration_s": 0.097466
+   "duration_s": 0.002535
   },
   {
    "id": "tests/test_reports.py::test_rows_are_confirmed_only_when_unambiguous",
@@ -14565,11 +14569,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000217,
-    "call": 0.000833,
-    "teardown": 7.8e-05
+    "setup": 0.000275,
+    "call": 0.001073,
+    "teardown": 0.000101
    },
-   "duration_s": 0.001128
+   "duration_s": 0.001449
   },
   {
    "id": "tests/test_reports.py::test_rmr_range_is_read",
@@ -14582,7 +14586,7 @@
    "inputs": [
     {
      "name": "row",
-     "value": "{'id': '2026-11-23-rmr_kcal-1727221f60ec',\n 'date': '2026-11-23',\n 'kind': 'rmr_kcal',\n 'name': '',\n 'value': '2390',\n 'unit': 'kcal/d',\n 'ref_low': '',\n 'ref_high': '',\n 'source': 'automatisch gelesen',\n 'note': 'Claude',\n 'file': 'files/x.pdf',\n 'status': 'confirmed',\n 'range95_low': '2110',\n 'range95_high': '2670',\n 'range99_low': '',\n 'range99_high': ''}"
+     "value": "{'id': '2026-11-23-rmr_kcal-70e68cdc8c25',\n 'date': '2026-11-23',\n 'kind': 'rmr_kcal',\n 'name': '',\n 'value': '2390',\n 'unit': 'kcal/d',\n 'ref_low': '',\n 'ref_high': '',\n 'source': 'automatisch gelesen',\n 'note': 'Claude',\n 'file': 'files/x.pdf',\n 'status': 'confirmed',\n 'range95_low': '2110',\n 'range95_high': '2670',\n 'range99_low': '',\n 'range99_high': ''}"
     }
    ],
    "checks": [
@@ -14607,7 +14611,7 @@
      "expr": "{\"range95_low\", \"range95_high\", \"range99_low\", \"range99_high\"} <= set(props)",
      "ok": true,
      "op": "<=",
-     "left": "{'range99_low', 'range99_high', 'range95_high', 'range95_low'}",
+     "left": "{'range99_low', 'range99_high', 'range95_low', 'range95_high'}",
      "right": "{'kind', 'name', 'range95_high', 'range95_low', 'range99_high', 'range99_low', 'ref_high',\n 'ref_low', 'unit', 'value'}"
     },
     {
@@ -14634,11 +14638,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000159,
-    "call": 0.002139,
-    "teardown": 7.7e-05
+    "setup": 0.000225,
+    "call": 0.00287,
+    "teardown": 0.000132
    },
-   "duration_s": 0.002375
+   "duration_s": 0.003227
   },
   {
    "id": "tests/test_reports.py::test_rmr_99_range_must_contain_the_95_range",
@@ -14651,7 +14655,7 @@
    "inputs": [
     {
      "name": "row",
-     "value": "{'id': '2026-11-23-rmr_kcal-4fb68aeb1718',\n 'date': '2026-11-23',\n 'kind': 'rmr_kcal',\n 'name': '',\n 'value': '2390',\n 'unit': 'kcal/d',\n 'ref_low': '',\n 'ref_high': '',\n 'source': 'automatisch gelesen',\n 'note': 'Claude',\n 'file': 'files/x.pdf',\n 'status': 'confirmed',\n 'range95_low': '2110',\n 'range95_high': '2670',\n 'range99_low': '',\n 'range99_high': ''}"
+     "value": "{'id': '2026-11-23-rmr_kcal-89285d58493c',\n 'date': '2026-11-23',\n 'kind': 'rmr_kcal',\n 'name': '',\n 'value': '2390',\n 'unit': 'kcal/d',\n 'ref_low': '',\n 'ref_high': '',\n 'source': 'automatisch gelesen',\n 'note': 'Claude',\n 'file': 'files/x.pdf',\n 'status': 'confirmed',\n 'range95_low': '2110',\n 'range95_high': '2670',\n 'range99_low': '',\n 'range99_high': ''}"
     }
    ],
    "checks": [
@@ -14676,11 +14680,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00016,
-    "call": 0.000586,
-    "teardown": 7.7e-05
+    "setup": 0.000233,
+    "call": 0.000741,
+    "teardown": 9.9e-05
    },
-   "duration_s": 0.000823
+   "duration_s": 0.001073
   },
   {
    "id": "tests/test_reports.py::test_claude_adds_only_what_the_dashboard_missed",
@@ -14718,11 +14722,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000498,
-    "call": 0.001633,
-    "teardown": 9.1e-05
+    "setup": 0.00069,
+    "call": 0.002035,
+    "teardown": 0.000117
    },
-   "duration_s": 0.002222
+   "duration_s": 0.002842
   },
   {
    "id": "tests/test_reports_auto.py::test_value_below_its_label",
@@ -14786,11 +14790,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000204,
-    "call": 0.102213,
-    "teardown": 0.000128
+    "setup": 0.000354,
+    "call": 0.119188,
+    "teardown": 0.000141
    },
-   "duration_s": 0.102545
+   "duration_s": 0.119683
   },
   {
    "id": "tests/test_reports_auto.py::test_unambiguous_rules",
@@ -14845,11 +14849,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00026,
-    "call": 0.192805,
-    "teardown": 0.000135
+    "setup": 0.000327,
+    "call": 0.229963,
+    "teardown": 0.000152
    },
-   "duration_s": 0.1932
+   "duration_s": 0.230442
   },
   {
    "id": "tests/test_reports_auto.py::test_unambiguous_saved_confirmed_others_proposed",
@@ -14900,11 +14904,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000233,
-    "call": 0.066755,
-    "teardown": 0.00013
+    "setup": 0.000338,
+    "call": 0.080085,
+    "teardown": 0.000144
    },
-   "duration_s": 0.067118
+   "duration_s": 0.080567
   },
   {
    "id": "tests/test_reports_auto.py::test_unread_files_are_read_once",
@@ -14955,11 +14959,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000269,
-    "call": 0.028962,
-    "teardown": 0.000125
+    "setup": 0.000338,
+    "call": 0.032464,
+    "teardown": 0.000146
    },
-   "duration_s": 0.029356
+   "duration_s": 0.032948
   },
   {
    "id": "tests/test_reports_auto.py::test_auto_entries_are_marked",
@@ -15030,11 +15034,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000226,
-    "call": 0.111883,
-    "teardown": 0.000158
+    "setup": 0.000297,
+    "call": 0.137415,
+    "teardown": 0.000145
    },
-   "duration_s": 0.112267
+   "duration_s": 0.137857
   },
   {
    "id": "tests/test_reports_auto.py::test_auto_read_is_retried_and_never_overlaps",
@@ -15105,11 +15109,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000234,
-    "call": 0.040423,
-    "teardown": 0.000126
+    "setup": 0.000283,
+    "call": 0.044187,
+    "teardown": 0.000138
    },
-   "duration_s": 0.040783
+   "duration_s": 0.044608
   },
   {
    "id": "tests/test_reports_auto.py::test_file_name_date_is_checked",
@@ -15147,11 +15151,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000228,
-    "call": 0.038466,
-    "teardown": 0.000148
+    "setup": 0.000277,
+    "call": 0.04586,
+    "teardown": 0.000165
    },
-   "duration_s": 0.038842
+   "duration_s": 0.046302
   },
   {
    "id": "tests/test_reports_auto.py::test_two_devices_write_one_copy",
@@ -15213,11 +15217,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000276,
-    "call": 0.093615,
-    "teardown": 0.000127
+    "setup": 0.000283,
+    "call": 0.10491,
+    "teardown": 0.000144
    },
-   "duration_s": 0.094018
+   "duration_s": 0.105337
   },
   {
    "id": "tests/test_save_settings.py::test_save_commits_settings_with_the_form_on_top",
@@ -15333,11 +15337,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000285,
-    "call": 0.042233,
-    "teardown": 0.000145
+    "setup": 0.000444,
+    "call": 0.039296,
+    "teardown": 0.00013
    },
-   "duration_s": 0.042663
+   "duration_s": 0.03987
   },
   {
    "id": "tests/test_save_settings.py::test_missing_file_is_created",
@@ -15388,11 +15392,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000234,
-    "call": 0.029008,
-    "teardown": 0.000115
+    "setup": 0.000304,
+    "call": 0.033287,
+    "teardown": 0.00014
    },
-   "duration_s": 0.029357
+   "duration_s": 0.033731
   },
   {
    "id": "tests/test_save_settings.py::test_nothing_changed_writes_nothing",
@@ -15447,11 +15451,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000247,
-    "call": 0.030256,
-    "teardown": 0.000125
+    "setup": 0.000279,
+    "call": 0.033362,
+    "teardown": 0.000133
    },
-   "duration_s": 0.030628
+   "duration_s": 0.033774
   },
   {
    "id": "tests/test_save_settings.py::test_change_from_another_device_is_kept",
@@ -15522,11 +15526,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000272,
-    "call": 0.032739,
-    "teardown": 0.000146
+    "setup": 0.000341,
+    "call": 0.034706,
+    "teardown": 0.000136
    },
-   "duration_s": 0.033157
+   "duration_s": 0.035183
   },
   {
    "id": "tests/test_save_settings.py::test_read_only_token_falls_back",
@@ -15571,11 +15575,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000237,
-    "call": 0.031561,
-    "teardown": 0.000124
+    "setup": 0.000274,
+    "call": 0.033571,
+    "teardown": 0.000135
    },
-   "duration_s": 0.031922
+   "duration_s": 0.03398
   },
   {
    "id": "tests/test_save_settings.py::test_unreadable_file_is_replaced_and_umlauts_survive",
@@ -15630,11 +15634,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00026,
-    "call": 0.034647,
-    "teardown": 0.000118
+    "setup": 0.000319,
+    "call": 0.033388,
+    "teardown": 0.000121
    },
-   "duration_s": 0.035025
+   "duration_s": 0.033828
   },
   {
    "id": "tests/test_save_settings.py::test_only_with_a_connected_repository",
@@ -15679,11 +15683,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000241,
-    "call": 0.029152,
-    "teardown": 0.000119
+    "setup": 0.00031,
+    "call": 0.03166,
+    "teardown": 0.000124
    },
-   "duration_s": 0.029512
+   "duration_s": 0.032094
   },
   {
    "id": "tests/test_save_settings.py::test_untouched_fields_keep_the_change_from_another_device",
@@ -15729,11 +15733,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000247,
-    "call": 0.02682,
-    "teardown": 0.00012
+    "setup": 0.000266,
+    "call": 0.03121,
+    "teardown": 0.000125
    },
-   "duration_s": 0.027187
+   "duration_s": 0.031601
   },
   {
    "id": "tests/test_save_settings.py::test_cleared_field_is_removed",
@@ -15771,11 +15775,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000235,
-    "call": 0.026895,
-    "teardown": 0.000137
+    "setup": 0.00026,
+    "call": 0.030475,
+    "teardown": 0.000151
    },
-   "duration_s": 0.027267
+   "duration_s": 0.030886
   },
   {
    "id": "tests/test_sleepdebt.py::test_shortfalls_of_four_nights_add_up",
@@ -15813,11 +15817,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000292,
-    "call": 0.025802,
-    "teardown": 9.6e-05
+    "setup": 0.000353,
+    "call": 0.031342,
+    "teardown": 0.00018
    },
-   "duration_s": 0.02619
+   "duration_s": 0.031875
   },
   {
    "id": "tests/test_sleepdebt.py::test_only_the_last_four_nights_count_and_a_long_night_pays_back",
@@ -15868,11 +15872,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000242,
-    "call": 0.051034,
-    "teardown": 0.000122
+    "setup": 0.000293,
+    "call": 0.06061,
+    "teardown": 0.000157
    },
-   "duration_s": 0.051398
+   "duration_s": 0.06106
   },
   {
    "id": "tests/test_sleepdebt.py::test_need_follows_the_goal",
@@ -15910,11 +15914,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000233,
-    "call": 0.026529,
-    "teardown": 0.000118
+    "setup": 0.000368,
+    "call": 0.031379,
+    "teardown": 0.00015
    },
-   "duration_s": 0.02688
+   "duration_s": 0.031897
   },
   {
    "id": "tests/test_sleepdebt.py::test_old_or_missing_nights_give_no_debt",
@@ -15965,11 +15969,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000266,
-    "call": 0.052794,
-    "teardown": 0.000128
+    "setup": 0.000297,
+    "call": 0.062858,
+    "teardown": 0.000149
    },
-   "duration_s": 0.053188
+   "duration_s": 0.063304
   },
   {
    "id": "tests/test_sync_dashboard.py::test_late_after_30_hours[2026-11-24T06:41:00Z-False]",
@@ -16019,11 +16023,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000374,
-    "call": 0.025873,
-    "teardown": 0.000133
+    "setup": 0.000455,
+    "call": 0.033043,
+    "teardown": 0.000168
    },
-   "duration_s": 0.02638
+   "duration_s": 0.033666
   },
   {
    "id": "tests/test_sync_dashboard.py::test_late_after_30_hours[2026-11-23T04:00:00Z-False]",
@@ -16073,11 +16077,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000282,
-    "call": 0.024797,
-    "teardown": 0.00011
+    "setup": 0.000396,
+    "call": 0.028403,
+    "teardown": 0.000144
    },
-   "duration_s": 0.025189
+   "duration_s": 0.028943
   },
   {
    "id": "tests/test_sync_dashboard.py::test_late_after_30_hours[2026-11-23T02:59:00Z-True]",
@@ -16127,11 +16131,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000298,
-    "call": 0.024561,
-    "teardown": 0.000114
+    "setup": 0.000371,
+    "call": 0.028493,
+    "teardown": 0.000139
    },
-   "duration_s": 0.024973
+   "duration_s": 0.029003
   },
   {
    "id": "tests/test_sync_dashboard.py::test_failed_sources_are_named_and_the_run_is_linked",
@@ -16200,11 +16204,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000234,
-    "call": 0.048314,
-    "teardown": 0.000113
+    "setup": 0.000304,
+    "call": 0.058965,
+    "teardown": 0.000139
    },
-   "duration_s": 0.048661
+   "duration_s": 0.059408
   },
   {
    "id": "tests/test_sync_dashboard.py::test_no_status_file_no_sync_time",
@@ -16249,11 +16253,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000232,
-    "call": 0.053426,
+    "setup": 0.000322,
+    "call": 0.059074,
     "teardown": 0.000143
    },
-   "duration_s": 0.053801
+   "duration_s": 0.059539
   },
   {
    "id": "tests/test_syncstatus.py::test_status_names_trigger_run_and_result_of_each_source",
@@ -16364,11 +16368,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000262,
-    "call": 0.001494,
-    "teardown": 9e-05
+    "setup": 0.00042,
+    "call": 0.001945,
+    "teardown": 0.000117
    },
-   "duration_s": 0.001846
+   "duration_s": 0.002482
   },
   {
    "id": "tests/test_syncstatus.py::test_failed_source_keeps_its_last_success",
@@ -16449,11 +16453,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000179,
-    "call": 0.000612,
-    "teardown": 8.3e-05
+    "setup": 0.000238,
+    "call": 0.000862,
+    "teardown": 0.000159
    },
-   "duration_s": 0.000874
+   "duration_s": 0.001259
   },
   {
    "id": "tests/test_syncstatus.py::test_single_source_run_keeps_the_other_sources",
@@ -16508,11 +16512,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00016,
-    "call": 0.000478,
-    "teardown": 7.3e-05
+    "setup": 0.000234,
+    "call": 0.000651,
+    "teardown": 9.8e-05
    },
-   "duration_s": 0.000711
+   "duration_s": 0.000983
   },
   {
    "id": "tests/test_syncstatus.py::test_sync_writes_the_file_even_when_a_source_fails",
@@ -16576,11 +16580,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000553,
-    "call": 0.001321,
-    "teardown": 9.1e-05
+    "setup": 0.000641,
+    "call": 0.001573,
+    "teardown": 0.00012
    },
-   "duration_s": 0.001965
+   "duration_s": 0.002334
   },
   {
    "id": "tests/test_syncstatus.py::test_unreadable_previous_file_is_replaced",
@@ -16622,11 +16626,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000452,
-    "call": 0.000564,
-    "teardown": 8.6e-05
+    "setup": 0.000564,
+    "call": 0.000791,
+    "teardown": 0.000112
    },
-   "duration_s": 0.001102
+   "duration_s": 0.001467
   },
   {
    "id": "tests/test_ui.py::test_skip_link_comes_first_and_has_a_target",
@@ -16694,11 +16698,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000181,
-    "call": 0.040138,
-    "teardown": 0.000105
+    "setup": 0.000339,
+    "call": 0.050036,
+    "teardown": 0.000179
    },
-   "duration_s": 0.040424
+   "duration_s": 0.050554
   },
   {
    "id": "tests/test_ui.py::test_one_main_landmark_and_named_navigation",
@@ -16747,11 +16751,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000226,
-    "call": 0.001179,
-    "teardown": 7.7e-05
+    "setup": 0.000323,
+    "call": 0.001485,
+    "teardown": 0.000107
    },
-   "duration_s": 0.001482
+   "duration_s": 0.001915
   },
   {
    "id": "tests/test_ui.py::test_wide_tables_are_reachable_by_keyboard",
@@ -16817,11 +16821,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000163,
-    "call": 0.001552,
-    "teardown": 7.6e-05
+    "setup": 0.000253,
+    "call": 0.001889,
+    "teardown": 0.000102
    },
-   "duration_s": 0.001791
+   "duration_s": 0.002244
   },
   {
    "id": "tests/test_ui.py::test_every_area_link_has_a_visible_label",
@@ -16870,11 +16874,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000168,
-    "call": 0.000657,
-    "teardown": 7.6e-05
+    "setup": 0.000254,
+    "call": 0.000887,
+    "teardown": 0.000101
    },
-   "duration_s": 0.000901
+   "duration_s": 0.001242
   },
   {
    "id": "tests/test_ui.py::test_no_text_below_12_px",
@@ -16912,11 +16916,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000157,
-    "call": 0.093519,
-    "teardown": 0.00012
+    "setup": 0.000231,
+    "call": 0.117152,
+    "teardown": 0.000128
    },
-   "duration_s": 0.093796
+   "duration_s": 0.117511
   },
   {
    "id": "tests/test_ui.py::test_touch_targets_reach_44_px_on_phones",
@@ -16993,11 +16997,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000242,
-    "call": 0.00108,
-    "teardown": 8.1e-05
+    "setup": 0.000265,
+    "call": 0.001454,
+    "teardown": 0.0001
    },
-   "duration_s": 0.001403
+   "duration_s": 0.001819
   },
   {
    "id": "tests/test_ui.py::test_tile_grid_two_four_five_columns",
@@ -17061,11 +17065,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000284,
-    "call": 0.006489,
-    "teardown": 8.6e-05
+    "setup": 0.000353,
+    "call": 0.007921,
+    "teardown": 0.000107
    },
-   "duration_s": 0.006859
+   "duration_s": 0.008381
   },
   {
    "id": "tests/test_ui.py::test_series_colours_are_not_status_colours[light]",
@@ -17111,11 +17115,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000211,
-    "call": 0.000337,
-    "teardown": 8.3e-05
+    "setup": 0.000284,
+    "call": 0.000418,
+    "teardown": 0.000103
    },
-   "duration_s": 0.000631
+   "duration_s": 0.000805
   },
   {
    "id": "tests/test_ui.py::test_series_colours_are_not_status_colours[dark]",
@@ -17161,11 +17165,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000177,
-    "call": 0.000279,
-    "teardown": 9.2e-05
+    "setup": 0.000266,
+    "call": 0.000401,
+    "teardown": 0.0001
    },
-   "duration_s": 0.000548
+   "duration_s": 0.000767
   },
   {
    "id": "tests/test_ui.py::test_areas_start_collapsed_on_every_width",
@@ -17216,11 +17220,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000143,
-    "call": 0.083022,
-    "teardown": 0.000127
+    "setup": 0.000216,
+    "call": 0.100139,
+    "teardown": 0.000158
    },
-   "duration_s": 0.083292
+   "duration_s": 0.100513
   },
   {
    "id": "tests/test_ui.py::test_an_open_area_shows_two_cards_first",
@@ -17278,11 +17282,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000247,
-    "call": 0.110294,
-    "teardown": 0.000133
+    "setup": 0.000275,
+    "call": 0.12964,
+    "teardown": 0.000141
    },
-   "duration_s": 0.110674
+   "duration_s": 0.130056
   },
   {
    "id": "tests/test_ui.py::test_goal_verdict_is_one_word_for_tile_card_and_conclusion[weight-on-track-expected0]",
@@ -17340,11 +17344,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000356,
-    "call": 0.026302,
-    "teardown": 0.000129
+    "setup": 0.000465,
+    "call": 0.031527,
+    "teardown": 0.000189
    },
-   "duration_s": 0.026787
+   "duration_s": 0.032181
   },
   {
    "id": "tests/test_ui.py::test_goal_verdict_is_one_word_for_tile_card_and_conclusion[weight-off-track-expected1]",
@@ -17402,11 +17406,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000328,
-    "call": 0.025483,
-    "teardown": 0.000126
+    "setup": 0.000451,
+    "call": 0.029624,
+    "teardown": 0.000159
    },
-   "duration_s": 0.025937
+   "duration_s": 0.030234
   },
   {
    "id": "tests/test_ui.py::test_goal_verdict_is_one_word_for_tile_card_and_conclusion[hrv-off-track-expected2]",
@@ -17464,11 +17468,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00031,
-    "call": 0.026002,
-    "teardown": 0.00012
+    "setup": 0.000464,
+    "call": 0.030387,
+    "teardown": 0.000161
    },
-   "duration_s": 0.026432
+   "duration_s": 0.031012
   },
   {
    "id": "tests/test_ui.py::test_goal_verdict_is_one_word_for_tile_card_and_conclusion[hrv-reached-expected3]",
@@ -17526,11 +17530,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000338,
-    "call": 0.025493,
-    "teardown": 0.000126
+    "setup": 0.000429,
+    "call": 0.032475,
+    "teardown": 0.000158
    },
-   "duration_s": 0.025957
+   "duration_s": 0.033062
   },
   {
    "id": "tests/test_ui.py::test_goal_verdict_is_one_word_for_tile_card_and_conclusion[bedtime-off-track-expected4]",
@@ -17588,11 +17592,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00031,
-    "call": 0.024911,
-    "teardown": 0.000138
+    "setup": 0.000478,
+    "call": 0.029236,
+    "teardown": 0.000148
    },
-   "duration_s": 0.025359
+   "duration_s": 0.029862
   },
   {
    "id": "tests/test_ui.py::test_goal_verdict_is_one_word_for_tile_card_and_conclusion[steps-no-data-expected5]",
@@ -17650,11 +17654,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000318,
-    "call": 0.025864,
-    "teardown": 0.000132
+    "setup": 0.000423,
+    "call": 0.029616,
+    "teardown": 0.000164
    },
-   "duration_s": 0.026314
+   "duration_s": 0.030203
   },
   {
    "id": "tests/test_ui.py::test_connection_error_never_shows_sample_data",
@@ -17718,11 +17722,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000224,
-    "call": 0.00142,
-    "teardown": 8.6e-05
+    "setup": 0.000337,
+    "call": 0.001866,
+    "teardown": 0.000113
    },
-   "duration_s": 0.00173
+   "duration_s": 0.002316
   },
   {
    "id": "tests/test_ui.py::test_network_error_keeps_the_last_good_data_marked_offline",
@@ -17773,11 +17777,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000187,
-    "call": 0.082505,
-    "teardown": 0.000129
+    "setup": 0.000251,
+    "call": 0.100571,
+    "teardown": 0.00014
    },
-   "duration_s": 0.082821
+   "duration_s": 0.100962
   },
   {
    "id": "tests/test_ui.py::test_wording_of_estimates_and_sample_data",
@@ -17861,11 +17865,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000253,
-    "call": 0.260513,
-    "teardown": 0.000151
+    "setup": 0.000302,
+    "call": 0.316703,
+    "teardown": 0.000142
    },
-   "duration_s": 0.260917
+   "duration_s": 0.317147
   },
   {
    "id": "tests/test_ui.py::test_scale_composition_trend_is_folded_away",
@@ -17903,11 +17907,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000238,
-    "call": 0.000634,
-    "teardown": 8e-05
+    "setup": 0.000285,
+    "call": 0.000819,
+    "teardown": 9.9e-05
    },
-   "duration_s": 0.000952
+   "duration_s": 0.001203
   },
   {
    "id": "tests/test_ui.py::test_muted_text_is_readable_in_the_light_theme",
@@ -17945,11 +17949,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000165,
-    "call": 0.000454,
-    "teardown": 7.4e-05
+    "setup": 0.00025,
+    "call": 0.000571,
+    "teardown": 9.5e-05
    },
-   "duration_s": 0.000693
+   "duration_s": 0.000916
   },
   {
    "id": "tests/test_ui.py::test_font_sizes_follow_the_browser_setting",
@@ -17971,8 +17975,8 @@
      "expr": "{p.strip() for p in px} == {\".tick\", \".end-label\", \".ref-label\", \".axis-title\"}",
      "ok": true,
      "op": "==",
-     "left": "{'.axis-title', '.ref-label', '.end-label', '.tick'}",
-     "right": "{'.ref-label', '.end-label', '.tick', '.axis-title'}",
+     "left": "{'.end-label', '.ref-label', '.tick', '.axis-title'}",
+     "right": "{'.end-label', '.ref-label', '.tick', '.axis-title'}",
      "detail": null
     }
    ],
@@ -17987,11 +17991,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000154,
-    "call": 0.102233,
-    "teardown": 0.000141
+    "setup": 0.000226,
+    "call": 0.137855,
+    "teardown": 0.00015
    },
-   "duration_s": 0.102528
+   "duration_s": 0.138231
   },
   {
    "id": "tests/test_ui.py::test_readiness_is_named_as_a_level",
@@ -18029,11 +18033,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000225,
-    "call": 0.028163,
-    "teardown": 0.000126
+    "setup": 0.000282,
+    "call": 0.029648,
+    "teardown": 0.00018
    },
-   "duration_s": 0.028514
+   "duration_s": 0.03011
   },
   {
    "id": "tests/test_ui.py::test_relationships_are_worded_as_correlations",
@@ -18104,11 +18108,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000245,
-    "call": 0.013226,
-    "teardown": 0.000104
+    "setup": 0.000282,
+    "call": 0.016689,
+    "teardown": 0.000112
    },
-   "duration_s": 0.013575
+   "duration_s": 0.017083
   },
   {
    "id": "tests/test_ui.py::test_no_minus_sign_on_values_that_round_to_zero[-0.04-1-0,0]",
@@ -18162,11 +18166,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000322,
-    "call": 0.037347,
-    "teardown": 0.000171
+    "setup": 0.000452,
+    "call": 0.042503,
+    "teardown": 0.000159
    },
-   "duration_s": 0.03784
+   "duration_s": 0.043114
   },
   {
    "id": "tests/test_ui.py::test_no_minus_sign_on_values_that_round_to_zero[-2e-17-0-0]",
@@ -18220,11 +18224,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000322,
-    "call": 0.036618,
-    "teardown": 0.000137
+    "setup": 0.00043,
+    "call": 0.042013,
+    "teardown": 0.000187
    },
-   "duration_s": 0.037077
+   "duration_s": 0.04263
   },
   {
    "id": "tests/test_ui.py::test_no_minus_sign_on_values_that_round_to_zero[-0.06-1-\\u22120,1]",
@@ -18278,11 +18282,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000359,
-    "call": 0.036513,
-    "teardown": 0.000134
+    "setup": 0.00044,
+    "call": 0.043309,
+    "teardown": 0.000158
    },
-   "duration_s": 0.037006
+   "duration_s": 0.043907
   },
   {
    "id": "tests/test_ui.py::test_no_minus_sign_on_values_that_round_to_zero[1234.5-1-1.234,5]",
@@ -18336,11 +18340,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000324,
-    "call": 0.036602,
-    "teardown": 0.000145
+    "setup": 0.000551,
+    "call": 0.045207,
+    "teardown": 0.000163
    },
-   "duration_s": 0.037071
+   "duration_s": 0.045921
   },
   {
    "id": "tests/test_ui.py::test_current_area_is_marked_in_the_navigation",
@@ -18385,11 +18389,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000238,
-    "call": 0.044791,
-    "teardown": 0.000123
+    "setup": 0.000334,
+    "call": 0.05504,
+    "teardown": 0.000147
    },
-   "duration_s": 0.045152
+   "duration_s": 0.055521
   },
   {
    "id": "tests/test_ui.py::test_unusual_comes_before_the_tiles_and_a_calm_week_is_one_line",
@@ -18466,11 +18470,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000231,
-    "call": 0.086161,
-    "teardown": 0.000123
+    "setup": 0.000315,
+    "call": 0.105624,
+    "teardown": 0.000163
    },
-   "duration_s": 0.086515
+   "duration_s": 0.106102
   },
   {
    "id": "tests/test_ui.py::test_every_scatter_chart_names_its_y_axis",
@@ -18520,11 +18524,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000245,
-    "call": 0.046187,
-    "teardown": 0.000116
+    "setup": 0.000283,
+    "call": 0.051644,
+    "teardown": 0.000139
    },
-   "duration_s": 0.046548
+   "duration_s": 0.052066
   },
   {
    "id": "tests/test_ui.py::test_single_extreme_days_do_not_stretch_the_axis",
@@ -18575,11 +18579,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000265,
-    "call": 0.0865,
-    "teardown": 0.000131
+    "setup": 0.000314,
+    "call": 0.100924,
+    "teardown": 0.000155
    },
-   "duration_s": 0.086896
+   "duration_s": 0.101393
   },
   {
    "id": "tests/test_ui.py::test_only_ranges_the_data_can_fill_are_offered",
@@ -18617,11 +18621,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000266,
-    "call": 0.033749,
-    "teardown": 0.000138
+    "setup": 0.000294,
+    "call": 0.030233,
+    "teardown": 0.000144
    },
-   "duration_s": 0.034153
+   "duration_s": 0.030671
   },
   {
    "id": "tests/test_versions.py::test_code_dashboard_and_changelog_name_the_same_version",
@@ -18634,15 +18638,15 @@
    "inputs": [
     {
      "name": "python",
-     "value": "'2.21.0'"
+     "value": "'2.22.0'"
     },
     {
      "name": "dashboard",
-     "value": "'2.21.0'"
+     "value": "'2.22.0'"
     },
     {
      "name": "changelog",
-     "value": "'2.21.0'"
+     "value": "'2.22.0'"
     }
    ],
    "checks": [
@@ -18651,8 +18655,8 @@
      "expr": "selftopo.__version__ == app == newest",
      "ok": true,
      "op": "==",
-     "left": "'2.21.0'",
-     "right": "'2.21.0'",
+     "left": "'2.22.0'",
+     "right": "'2.22.0'",
      "detail": null
     },
     {
@@ -18661,7 +18665,7 @@
      "ok": true,
      "op": "not in",
      "left": "'## Unreleased'",
-     "right": "('# Changelog\\n'\n '\\n'\n 'All notable changes, one version per change. Versions follow\\n'\n '[semantic versioning](https://semver.org): a new feature raises the minor version, a fix or '\n 'a\\n'\n 'wording change the patch version; within a major version, data files and settings stay\\n'\n 'compatible. The workflow in each data repository follows the tag of its major version '\n '(`v2`,\\n'\n 'before that `v1`).\\n'\n '\\n'\n '## 2.21.0 – 2026-11-25\\n'\n '\\n'\n '[#149](https://github.com/sh4rkfx/selftopo/pull/149)\\n'\n '\\n'\n '### Dashboard\\n'\n '\\n'\n '- Values from an uploaded report are entered by themselves: when the dashboard opens with '\n 'write\\n'\n '  access it reads PDFs under `files/` that no row names yet and saves unambiguous values as\\n'\n \"  confirmed (report's own date, the kind once, plausible value, fitting unit, no other value \"\n 'for\\n'\n '  that day), the rest as proposals for the review box. The Befunde card says what was '\n 'entered;\\n'\n '  the rows show *automatisch gelesen*.\\n'\n \"- The PDF reader finds values printed below their heading, as in SpiroFit's resting test\\n\"\n '  (RMR 2,455 kcal/d, RER 0.77), and skips comparison, lifestyle and total figures next to '\n 'them.\\n'\n '\\n'\n '### Reports\\n'\n '\\n'\n '- The Claude reader of the workflow applies the same rules: unambiguous values are '\n 'confirmed,\\n'\n '  others proposed; it also reads the 95 % and 99 % range of a resting metabolic rate.\\n'\n '\\n'\n '## 2.20.0 – 2026-11-25\\n'\n '\\n'\n '[#147](https://github.com/sh4rkfx/selftop … (+20404)",
+     "right": "('# Changelog\\n'\n '\\n'\n 'All notable changes, one version per change. Versions follow\\n'\n '[semantic versioning](https://semver.org): a new feature raises the minor version, a fix or '\n 'a\\n'\n 'wording change the patch version; within a major version, data files and settings stay\\n'\n 'compatible. The workflow in each data repository follows the tag of its major version '\n '(`v2`,\\n'\n 'before that `v1`).\\n'\n '\\n'\n '## 2.22.0 – 2026-12-01\\n'\n '\\n'\n '[#153](https://github.com/sh4rkfx/selftopo/pull/153)\\n'\n '\\n'\n '### Sync\\n'\n '\\n'\n \"- Fibre per day from YAZIO: the daily summary has none, so the sync sums it from the day's \"\n 'single\\n'\n '  entries (product amount × fibre per gram, recipe portions × fibre per portion, quick '\n 'entries\\n'\n '  with their own value). `nutrition_daily.csv` gains `fiber_g` and `fiber_coverage_pct`, '\n 'the\\n'\n \"  share of the day's kcal from entries with a known fibre value. If the entries' kcal differ \"\n 'by\\n'\n '  more than 10 % from the summary, both stay empty. kcal and fibre per product and recipe '\n 'are\\n'\n '  looked up once and kept in `yazio_products.json` in the data repository.\\n'\n '\\n'\n '## 2.21.0 – 2026-11-25\\n'\n '\\n'\n '[#149](https://github.com/sh4rkfx/selftopo/pull/149)\\n'\n '\\n'\n '### Dashboard\\n'\n '\\n'\n '- Values from an uploaded report are entered by themselves: when the dashboard opens with '\n 'write\\n'\n '  access it reads PDFs under `files/` that no row names yet and saves unambiguous values as\\n'\n \"  confirmed (report's own date,  … (+21129)",
      "detail": null
     }
    ],
@@ -18680,11 +18684,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000379,
-    "call": 0.004123,
-    "teardown": 8.6e-05
+    "setup": 0.000329,
+    "call": 0.004723,
+    "teardown": 0.000108
    },
-   "duration_s": 0.004588
+   "duration_s": 0.00516
   },
   {
    "id": "tests/test_versions.py::test_versions_only_go_up_and_dates_never_go_back",
@@ -18697,11 +18701,11 @@
    "inputs": [
     {
      "name": "versions",
-     "value": "['2.21.0', '2.20.0', '2.19.0', '2.18.0', '2.17.0', '2.16.1']"
+     "value": "['2.22.0', '2.21.0', '2.20.0', '2.19.0', '2.18.0', '2.17.0']"
     },
     {
      "name": "count",
-     "value": "36"
+     "value": "37"
     }
    ],
    "checks": [
@@ -18710,24 +18714,24 @@
      "expr": "versions == sorted(versions, reverse=True)",
      "ok": true,
      "op": "==",
-     "left": "[(2, 21, 0), (2, 20, 0), (2, 19, 0), (2, 18, 0), (2, 17, 0), (2, 16, 1), (2, 16, 0), (2, 15, 0),\n (2, 14, 0), (2, 13, 0), (2, 12, 0), (2, 11, 0), (2, 10, 0), (2, 9, 0), (2, 8, 6), (2, 8, 5),\n (2, 8, 4), (2, 8, 3), (2, 8, 2), (2, 8, 1), (2, 8, 0), (2, 7, 3), (2, 7, 2), (2, 7, 1),\n (2, 7, 0), (2, 6, 0), (2, 5, 1), (2, 5, 0), (2, 4, 0), (2, 3, 1), (2, 3, 0), (2, 2, 1),\n (2, 2, 0), (2, 1, 0), (2, 0, 0), (1, 0, 0)]",
-     "right": "[(2, 21, 0), (2, 20, 0), (2, 19, 0), (2, 18, 0), (2, 17, 0), (2, 16, 1), (2, 16, 0), (2, 15, 0),\n (2, 14, 0), (2, 13, 0), (2, 12, 0), (2, 11, 0), (2, 10, 0), (2, 9, 0), (2, 8, 6), (2, 8, 5),\n (2, 8, 4), (2, 8, 3), (2, 8, 2), (2, 8, 1), (2, 8, 0), (2, 7, 3), (2, 7, 2), (2, 7, 1),\n (2, 7, 0), (2, 6, 0), (2, 5, 1), (2, 5, 0), (2, 4, 0), (2, 3, 1), (2, 3, 0), (2, 2, 1),\n (2, 2, 0), (2, 1, 0), (2, 0, 0), (1, 0, 0)]"
+     "left": "[(2, 22, 0), (2, 21, 0), (2, 20, 0), (2, 19, 0), (2, 18, 0), (2, 17, 0), (2, 16, 1), (2, 16, 0),\n (2, 15, 0), (2, 14, 0), (2, 13, 0), (2, 12, 0), (2, 11, 0), (2, 10, 0), (2, 9, 0), (2, 8, 6),\n (2, 8, 5), (2, 8, 4), (2, 8, 3), (2, 8, 2), (2, 8, 1), (2, 8, 0), (2, 7, 3), (2, 7, 2),\n (2, 7, 1), (2, 7, 0), (2, 6, 0), (2, 5, 1), (2, 5, 0), (2, 4, 0), (2, 3, 1), (2, 3, 0),\n (2, 2, 1), (2, 2, 0), (2, 1, 0), (2, 0, 0), (1, 0, 0)]",
+     "right": "[(2, 22, 0), (2, 21, 0), (2, 20, 0), (2, 19, 0), (2, 18, 0), (2, 17, 0), (2, 16, 1), (2, 16, 0),\n (2, 15, 0), (2, 14, 0), (2, 13, 0), (2, 12, 0), (2, 11, 0), (2, 10, 0), (2, 9, 0), (2, 8, 6),\n (2, 8, 5), (2, 8, 4), (2, 8, 3), (2, 8, 2), (2, 8, 1), (2, 8, 0), (2, 7, 3), (2, 7, 2),\n (2, 7, 1), (2, 7, 0), (2, 6, 0), (2, 5, 1), (2, 5, 0), (2, 4, 0), (2, 3, 1), (2, 3, 0),\n (2, 2, 1), (2, 2, 0), (2, 1, 0), (2, 0, 0), (1, 0, 0)]"
     },
     {
      "line": 36,
      "expr": "len(set(versions)) == len(versions)",
      "ok": true,
      "op": "==",
-     "left": "36",
-     "right": "36"
+     "left": "37",
+     "right": "37"
     },
     {
      "line": 37,
      "expr": "dates == sorted(dates, reverse=True)",
      "ok": true,
      "op": "==",
-     "left": "['2026-11-25', '2026-11-25', '2026-11-25', '2026-11-25', '2026-11-25', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-13', '2026-11-10', '2026-11-10', '2026-11-01']",
-     "right": "['2026-11-25', '2026-11-25', '2026-11-25', '2026-11-25', '2026-11-25', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-13', '2026-11-10', '2026-11-10', '2026-11-01']",
+     "left": "['2026-12-01', '2026-11-25', '2026-11-25', '2026-11-25', '2026-11-25', '2026-11-25',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-13', '2026-11-10', '2026-11-10',\n '2026-11-01']",
+     "right": "['2026-12-01', '2026-11-25', '2026-11-25', '2026-11-25', '2026-11-25', '2026-11-25',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-24',\n '2026-11-24', '2026-11-24', '2026-11-24', '2026-11-13', '2026-11-10', '2026-11-10',\n '2026-11-01']",
      "detail": null
     }
    ],
@@ -18746,11 +18750,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000207,
-    "call": 0.002434,
-    "teardown": 8.8e-05
+    "setup": 0.000236,
+    "call": 0.002958,
+    "teardown": 0.000108
    },
-   "duration_s": 0.002729
+   "duration_s": 0.003302
   },
   {
    "id": "tests/test_versions.py::test_every_version_says_what_changed",
@@ -18788,11 +18792,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000189,
-    "call": 0.000542,
-    "teardown": 8.1e-05
+    "setup": 0.000249,
+    "call": 0.000603,
+    "teardown": 0.000104
    },
-   "duration_s": 0.000812
+   "duration_s": 0.000956
   },
   {
    "id": "tests/test_versions.py::test_cli_prints_the_version",
@@ -18805,7 +18809,7 @@
    "inputs": [
     {
      "name": "out",
-     "value": "'selftopo 2.21.0'"
+     "value": "'selftopo 2.22.0'"
     }
    ],
    "checks": [
@@ -18814,8 +18818,8 @@
      "expr": "out == f\"selftopo {selftopo.__version__}\"",
      "ok": true,
      "op": "==",
-     "left": "'selftopo 2.21.0'",
-     "right": "'selftopo 2.21.0'",
+     "left": "'selftopo 2.22.0'",
+     "right": "'selftopo 2.22.0'",
      "detail": null
     }
    ],
@@ -18830,11 +18834,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000308,
-    "call": 0.002157,
-    "teardown": 0.000119
+    "setup": 0.000348,
+    "call": 0.002513,
+    "teardown": 0.000155
    },
-   "duration_s": 0.002584
+   "duration_s": 0.003016
   },
   {
    "id": "tests/test_versions.py::test_every_version_names_its_pull_request",
@@ -18872,11 +18876,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000185,
-    "call": 0.000572,
-    "teardown": 8.4e-05
+    "setup": 0.000228,
+    "call": 0.000682,
+    "teardown": 0.000105
    },
-   "duration_s": 0.000841
+   "duration_s": 0.001015
   },
   {
    "id": "tests/test_yazio.py::test_meals_are_summed_to_daily_totals",
@@ -18914,11 +18918,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000231,
-    "call": 0.001811,
-    "teardown": 9.6e-05
+    "setup": 0.00025,
+    "call": 0.002101,
+    "teardown": 0.000107
    },
-   "duration_s": 0.002138
+   "duration_s": 0.002458
   },
   {
    "id": "tests/test_yazio.py::test_missing_nutrients_count_as_zero_and_nulls_are_ignored",
@@ -18969,11 +18973,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000186,
-    "call": 0.000339,
-    "teardown": 6.6e-05
+    "setup": 0.000262,
+    "call": 0.000429,
+    "teardown": 0.000105
    },
-   "duration_s": 0.000591
+   "duration_s": 0.000796
   },
   {
    "id": "tests/test_yazio.py::test_day_without_entries_gives_no_row",
@@ -19024,11 +19028,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000181,
-    "call": 0.000395,
-    "teardown": 6.5e-05
+    "setup": 0.000223,
+    "call": 0.000503,
+    "teardown": 0.00013
    },
-   "duration_s": 0.000641
+   "duration_s": 0.000856
   },
   {
    "id": "tests/test_yazio.py::test_water_only_day_keeps_nutrients_empty",
@@ -19066,11 +19070,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00015,
-    "call": 0.000319,
-    "teardown": 7.8e-05
+    "setup": 0.000221,
+    "call": 0.000403,
+    "teardown": 0.000103
    },
-   "duration_s": 0.000547
+   "duration_s": 0.000727
   },
   {
    "id": "tests/test_yazio.py::test_normalize_adds_absolute_expiry_and_drops_unknown_fields",
@@ -19092,8 +19096,8 @@
      "expr": "set(tokens) == {\"access_token\", \"refresh_token\", \"expires_at\"}",
      "ok": true,
      "op": "==",
-     "left": "{'expires_at', 'refresh_token', 'access_token'}",
-     "right": "{'expires_at', 'refresh_token', 'access_token'}",
+     "left": "{'refresh_token', 'access_token', 'expires_at'}",
+     "right": "{'refresh_token', 'access_token', 'expires_at'}",
      "detail": null
     },
     {
@@ -19101,9 +19105,9 @@
      "expr": "3500 < tokens[\"expires_at\"] - time.time() <= 3600",
      "ok": true,
      "op": "<=",
-     "left": "3599.999751806259",
+     "left": "3599.999713897705",
      "right": "3600",
-     "detail": "where 1795613263.880655 = <built-in function time>()\nwhere <built-in function time> = time.time"
+     "detail": "where 1796109784.1154866 = <built-in function time>()\nwhere <built-in function time> = time.time"
     },
     {
      "line": 71,
@@ -19146,11 +19150,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000158,
-    "call": 0.000643,
-    "teardown": 7.8e-05
+    "setup": 0.000218,
+    "call": 0.000831,
+    "teardown": 0.000105
    },
-   "duration_s": 0.000879
+   "duration_s": 0.001154
   },
   {
    "id": "tests/test_yazio.py::test_expiry_uses_a_safety_margin",
@@ -19178,7 +19182,7 @@
      "op": "truthy",
      "left": "True",
      "right": null,
-     "detail": "where True = <function _expired>({'expires_at': 1795613293.8814974})\nwhere <function _expired> = yazio._expired"
+     "detail": "where True = <function _expired>({'expires_at': 1796109814.1166852})\nwhere <function _expired> = yazio._expired"
     },
     {
      "line": 80,
@@ -19187,7 +19191,7 @@
      "op": "falsy",
      "left": "False",
      "right": null,
-     "detail": "where False = <function _expired>({'expires_at': 1795616863.8816416})\nwhere <function _expired> = yazio._expired"
+     "detail": "where False = <function _expired>({'expires_at': 1796113384.116836})\nwhere <function _expired> = yazio._expired"
     },
     {
      "line": 81,
@@ -19218,11 +19222,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000167,
-    "call": 0.000434,
-    "teardown": 7.8e-05
+    "setup": 0.00022,
+    "call": 0.000567,
+    "teardown": 0.000103
    },
-   "duration_s": 0.000679
+   "duration_s": 0.00089
   },
   {
    "id": "tests/test_yazio.py::test_is_configured_checks_file_and_secret",
@@ -19303,11 +19307,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000532,
-    "call": 0.00088,
-    "teardown": 8.1e-05
+    "setup": 0.000636,
+    "call": 0.001128,
+    "teardown": 0.000116
    },
-   "duration_s": 0.001493
+   "duration_s": 0.00188
   },
   {
    "id": "tests/test_yazio.py::test_expired_token_is_refreshed_and_the_new_refresh_token_is_kept",
@@ -19375,11 +19379,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000433,
-    "call": 0.001185,
-    "teardown": 8.3e-05
+    "setup": 0.000551,
+    "call": 0.001449,
+    "teardown": 0.00012
    },
-   "duration_s": 0.001701
+   "duration_s": 0.00212
   },
   {
    "id": "tests/test_yazio.py::test_missing_tokens_in_ci_fail_with_instructions",
@@ -19424,11 +19428,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000498,
-    "call": 0.000295,
-    "teardown": 0.000105
+    "setup": 0.000584,
+    "call": 0.00026,
+    "teardown": 0.000116
    },
-   "duration_s": 0.000898
+   "duration_s": 0.00096
   },
   {
    "id": "tests/test_yazio.py::test_ci_logs_in_with_credentials_from_secrets_and_stores_tokens",
@@ -19522,11 +19526,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000621,
-    "call": 0.001943,
-    "teardown": 9.2e-05
+    "setup": 0.000584,
+    "call": 0.001948,
+    "teardown": 0.000126
    },
-   "duration_s": 0.002656
+   "duration_s": 0.002658
   },
   {
    "id": "tests/test_yazio.py::test_failed_refresh_falls_back_to_credentials_only_if_set",
@@ -19580,11 +19584,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000443,
-    "call": 0.000641,
-    "teardown": 9.7e-05
+    "setup": 0.000575,
+    "call": 0.000742,
+    "teardown": 0.000119
    },
-   "duration_s": 0.001181
+   "duration_s": 0.001436
   },
   {
    "id": "tests/test_yazio.py::test_sync_replaces_the_window_and_keeps_older_rows",
@@ -19605,7 +19609,7 @@
     },
     {
      "name": "stored",
-     "value": "[{'date': '2026-10-01',\n  'calories_kcal': '2000',\n  'protein_g': '',\n  'carbs_g': '',\n  'fat_g': '',\n  'water_ml': ''},\n {'date': '2026-10-28',\n  'calories_kcal': '9999',\n  'protein_g': '',\n  'carbs_g': '',\n  'fat_g': '',\n  'water_ml': ''},\n {'date': '2026-10-29',\n  'calories_kcal': '1',\n  'protein_g': '',\n  'carbs_g': '',\n  'fat_g': '',\n  'water_ml': ''}]"
+     "value": "[{'date': '2026-10-01',\n  'calories_kcal': '2000',\n  'protein_g': '',\n  'carbs_g': '',\n  'fat_g': '',\n  'water_ml': '',\n  'fiber_g': '',\n  'fiber_coverage_pct': ''},\n {'date': '2026-10-28',\n  'calories_kcal': '9999',\n  'protein_g': '',\n  'carbs_g': '',\n  'fat_g': '',\n  'water_ml': '',\n  'fiber_g': '',\n  'fiber_coverage_pct': ''},\n {'date': '2026-10-29',\n  'calories_kcal': '1',\n  'protein_g': '',\n  'carbs_g': '',\n  'fat_g': '',\n  'water_ml': '',\n  'fiber_g': '',\n  'fiber_coverage_pct': ''}]"
     },
     {
      "name": "yazio",
@@ -19647,11 +19651,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000469,
-    "call": 0.001592,
+    "setup": 0.000587,
+    "call": 0.002103,
     "teardown": 0.000116
    },
-   "duration_s": 0.002177
+   "duration_s": 0.002806
   },
   {
    "id": "tests/test_yazio.py::test_dump_adds_single_entries_and_a_few_products",
@@ -19715,11 +19719,11 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.000448,
-    "call": 0.001941,
-    "teardown": 8.3e-05
+    "setup": 0.000583,
+    "call": 0.002369,
+    "teardown": 0.000116
    },
-   "duration_s": 0.002472
+   "duration_s": 0.003068
   },
   {
    "id": "tests/test_yazio.py::test_dump_reads_products_from_a_plain_list_of_entries",
@@ -19768,11 +19772,422 @@
    "message": null,
    "trace": null,
    "durations": {
-    "setup": 0.00046,
-    "call": 0.001424,
-    "teardown": 0.000272
+    "setup": 0.00056,
+    "call": 0.00175,
+    "teardown": 0.000117
    },
-   "duration_s": 0.002156
+   "duration_s": 0.002427
+  },
+  {
+   "id": "tests/test_yazio_fiber.py::test_fiber_sums_products_recipes_and_quick_entries",
+   "name": "test_fiber_sums_products_recipes_and_quick_entries",
+   "title": "Fiber sums products recipes and quick entries",
+   "file": "tests/test_yazio_fiber.py",
+   "line": 30,
+   "critical": false,
+   "doc": "80 g oats (8 g) + 2 portions chili (24 g) + a quick entry with 3 g = 35 g; any of the fibre spellings counts.",
+   "inputs": [
+    {
+     "name": "items",
+     "value": "{'products': [{'product_id': 'oats', 'amount': 80}],\n 'recipe_portions': [{'recipe_id': 'chili', 'portion_count': 2}],\n 'simple_products': [{'name': 'Apfel',\n                      'nutrients': {'energy.energy': 52, 'nutrient.fibre': 3}}]}"
+    },
+    {
+     "name": "summary_kcal",
+     "value": "1348.0"
+    },
+    {
+     "name": "fiber",
+     "value": "35.0"
+    },
+    {
+     "name": "coverage",
+     "value": "100"
+    }
+   ],
+   "checks": [
+    {
+     "line": 41,
+     "expr": "(fiber, coverage) == (35.0, 100)",
+     "ok": true,
+     "op": "==",
+     "left": "(35.0, 100)",
+     "right": "(35.0, 100)",
+     "detail": null
+    },
+    {
+     "line": 42,
+     "expr": "plain == (8.0, 100)",
+     "ok": true,
+     "op": "==",
+     "left": "(8.0, 100)",
+     "right": "(8.0, 100)",
+     "detail": null
+    },
+    {
+     "line": 43,
+     "expr": "[yazio.fiber_value({k: 1}) for k in yazio.FIBER_KEYS] == [1.0] * len(yazio.FIBER_KEYS)",
+     "ok": true,
+     "op": "==",
+     "left": "[1.0, 1.0, 1.0, 1.0]",
+     "right": "[1.0, 1.0, 1.0, 1.0]",
+     "detail": null
+    }
+   ],
+   "planned": [
+    {
+     "line": 41,
+     "expr": "(fiber, coverage) == (35.0, 100)"
+    },
+    {
+     "line": 42,
+     "expr": "plain == (8.0, 100)"
+    },
+    {
+     "line": 43,
+     "expr": "[yazio.fiber_value({k: 1}) for k in yazio.FIBER_KEYS] == [1.0] * len(yazio.FIBER_KEYS)"
+    }
+   ],
+   "outcome": "passed",
+   "phase": "call",
+   "message": null,
+   "trace": null,
+   "durations": {
+    "setup": 0.000278,
+    "call": 0.001964,
+    "teardown": 0.000107
+   },
+   "duration_s": 0.002349
+  },
+  {
+   "id": "tests/test_yazio_fiber.py::test_coverage_counts_kcal_with_known_fibre",
+   "name": "test_coverage_counts_kcal_with_known_fibre",
+   "title": "Coverage counts kcal with known fibre",
+   "file": "tests/test_yazio_fiber.py",
+   "line": 46,
+   "critical": false,
+   "doc": "80 g oats (296 kcal, 8 g fibre) + 500 g skyr without a fibre value (315 kcal): 48 % coverage, 8 g.",
+   "inputs": [
+    {
+     "name": "result",
+     "value": "(8.0, 48)"
+    }
+   ],
+   "checks": [
+    {
+     "line": 51,
+     "expr": "out == (8.0, 48)",
+     "ok": true,
+     "op": "==",
+     "left": "(8.0, 48)",
+     "right": "(8.0, 48)",
+     "detail": null
+    }
+   ],
+   "planned": [
+    {
+     "line": 51,
+     "expr": "out == (8.0, 48)"
+    }
+   ],
+   "outcome": "passed",
+   "phase": "call",
+   "message": null,
+   "trace": null,
+   "durations": {
+    "setup": 0.000226,
+    "call": 0.000384,
+    "teardown": 0.000102
+   },
+   "duration_s": 0.000712
+  },
+  {
+   "id": "tests/test_yazio_fiber.py::test_mismatch_leaves_fibre_empty",
+   "name": "test_mismatch_leaves_fibre_empty",
+   "title": "Mismatch leaves fibre empty",
+   "file": "tests/test_yazio_fiber.py",
+   "line": 54,
+   "critical": false,
+   "doc": "Entries worth 296 kcal against a summary of 2,000 kcal (or 200) mean the amounts were read wrongly.",
+   "inputs": [
+    {
+     "name": "too_low",
+     "value": "(None, None)"
+    },
+    {
+     "name": "too_high",
+     "value": "(None, None)"
+    },
+    {
+     "name": "within",
+     "value": "(8.0, 92)"
+    },
+    {
+     "name": "partial",
+     "value": "(8.0, 33)"
+    }
+   ],
+   "checks": [
+    {
+     "line": 63,
+     "expr": "too_low == (None, None)",
+     "ok": true,
+     "op": "==",
+     "left": "(None, None)",
+     "right": "(None, None)"
+    },
+    {
+     "line": 63,
+     "expr": "too_high == (None, None)",
+     "ok": true,
+     "op": "==",
+     "left": "(None, None)",
+     "right": "(None, None)"
+    },
+    {
+     "line": 64,
+     "expr": "within == (8.0, 92)",
+     "ok": true,
+     "op": "==",
+     "left": "(8.0, 92)",
+     "right": "(8.0, 92)",
+     "detail": null
+    },
+    {
+     "line": 65,
+     "expr": "partial == (8.0, 33)",
+     "ok": true,
+     "op": "==",
+     "left": "(8.0, 33)",
+     "right": "(8.0, 33)",
+     "detail": null
+    }
+   ],
+   "planned": [
+    {
+     "line": 63,
+     "expr": "too_low == (None, None) and too_high == (None, None)"
+    },
+    {
+     "line": 64,
+     "expr": "within == (8.0, 92)"
+    },
+    {
+     "line": 65,
+     "expr": "partial == (8.0, 33)"
+    }
+   ],
+   "outcome": "passed",
+   "phase": "call",
+   "message": null,
+   "trace": null,
+   "durations": {
+    "setup": 0.000228,
+    "call": 0.001198,
+    "teardown": 0.000102
+   },
+   "duration_s": 0.001528
+  },
+  {
+   "id": "tests/test_yazio_fiber.py::test_products_are_cached_and_failures_retried",
+   "name": "test_products_are_cached_and_failures_retried",
+   "title": "Products are cached and failures retried",
+   "file": "tests/test_yazio_fiber.py",
+   "line": 68,
+   "critical": false,
+   "doc": "oats is fetched once over two days and saved; a product that fails is asked again in the next sync, not stored.",
+   "inputs": [
+    {
+     "name": "calls",
+     "value": "['products/oats', 'products/gone', 'products/gone']"
+    },
+    {
+     "name": "saved",
+     "value": "{'product': {'oats': {'fiber': 0.1, 'kcal': 3.7}}, 'recipe': {}}"
+    }
+   ],
+   "checks": [
+    {
+     "line": 88,
+     "expr": "first[0] == {\"kcal\": 3.7, \"fiber\": 0.1}",
+     "ok": true,
+     "op": "==",
+     "left": "{'kcal': 3.7, 'fiber': 0.1}",
+     "right": "{'kcal': 3.7, 'fiber': 0.1}"
+    },
+    {
+     "line": 88,
+     "expr": "first[2] is None",
+     "ok": true,
+     "op": "is",
+     "left": "None",
+     "right": "None"
+    },
+    {
+     "line": 89,
+     "expr": "saved == {\"product\": {\"oats\": {\"kcal\": 3.7, \"fiber\": 0.1}}, \"recipe\": {}}",
+     "ok": true,
+     "op": "==",
+     "left": "{'product': {'oats': {'fiber': 0.1, 'kcal': 3.7}}, 'recipe': {}}",
+     "right": "{'product': {'oats': {'kcal': 3.7, 'fiber': 0.1}}, 'recipe': {}}",
+     "detail": null
+    },
+    {
+     "line": 90,
+     "expr": "calls == [\"products/oats\", \"products/gone\", \"products/gone\"]",
+     "ok": true,
+     "op": "==",
+     "left": "['products/oats', 'products/gone', 'products/gone']",
+     "right": "['products/oats', 'products/gone', 'products/gone']",
+     "detail": null
+    }
+   ],
+   "planned": [
+    {
+     "line": 88,
+     "expr": "first[0] == {\"kcal\": 3.7, \"fiber\": 0.1} and first[2] is None"
+    },
+    {
+     "line": 89,
+     "expr": "saved == {\"product\": {\"oats\": {\"kcal\": 3.7, \"fiber\": 0.1}}, \"recipe\": {}}"
+    },
+    {
+     "line": 90,
+     "expr": "calls == [\"products/oats\", \"products/gone\", \"products/gone\"]"
+    }
+   ],
+   "outcome": "passed",
+   "phase": "call",
+   "message": null,
+   "trace": null,
+   "durations": {
+    "setup": 0.000588,
+    "call": 0.001872,
+    "teardown": 0.000115
+   },
+   "duration_s": 0.002575
+  },
+  {
+   "id": "tests/test_yazio_fiber.py::test_entry_failure_keeps_macros",
+   "name": "test_entry_failure_keeps_macros",
+   "title": "Entry failure keeps macros",
+   "file": "tests/test_yazio_fiber.py",
+   "line": 121,
+   "critical": false,
+   "doc": "The entries fail or come in an unknown shape: the day keeps 296 kcal and its macros, fibre stays empty.",
+   "inputs": [
+    {
+     "name": "failed",
+     "value": "[{'date': '2026-12-01',\n  'calories_kcal': '296',\n  'protein_g': '10.0',\n  'carbs_g': '47.0',\n  'fat_g': '6.0',\n  'water_ml': '',\n  'fiber_g': '',\n  'fiber_coverage_pct': ''}]"
+    },
+    {
+     "name": "odd",
+     "value": "[{'date': '2026-12-01',\n  'calories_kcal': '296',\n  'protein_g': '10.0',\n  'carbs_g': '47.0',\n  'fat_g': '6.0',\n  'water_ml': '',\n  'fiber_g': '',\n  'fiber_coverage_pct': ''}]"
+    }
+   ],
+   "checks": [
+    {
+     "line": 127,
+     "expr": "[(r[\"calories_kcal\"], r[\"protein_g\"], r[\"fiber_g\"], r[\"fiber_coverage_pct\"]) for r in rows] == [(\"296\", \"10.0\", \"\", \"\")]",
+     "ok": true,
+     "op": "==",
+     "left": "[('296', '10.0', '', '')]",
+     "right": "[('296', '10.0', '', '')]",
+     "detail": null
+    },
+    {
+     "line": 127,
+     "expr": "[(r[\"calories_kcal\"], r[\"protein_g\"], r[\"fiber_g\"], r[\"fiber_coverage_pct\"]) for r in rows] == [(\"296\", \"10.0\", \"\", \"\")]",
+     "ok": true,
+     "op": "==",
+     "left": "[('296', '10.0', '', '')]",
+     "right": "[('296', '10.0', '', '')]",
+     "detail": null
+    }
+   ],
+   "planned": [
+    {
+     "line": 127,
+     "expr": "[(r[\"calories_kcal\"], r[\"protein_g\"], r[\"fiber_g\"], r[\"fiber_coverage_pct\"]) for r in rows] == [(\"296\", \"10.0\", \"\", \"\")]"
+    }
+   ],
+   "outcome": "passed",
+   "phase": "call",
+   "message": null,
+   "trace": null,
+   "durations": {
+    "setup": 0.000561,
+    "call": 0.0022,
+    "teardown": 0.00012
+   },
+   "duration_s": 0.002881
+  },
+  {
+   "id": "tests/test_yazio_fiber.py::test_new_columns_and_old_files",
+   "name": "test_new_columns_and_old_files",
+   "title": "New columns and old files",
+   "file": "tests/test_yazio_fiber.py",
+   "line": 130,
+   "critical": false,
+   "doc": "A sync writes fiber_g and fiber_coverage_pct; a stored row from before keeps its values with the new columns empty.",
+   "inputs": [
+    {
+     "name": "rows",
+     "value": "[{'date': '2026-10-01',\n  'calories_kcal': '2000',\n  'protein_g': '',\n  'carbs_g': '',\n  'fat_g': '',\n  'water_ml': '',\n  'fiber_g': '',\n  'fiber_coverage_pct': ''},\n {'date': '2026-12-01',\n  'calories_kcal': '296',\n  'protein_g': '10.0',\n  'carbs_g': '47.0',\n  'fat_g': '6.0',\n  'water_ml': '',\n  'fiber_g': '8.0',\n  'fiber_coverage_pct': '100'}]"
+    }
+   ],
+   "checks": [
+    {
+     "line": 137,
+     "expr": "list(rows[0]) == yazio.FIELDS",
+     "ok": true,
+     "op": "==",
+     "left": "['date', 'calories_kcal', 'protein_g', 'carbs_g', 'fat_g', 'water_ml', 'fiber_g',\n 'fiber_coverage_pct']",
+     "right": "['date', 'calories_kcal', 'protein_g', 'carbs_g', 'fat_g', 'water_ml', 'fiber_g',\n 'fiber_coverage_pct']",
+     "detail": null
+    },
+    {
+     "line": 138,
+     "expr": "[(r[\"date\"], r[\"calories_kcal\"], r[\"fiber_g\"], r[\"fiber_coverage_pct\"]) for r in rows] == [\n        (\"2026-10-01\", \"2000\", \"\", \"\"), (\"2026-12-01\", \"296\", \"8.0\", \"100\")]",
+     "ok": true,
+     "op": "==",
+     "left": "[('2026-10-01', '2000', '', ''), ('2026-12-01', '296', '8.0', '100')]",
+     "right": "[('2026-10-01', '2000', '', ''), ('2026-12-01', '296', '8.0', '100')]",
+     "detail": null
+    },
+    {
+     "line": 140,
+     "expr": "json.loads((tmp_path / \"yazio_products.json\").read_text(encoding=\"utf-8\"))[\"product\"] == {\"oats\": {\"kcal\": 3.7, \"fiber\": 0.1}}",
+     "ok": true,
+     "op": "==",
+     "left": "{'oats': {'fiber': 0.1, 'kcal': 3.7}}",
+     "right": "{'oats': {'kcal': 3.7, 'fiber': 0.1}}",
+     "detail": null
+    }
+   ],
+   "planned": [
+    {
+     "line": 137,
+     "expr": "list(rows[0]) == yazio.FIELDS"
+    },
+    {
+     "line": 138,
+     "expr": "[(r[\"date\"], r[\"calories_kcal\"], r[\"fiber_g\"], r[\"fiber_coverage_pct\"]) for r in rows] == [\n        (\"2026-10-01\", \"2000\", \"\", \"\"), (\"2026-12-01\", \"296\", \"8.0\", \"100\")]"
+    },
+    {
+     "line": 140,
+     "expr": "json.loads((tmp_path / \"yazio_products.json\").read_text(encoding=\"utf-8\"))[\"product\"] == {\"oats\": {\"kcal\": 3.7, \"fiber\": 0.1}}"
+    }
+   ],
+   "outcome": "passed",
+   "phase": "call",
+   "message": null,
+   "trace": null,
+   "durations": {
+    "setup": 0.000602,
+    "call": 0.00288,
+    "teardown": 0.000373
+   },
+   "duration_s": 0.003855
   }
  ]
 }
