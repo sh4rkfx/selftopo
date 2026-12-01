@@ -90,6 +90,7 @@ an experiment), **data** (a data-quality rule). Numbers follow the concept's cat
 | 19 | `blood-pressure-elevated` | always | Mean 120–139 / 70–89 mmHg | Endurance 2–3× a week, less salt, weight goal | B: [Cornelissen 2013](https://pubmed.ncbi.nlm.nih.gov/23525435/), [He 2013](https://doi.org/10.1136/bmj.f1325), [Neter 2003](https://doi.org/10.1161/01.HYP.0000094221.86888.AE) |
 | 20 | `late-meal` | sleep goal | Late meal logged on 3 or more of 28 days and the sleep score lower in the nights after | Experiment: 14 days, last big meal 3 h before sleep | C |
 | 21 | `weighing` | weight goal | Fewer than 4 weigh-ins in 7 days | Weigh every morning | data: [Zheng 2015](https://pubmed.ncbi.nlm.nih.gov/25521523/), [Madigan 2015](https://pubmed.ncbi.nlm.nih.gov/26293454/) |
+| 22 | `fiber` | any goal, YAZIO fibre | Fibre below 25 g in the 7-day mean, from at least 4 days that are completely logged and whose entries have a fibre value for at least 90 % of their kcal | Raise fibre to 30 g a day (oats, pulses, wholegrain bread, linseed) | B: [Reynolds 2019](https://doi.org/10.1016/S0140-6736(18)31809-9) |
 
 Lifestyle Logging names depend on the app language; rules 7, 11 and 20 match `alcohol`/`Alkohol`,
 `caffeine`/`Koffein` and `late meal`/`spätes Essen`.

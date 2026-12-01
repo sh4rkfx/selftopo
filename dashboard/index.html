@@ -3714,7 +3714,11 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 "Ballaststoffe in Gramm pro vollständig geloggtem Tag. YAZIO nennt sie nicht in der Tagessumme; selftopo zählt sie aus den einzelnen Einträgen zusammen. Ein Tag zählt nur, wenn Einträge mit Ballaststoffwert mindestens 90 % seiner Kalorien ausmachen; Schnelleinträge nur mit Kalorien und Produkte ohne Angabe senken diesen Anteil.": "Fibre in grams per fully logged day. YAZIO does not include it in the daily total; selftopo adds it up from the single entries. A day counts only when entries with a fibre value make up at least 90 % of its calories; quick entries with calories only and products without a value lower this share.",
 "Die DGE nennt für Erwachsene mindestens 30 g pro Tag, die EFSA 25 g. In der Übersichtsarbeit von Reynolds und Kollegen (2019, The Lancet, 185 Kohortenstudien und 58 Interventionsstudien) hatten Menschen mit 25 bis 29 g pro Tag ein um 15 bis 30 % geringeres Risiko für Sterblichkeit, koronare Herzkrankheit, Typ-2-Diabetes und Darmkrebs als die mit den wenigsten Ballaststoffen; mehr ging mit noch etwas geringerem Risiko einher.": "The German Nutrition Society (DGE) gives at least 30 g per day for adults, EFSA 25 g. In the review by Reynolds and colleagues (2019, The Lancet, 185 cohort studies and 58 trials), people eating 25 to 29 g per day had a 15 to 30 % lower risk of death, coronary heart disease, type 2 diabetes and colorectal cancer than those eating the least fibre; more went with a slightly lower risk still.",
 "Quelle: nutrition_daily.csv · fiber_g, fiber_coverage_pct (YAZIO, aus den Einzeleinträgen)": "Source: nutrition_daily.csv · fiber_g, fiber_coverage_pct (YAZIO, from the single entries)",
-"25 und 30 g": "25 and 30 g"
+"25 und 30 g": "25 and 30 g",
+"Ballaststoffe auf {0} g pro Tag anheben, z. B. mit Haferflocken, Hülsenfrüchten, Vollkornbrot oder Leinsamen": "Raise fibre to {0} g a day, e.g. with oats, pulses, wholegrain bread or linseed",
+"Du isst im Mittel {0} g pro Tag. Mit 25 bis 29 g pro Tag war das Risiko für Sterblichkeit, Herzkrankheit, Typ-2-Diabetes und Darmkrebs um 15 bis 30 % geringer als mit den wenigsten Ballaststoffen.": "You eat {0} g a day on average. With 25 to 29 g a day, the risk of death, heart disease, type 2 diabetes and colorectal cancer was 15 to 30 % lower than with the least fibre.",
+"Ballaststoffe g/Tag, 7-Tage-Mittel": "Fibre g/day, 7-day mean",
+"{0} g/Tag": "{0} g/day"
 }
 </script>
 <script>
@@ -3743,7 +3747,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   const DATE_LOCALE = LANG === "de" ? "de-AT" : "en-GB";
   // Semantic version of this dashboard, the same as selftopo.__version__ and the newest entry in
   // CHANGELOG.md (tests/test_versions.py keeps the three equal)
-  const APP_VERSION = "2.23.0";
+  const APP_VERSION = "2.24.0";
   // Day and month: "24.11." in German; in English "24 Nov", because "24/11" reads as a fraction
   // or, to US readers, as month/day
   const DM = LANG === "de" ? { day: "2-digit", month: "2-digit" } : { day: "numeric", month: "short" };
