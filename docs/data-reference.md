@@ -188,6 +188,14 @@ meals of the day.
 | `calories_kcal` | Energy intake. Empty on days with water entries but no food |
 | `protein_g`, `carbs_g`, `fat_g` | Grams per day, rounded to 0.1 |
 | `water_ml` | Logged water intake |
+| `fiber_g` | Fibre in grams, summed from the day's single entries (the daily summary has none). Empty when the entries cannot be read or their kcal differ by more than 10 % from `calories_kcal` |
+| `fiber_coverage_pct` | Share of `calories_kcal` that comes from entries with a known fibre value. Quick entries with kcal only and products without a fibre value lower it; the dashboard counts a day's fibre only from 90 % |
+
+Fibre per gram of a product, or per portion of a recipe, is looked up once and kept in
+`yazio_products.json` next to the CSV files (`{"product": {id: {"kcal", "fiber"}}, "recipe": …}`).
+A failed lookup is not stored and is tried again at the next sync. YAZIO does not document the
+fibre key; `nutrient.dietaryfiber`, `nutrient.dietary_fiber`, `nutrient.fiber` and
+`nutrient.fibre` are read (`yazio.FIBER_KEYS`).
 
 A partly logged day is indistinguishable from a day of low intake. The dashboard and the analysis
 therefore treat days under 1,200 kcal (`MIN_COMPLETE_KCAL`) and the running day as not fully
