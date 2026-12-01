@@ -6,6 +6,19 @@ wording change the patch version; within a major version, data files and setting
 compatible. The workflow in each data repository follows the tag of its major version (`v2`,
 before that `v1`).
 
+## 2.23.0 – 2026-12-01
+
+[#154](https://github.com/sh4rkfx/selftopo/pull/154)
+
+### Dashboard
+
+- Ernährung shows fibre: a card *Ballaststoffe pro Tag* with daily values, the 7-day mean and
+  lines at 25 g (EFSA) and 30 g (DGE), and a chip in the area summary (a warning below 25 g,
+  good from 30 g). A day counts only when it is completely logged and entries with a fibre
+  value make up at least 90 % of its kcal. The sample data has fibre too.
+- Reference lines close to each other put the lower label below its line, so the labels no
+  longer touch (fibre 25/30 g, weight pace −0.5/−1 %).
+
 ## 2.22.0 – 2026-12-01
 
 [#153](https://github.com/sh4rkfx/selftopo/pull/153)

@@ -899,6 +899,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     <symbol id="i-refresh" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10.5a6 6 0 1 1-1.9-4.9"/><path d="M15.5 3v3.5H12"/></g></symbol>
     <symbol id="i-install" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5v9M6.5 9l3.5 3.5L13.5 9"/><path d="M4 14v1.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V14"/></g></symbol>
     <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.8 2.5-5 .3 1.8 1.2 2.8 2.5 3 0-3-1-5.5 0-8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19 13 11"/></g></symbol>
     <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3c3.5 0 6.5 5.5 6.5 10a6.5 6.5 0 0 1-13 0C5.5 8.5 8.5 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
     <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3v9h9M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
     <symbol id="i-balance" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -1169,6 +1170,16 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
         </div>
         <div class="legend"><span><i class="key-line" style="background:var(--s1)"></i>Ø 7 Tage</span><span><i class="key-dot" style="background:var(--s1)"></i>Tageswert</span><span><i class="key-dash"></i>1,6 und 2,2 g/kg</span></div>
         <div class="chart-host" id="c-protein"></div>
+      </div>
+      <div class="card" data-tab="Ballaststoffe" data-icon="leaf">
+        <div class="card-head"><h3>Ballaststoffe pro Tag</h3><p class="sub" id="fiber-sub"></p></div>
+        <div class="info" hidden>
+          <p>Ballaststoffe in Gramm pro vollständig geloggtem Tag. YAZIO nennt sie nicht in der Tagessumme; selftopo zählt sie aus den einzelnen Einträgen zusammen. Ein Tag zählt nur, wenn Einträge mit Ballaststoffwert mindestens 90 % seiner Kalorien ausmachen; Schnelleinträge nur mit Kalorien und Produkte ohne Angabe senken diesen Anteil.</p>
+          <p>Die DGE nennt für Erwachsene mindestens 30 g pro Tag, die EFSA 25 g. In der Übersichtsarbeit von Reynolds und Kollegen (2019, The Lancet, 185 Kohortenstudien und 58 Interventionsstudien) hatten Menschen mit 25 bis 29 g pro Tag ein um 15 bis 30 % geringeres Risiko für Sterblichkeit, koronare Herzkrankheit, Typ-2-Diabetes und Darmkrebs als die mit den wenigsten Ballaststoffen; mehr ging mit noch etwas geringerem Risiko einher.</p>
+          <p class="source">Quelle: nutrition_daily.csv · fiber_g, fiber_coverage_pct (YAZIO, aus den Einzeleinträgen)</p>
+        </div>
+        <div class="legend"><span><i class="key-line" style="background:var(--s1)"></i>Ø 7 Tage</span><span><i class="key-dot" style="background:var(--s1)"></i>Tageswert</span><span><i class="key-dash"></i>25 und 30 g</span></div>
+        <div class="chart-host" id="c-fiber"></div>
       </div>
       <div class="card" data-tab="Bilanz" data-icon="balance">
         <div class="card-head"><h3>Energiebilanz und Gewicht</h3><p class="sub" id="balance-sub"></p></div>
@@ -3692,7 +3703,18 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 "1 Wert": "1 value",
 "{0} Werte": "{0} values",
 "Aus {0} automatisch eingetragen: {1}; {2} warten unten auf dich.": "Entered automatically from {0}: {1}; {2} wait for you below.",
-"Aus {0} automatisch eingetragen: {1}.": "Entered automatically from {0}: {1}."
+"Aus {0} automatisch eingetragen: {1}.": "Entered automatically from {0}: {1}.",
+"Ballaststoffe": "Fibre",
+"Ballaststoffe pro Tag": "Fibre per day",
+"Ø 7 Tage {0} g · an {1} von {2} Tagen ab {3} g": "7-day mean {0} g · {1} of {2} days from {3} g",
+"Noch zu wenige Tage für ein 7-Tage-Mittel.": "Too few days for a 7-day mean yet.",
+"Ballaststoffe erscheinen nach dem nächsten Abruf aus YAZIO, an Tagen, deren Einträge zu mindestens 90 % einen Ballaststoffwert haben.": "Fibre appears after the next fetch from YAZIO, on days whose entries have a fibre value for at least 90 % of their calories.",
+"Ballaststoffe in Gramm pro Tag": "Fibre in grams per day",
+"Ballaststoffe unter {0} g": "Fibre below {0} g",
+"Ballaststoffe in Gramm pro vollständig geloggtem Tag. YAZIO nennt sie nicht in der Tagessumme; selftopo zählt sie aus den einzelnen Einträgen zusammen. Ein Tag zählt nur, wenn Einträge mit Ballaststoffwert mindestens 90 % seiner Kalorien ausmachen; Schnelleinträge nur mit Kalorien und Produkte ohne Angabe senken diesen Anteil.": "Fibre in grams per fully logged day. YAZIO does not include it in the daily total; selftopo adds it up from the single entries. A day counts only when entries with a fibre value make up at least 90 % of its calories; quick entries with calories only and products without a value lower this share.",
+"Die DGE nennt für Erwachsene mindestens 30 g pro Tag, die EFSA 25 g. In der Übersichtsarbeit von Reynolds und Kollegen (2019, The Lancet, 185 Kohortenstudien und 58 Interventionsstudien) hatten Menschen mit 25 bis 29 g pro Tag ein um 15 bis 30 % geringeres Risiko für Sterblichkeit, koronare Herzkrankheit, Typ-2-Diabetes und Darmkrebs als die mit den wenigsten Ballaststoffen; mehr ging mit noch etwas geringerem Risiko einher.": "The German Nutrition Society (DGE) gives at least 30 g per day for adults, EFSA 25 g. In the review by Reynolds and colleagues (2019, The Lancet, 185 cohort studies and 58 trials), people eating 25 to 29 g per day had a 15 to 30 % lower risk of death, coronary heart disease, type 2 diabetes and colorectal cancer than those eating the least fibre; more went with a slightly lower risk still.",
+"Quelle: nutrition_daily.csv · fiber_g, fiber_coverage_pct (YAZIO, aus den Einzeleinträgen)": "Source: nutrition_daily.csv · fiber_g, fiber_coverage_pct (YAZIO, from the single entries)",
+"25 und 30 g": "25 and 30 g"
 }
 </script>
 <script>
@@ -3721,7 +3743,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   const DATE_LOCALE = LANG === "de" ? "de-AT" : "en-GB";
   // Semantic version of this dashboard, the same as selftopo.__version__ and the newest entry in
   // CHANGELOG.md (tests/test_versions.py keeps the three equal)
-  const APP_VERSION = "2.22.0";
+  const APP_VERSION = "2.23.0";
   // Day and month: "24.11." in German; in English "24 Nov", because "24/11" reads as a fraction
   // or, to US readers, as month/day
   const DM = LANG === "de" ? { day: "2-digit", month: "2-digit" } : { day: "numeric", month: "short" };
@@ -3842,6 +3864,10 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   const MIN_COMPLETE_KCAL = 1200;
   const PROTEIN_REFS = [1.6, 2.2]; // g per kg body weight, Morton et al. 2018 (plateau and upper 95 % bound)
   const KCAL_PER_KG = 7700;        // rough energy content of one kg of body weight
+  // Fibre per day: EFSA's adequate intake (25 g) and the DGE reference value (30 g)
+  const FIBER_REFS = [25, 30];
+  // A day's fibre counts only when entries with a known fibre value make up this share of its kcal
+  const FIBER_MIN_COVERAGE = 90;
   // Hevy exercises holding grip-strength measurements (kg per set), same defaults as
   // selftopo/config.py; "grip_exercises" in settings.json replaces them. They are no training
   // sets: no hard sets, tonnage or e1RM.
@@ -4739,6 +4765,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
         nutrition.push({
           date, calories_kcal: Math.round(kcal * share), protein_g: (protein * share).toFixed(1),
           carbs_g: (carbs * share).toFixed(1), fat_g: (fat * share).toFixed(1),
+          fiber_g: (carbs * share * (0.1 + 0.03 * Math.sin(i / 5))).toFixed(1), fiber_coverage_pct: i % 9 === 4 ? 70 : 96,
           water_ml: foodRnd() < 0.55 ? Math.round((1500 + foodRnd() * 1500) / 250) * 250 : "",
         });
       }
@@ -5203,6 +5230,27 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 
   // ------------------------------------------------------------------ model
 
+  // Fibre of a YAZIO day, or null when the day is not completely logged or not covered well enough
+  function fiberOf(food, complete) {
+    const g = num(food?.fiber_g), coverage = num(food?.fiber_coverage_pct);
+    return complete && g != null && coverage != null && coverage >= FIBER_MIN_COVERAGE ? g : null;
+  }
+  // Chip level of a fibre mean: a warning below 25 g, good from 30 g, neutral in between
+  function fiberLevel(g) {
+    return g == null ? "neutral" : g < FIBER_REFS[0] ? "warn" : g >= FIBER_REFS[1] ? "good" : "neutral";
+  }
+  // The line under the fibre card: 7-day mean and days from 30 g, or when fibre will appear
+  function fiberText(days, hasNutrition) {
+    const counted = days.filter((d) => d.fiberG != null);
+    const last = days.filter((d) => d.fiberG7 != null).pop();
+    if (last) {
+      return T("Ø 7 Tage {0} g · an {1} von {2} Tagen ab {3} g", [fmt(last.fiberG7), counted.filter((d) => d.fiberG >= FIBER_REFS[1]).length, counted.length, FIBER_REFS[1]]);
+    }
+    if (!hasNutrition) return T("Kalorien, Makronährstoffe und Energiebilanz erscheinen hier, sobald nutrition_daily.csv im Daten-Repository liegt.");
+    return counted.length
+      ? T("Noch zu wenige Tage für ein 7-Tage-Mittel.")
+      : T("Ballaststoffe erscheinen nach dem nächsten Abruf aus YAZIO, an Tagen, deren Einträge zu mindestens 90 % einen Ballaststoffwert haben.");
+  }
   function rollingMean(days, key, out, window, minCount = 1) {
     for (let i = 0; i < days.length; i++) {
       let sum = 0, n = 0;
@@ -5271,6 +5319,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
         kcalIn, foodComplete: complete, water: food ? num(food.water_ml) : null,
         foodRaw: food ? { p: num(food.protein_g), c: num(food.carbs_g), f: num(food.fat_g), alc: num(food.alcohol_g) } : null,
         kcal: only(kcalIn), proteinG: only(num(food?.protein_g)), carbsG: only(num(food?.carbs_g)), fatG: only(num(food?.fat_g)),
+        fiberG: fiberOf(food, complete),
         t,
         weight, fatPct, bmi: num(r.bmi),
         fatKg: num(r.fat_mass_kg) ?? (weight != null && fatPct != null ? weight * fatPct / 100 : null),
@@ -5331,6 +5380,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     for (const d of days) d.balance = d.kcal != null && d.kcalBurned != null ? d.kcal - d.kcalBurned : null;
     rollingMean(days, "kcal", "kcal7", 7, 3);
     rollingMean(days, "proteinG", "proteinG7", 7, 3);
+    rollingMean(days, "fiberG", "fiberG7", 7, 3);
     rollingMean(days, "balance", "balance7", 7, 3);
     for (const d of days) d.burnedFull = d.t < today ? d.kcalBurned : null; // the running day is not over yet
     rollingMean(days, "burnedFull", "burned7", 7, 3);
@@ -5733,11 +5783,16 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
       const left = xx > f.m.l + f.pw * 0.7;
       if (mk.label) svgText(f.root, left ? xx - 4 : xx + 4, f.m.t + 11, mk.label, "ref-label", left ? "end" : "start");
     }
-    // Reference values such as a target, drawn dashed and labelled at the left edge
-    for (const r of refs) {
+    // Reference values such as a target, drawn dashed and labelled at the left edge. A label that
+    // would touch the one of a close higher line goes below its own line (fibre: 25 and 30 g).
+    let labelAbove = -Infinity;
+    for (const r of [...refs].sort((a, b) => b.v - a.v)) {
       const yy = y(r.v);
       svg("line", { x1: f.m.l, x2: f.m.l + f.pw, y1: yy, y2: yy, class: "ref-line" }, f.root);
-      if (r.label) svgText(f.root, f.m.l + 6, yy - 5, r.label, "ref-label");
+      if (!r.label) continue;
+      const below = yy - labelAbove < 24;
+      svgText(f.root, f.m.l + 6, below ? yy + 13 : yy - 5, r.label, "ref-label");
+      labelAbove = yy;
     }
 
     for (const s of series) {
@@ -6597,7 +6652,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 
   // Which area a variable of insights.json belongs to; drivers are what you do, outcomes what follows
   const FINDING_AREAS = {
-    calories_kcal: "ernaehrung", protein_g: "ernaehrung", carbs_g: "ernaehrung", fat_g: "ernaehrung",
+    calories_kcal: "ernaehrung", protein_g: "ernaehrung", carbs_g: "ernaehrung", fat_g: "ernaehrung", fiber_g: "ernaehrung",
     stress_avg: "erholung", hrv: "erholung", resting_hr: "erholung", readiness: "erholung", body_battery: "erholung",
     bedtime_min: "schlaf", sleep_hours: "schlaf", sleep_score: "schlaf",
     hard_sets: "sport", tonnage_t: "sport", strength_form_pct: "sport",
@@ -6698,11 +6753,13 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     // Ernährung
     const food = days.filter((d) => d.foodComplete);
     const kcal = mean(food.map((d) => d.kcal)), perKg = mean(food.map((d) => d.proteinKg)), bal = mean(food.map((d) => d.balance));
+    const fiber = mean(food.map((d) => d.fiberG).filter((v) => v != null));
     put("ernaehrung", !M.hasNutrition
       ? [C(() => openPrefs("setup"), T("YAZIO einrichten"), "ernaehrung", T("nicht eingerichtet"))]
       : food.length
         ? [C("kcal-sub", T("Kalorien pro Tag, Mittel der vollständig geloggten Tage"), "flame", `${fmt(kcal)} kcal`),
           perKg != null ? CV("protein-sub", T("Eiweiß pro kg Körpergewicht"), T("Eiweiß unter {0} g/kg", [fmt(PROTEIN_REFS[0], 1)]), "egg", `${fmt(perKg, 1)} g/kg`, perKg < PROTEIN_REFS[0] ? "warn" : "good") : null,
+          fiber != null ? CV("fiber-sub", T("Ballaststoffe pro Tag"), T("Ballaststoffe unter {0} g", [FIBER_REFS[0]]), "leaf", `${fmt(fiber)} g`, fiberLevel(fiber)) : null,
           bal != null ? C("balance-sub", T("Energiebilanz: YAZIO minus Verbrauch laut Garmin"), "balance", T("{0} kcal/Tag", [fmtSigned(bal)])) : null,
           C("kcal-sub", T("Vollständig geloggte Tage im Zeitraum"), "calendar", T("{0}/{1} Tage", [food.length, days.length]))]
         : [C("kcal-sub", T("Kalorien pro Tag"), "ernaehrung", T("kein geloggter Tag"))],
@@ -8569,6 +8626,18 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
         { label: "7-Tage-Mittel", color: "var(--s1)", data: series("proteinKg7"), fmt: (v) => `${fmt(v, 1)} g/kg`, endLabel: true },
       ],
     }) : emptyNote(host, $("protein-sub").textContent)));
+
+    // Fibre per day against 25 and 30 g
+    const fiberDays = days.filter((d) => d.fiberG != null);
+    $("fiber-sub").textContent = fiberText(days, M.hasNutrition);
+    mount("c-fiber", (host) => (fiberDays.length ? timeChart(host, {
+      x0, x1, label: T("Ballaststoffe in Gramm pro Tag"),
+      refs: FIBER_REFS.map((v) => ({ v, label: `${v} g` })),
+      series: [
+        { label: T("Tageswert"), kind: "dots", color: "var(--s1)", data: series("fiberG"), fmt: (v) => `${fmt(v, 1)} g` },
+        { label: "7-Tage-Mittel", color: "var(--s1)", data: series("fiberG7"), fmt: (v) => `${fmt(v)} g`, endLabel: true },
+      ],
+    }) : emptyNote(host, $("fiber-sub").textContent)));
 
     // Energy balance against the measured change in weight
     const balanceDays = food.filter((d) => d.balance != null);
