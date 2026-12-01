@@ -6,6 +6,19 @@ wording change the patch version; within a major version, data files and setting
 compatible. The workflow in each data repository follows the tag of its major version (`v2`,
 before that `v1`).
 
+## 2.22.0 – 2026-12-01
+
+[#153](https://github.com/sh4rkfx/selftopo/pull/153)
+
+### Sync
+
+- Fibre per day from YAZIO: the daily summary has none, so the sync sums it from the day's single
+  entries (product amount × fibre per gram, recipe portions × fibre per portion, quick entries
+  with their own value). `nutrition_daily.csv` gains `fiber_g` and `fiber_coverage_pct`, the
+  share of the day's kcal from entries with a known fibre value. If the entries' kcal differ by
+  more than 10 % from the summary, both stay empty. kcal and fibre per product and recipe are
+  looked up once and kept in `yazio_products.json` in the data repository.
+
 ## 2.21.0 – 2026-11-25
 
 [#149](https://github.com/sh4rkfx/selftopo/pull/149)

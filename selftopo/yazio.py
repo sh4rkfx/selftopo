@@ -1,8 +1,10 @@
-"""Daily food intake from YAZIO: calories, protein, carbohydrates, fat and water, one CSV row per day.
+"""Daily food intake from YAZIO: calories, protein, carbohydrates, fat, water and fibre, one CSV row per day.
 
 YAZIO has no public API. This module talks to the private API of the YAZIO app, the same one the
 app uses, with the app's own client credentials. It can break or be blocked without notice, and
-YAZIO's terms may not allow it. Only the five daily totals are read, never the individual meals.
+YAZIO's terms may not allow it. The daily summary gives energy, macros and water. Fibre is not in
+it: it is summed from the day's single entries and the fibre per gram of each product, which is
+looked up once and kept in yazio_products.json (numbers only, no names).
 """
 
 from __future__ import annotations
@@ -25,10 +27,14 @@ from .csvstore import read_rows, write_rows
 
 log = logging.getLogger(__name__)
 
-FIELDS = ["date", "calories_kcal", "protein_g", "carbs_g", "fat_g", "water_ml"]
+FIELDS = ["date", "calories_kcal", "protein_g", "carbs_g", "fat_g", "water_ml", "fiber_g", "fiber_coverage_pct"]
 
 # Nutrient keys in the daily summary: kcal for energy, grams for the macronutrients.
 ENERGY, PROTEIN, CARBS, FAT = "energy.energy", "nutrient.protein", "nutrient.carb", "nutrient.fat"
+# Fibre in a product's or recipe's nutrients; YAZIO's key is not documented, so the likely spellings
+FIBER_KEYS = ("nutrient.dietaryfiber", "nutrient.dietary_fiber", "nutrient.fiber", "nutrient.fibre")
+# The entries' kcal may differ this much from the daily summary; more means the mapping is wrong
+FIBER_MAX_MISMATCH = 0.10
 
 # Client credentials embedded in every YAZIO app installation (they identify the app, not you).
 # Override with YAZIO_CLIENT_ID and YAZIO_CLIENT_SECRET if YAZIO ever rotates them.
@@ -220,6 +226,147 @@ def parse_daily_summary(payload: dict[str, Any] | None) -> dict[str, Any] | None
     }
 
 
+# --------------------------------------------------------------------------- fibre
+
+
+def _number(value: Any) -> float | None:
+    try:
+        return None if value is None or isinstance(value, bool) else float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def fiber_value(nutrients: Any) -> float | None:
+    """Fibre in a nutrients dict under any of FIBER_KEYS, or None."""
+    if not isinstance(nutrients, dict):
+        return None
+    for key in FIBER_KEYS:
+        if (value := _number(nutrients.get(key))) is not None:
+            return value
+    return None
+
+
+def entries(items: Any) -> list[tuple[str, dict[str, Any]]]:
+    """The day's single entries as (kind, entry): "product", "recipe" or "simple".
+
+    `user/consumed-items` gives either one list or a dict of lists (products, recipe_portions,
+    simple_products). Anything else raises ValueError, so the day keeps its fibre empty.
+    """
+    if isinstance(items, list):
+        lists = [items]
+    elif isinstance(items, dict):
+        lists = [v for v in items.values() if isinstance(v, list)]
+    else:
+        raise ValueError("consumed items: unknown shape")
+    out = []
+    for entry in (e for one in lists for e in one):
+        if not isinstance(entry, dict):
+            raise ValueError("consumed items: entry is not an object")
+        kind = "product" if entry.get("product_id") else "recipe" if entry.get("recipe_id") else "simple"
+        out.append((kind, entry))
+    return out
+
+
+def per_unit(response: Any) -> dict[str, float | None] | None:
+    """kcal and fibre per gram of a product (or per portion of a recipe), from its lookup."""
+    nutrients = (response or {}).get("nutrients") if isinstance(response, dict) else None
+    kcal = _number((nutrients or {}).get(ENERGY))
+    if kcal is None:
+        return None
+    return {"kcal": kcal, "fiber": fiber_value(nutrients)}
+
+
+def parse_fiber(items: Any, summary_kcal: float | None, lookup) -> tuple[float | None, float | None]:
+    """Fibre in g and its coverage in % of the day's kcal, or (None, None).
+
+    `lookup(kind, id)` gives {"kcal", "fiber"} per gram (product) or per portion (recipe), or None.
+    Coverage is the share of the summary's kcal that comes from entries with a known fibre value.
+    If the entries' kcal differ from the summary by more than FIBER_MAX_MISMATCH (only too much
+    counts when a lookup failed), the amounts were read wrongly and both stay empty.
+    """
+    if not summary_kcal or summary_kcal <= 0:
+        return None, None
+    try:
+        day = entries(items)
+    except ValueError:
+        return None, None
+    if not day:
+        return None, None
+    kcal_all = kcal_fiber = fiber = 0.0
+    complete = True
+    for kind, entry in day:
+        if kind == "simple":
+            info, factor = per_unit(entry), 1.0
+        elif kind == "product":
+            info, factor = lookup("product", str(entry["product_id"])), _number(entry.get("amount"))
+        else:
+            info, factor = lookup("recipe", str(entry["recipe_id"])), _number(entry.get("portion_count")) or 1.0
+        if info is None or factor is None:
+            complete = False
+            continue
+        kcal = info["kcal"] * factor
+        kcal_all += kcal
+        if info.get("fiber") is not None:
+            kcal_fiber += kcal
+            fiber += info["fiber"] * factor
+    if kcal_all > summary_kcal * (1 + FIBER_MAX_MISMATCH):
+        return None, None
+    if complete and kcal_all < summary_kcal * (1 - FIBER_MAX_MISMATCH):
+        return None, None
+    return round(fiber, 1), round(min(100.0, kcal_fiber / summary_kcal * 100))
+
+
+class Lookups:
+    """kcal and fibre per product and recipe, cached in yazio_products.json across syncs.
+
+    Only successful lookups are stored; a failed one is tried again at the next sync.
+    """
+
+    def __init__(self, api: Any, path: Path) -> None:
+        self.api, self.path = api, path
+        try:
+            self.cache = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            self.cache = {}
+        for kind in ("product", "recipe"):
+            self.cache.setdefault(kind, {})
+        self.failed: set[tuple[str, str]] = set()
+
+    def __call__(self, kind: str, key: str) -> dict[str, float | None] | None:
+        if key in self.cache[kind]:
+            return self.cache[kind][key]
+        if (kind, key) in self.failed:
+            return None
+        try:
+            info = per_unit(self.api.get(f"{kind}s/{key}"))
+        except (requests.RequestException, ValueError) as exc:
+            log.debug("YAZIO: %s %s not found: %s", kind, key, exc)
+            info = None
+        time.sleep(config.YAZIO_REQUEST_DELAY_S)
+        if info is None:
+            self.failed.add((kind, key))
+            return None
+        self.cache[kind][key] = info
+        return info
+
+    def save(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(self.cache, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def day_fiber(api: Any, day: date, summary_kcal: float | None, lookup: Lookups) -> dict[str, Any]:
+    """fiber_g and fiber_coverage_pct of one day; both empty when the entries cannot be read."""
+    if not summary_kcal:
+        return {}
+    try:
+        items = api.get("user/consumed-items", date=day.isoformat())
+    except (requests.RequestException, ValueError) as exc:
+        log.warning("YAZIO: entries of %s not read (%s); fibre stays empty", day, exc)
+        return {}
+    fiber, coverage = parse_fiber(items, summary_kcal, lookup)
+    return {"fiber_g": fiber, "fiber_coverage_pct": coverage} if fiber is not None else {}
+
+
 # --------------------------------------------------------------------------- sync
 
 
@@ -227,23 +374,26 @@ def sync(days: int, refresh: bool = False) -> None:  # noqa: ARG001 - the window
     """Replace the last `days` days with fresh data and keep older rows.
 
     The window is replaced as a whole, so entries edited or deleted in YAZIO are picked up. Days
-    without any entry produce no row.
+    without any entry produce no row. Fibre comes from the single entries (see `day_fiber`).
     """
     today = config.today()
     since = today - timedelta(days=days - 1)
     api = _Api()
+    lookup = Lookups(api, config.YAZIO_PRODUCTS_JSON)
     fetched: list[dict[str, Any]] = []
     try:
         for offset in range(days):
             day = since + timedelta(days=offset)
             row = parse_daily_summary(api.get("user/widgets/daily-summary", date=day.isoformat()))
             if row:
+                row.update(day_fiber(api, day, row["calories_kcal"], lookup))
                 fetched.append({"date": day.isoformat(), **row})
             if offset % 50 == 49:
                 log.info("YAZIO: %d/%d days", offset + 1, days)
             time.sleep(config.YAZIO_REQUEST_DELAY_S)
     finally:
         api.close()
+        lookup.save()
 
     kept = [row for row in read_rows(config.NUTRITION_CSV) if date.fromisoformat(row["date"]) < since]
     count = write_rows(config.NUTRITION_CSV, FIELDS, sorted(kept + fetched, key=lambda row: row["date"]))

@@ -279,7 +279,8 @@ values are reported in the settings and in the sync log, and the default applies
 | `garmin_lifestyle.csv` | Lifestyle Logging from the Garmin Connect app: one row per behaviour and day (alcohol, caffeine, late meal, your own behaviours), yes/no or amount. Not yet checked against real data |
 | `garmin_fitness.csv`, `garmin_fitness_status.json` | VO2max, race predictions, Hill and Endurance Score per day; today's training status, loads, load focus and fitness age |
 | `hevy_sets.csv`, `hevy_exercises.csv` | One row per set; primary and secondary muscle groups of each exercise |
-| `nutrition_daily.csv` | Optional, from YAZIO: calories, protein, carbohydrates, fat and water per logged day |
+| `nutrition_daily.csv` | Optional, from YAZIO: calories, protein, carbohydrates, fat, water and fibre per logged day |
+| `yazio_products.json` | Written by the YAZIO sync: kcal and fibre per gram of each product (per portion of each recipe) you logged, looked up once; numbers only, no names |
 | `insights.json` | Result of the analysis |
 | `recommendations.json` | Recommendations toward your goals: Today card, goals with forecast, cards and experiments ([docs/recommendations.md](docs/recommendations.md)) |
 | `settings.json` | Your settings, see above |
@@ -296,8 +297,9 @@ switch on in the activity's settings on the watch.
 names above) with the reading as weight and 1 rep per set.
 
 **YAZIO** has no public API. selftopo uses the private API of the YAZIO app with the app's own
-client credentials to read five daily totals. It can break or be blocked at any time, and YAZIO's
-terms may not allow it. Without YAZIO secrets or a local `yazio-login`, it is skipped.
+client credentials to read five daily totals, and the day's single entries to sum fibre (one more
+request per logged day, plus one per product or recipe the first time it appears). It can break
+or be blocked at any time, and YAZIO's terms may not allow it. Without YAZIO secrets or a local `yazio-login`, it is skipped.
 
 ## Analysis
 
