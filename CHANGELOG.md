@@ -6,6 +6,17 @@ wording change the patch version; within a major version, data files and setting
 compatible. The workflow in each data repository follows the tag of its major version (`v2`,
 before that `v1`).
 
+## 2.24.0 – 2026-12-01
+
+[#155](https://github.com/sh4rkfx/selftopo/pull/155)
+
+### Recommendations
+
+- Rule 22 `fiber`: with any goal, fibre below 25 g in the 7-day mean (at least 4 completely
+  logged days whose entries have a fibre value for at least 90 % of their kcal) gives the card
+  *Raise fibre to 30 g a day*, with foods to start with, the measure and
+  [Reynolds 2019](https://doi.org/10.1016/S0140-6736(18)31809-9).
+
 ## 2.23.0 – 2026-12-01
 
 [#154](https://github.com/sh4rkfx/selftopo/pull/154)

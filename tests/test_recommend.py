@@ -437,3 +437,50 @@ def test_daily_analysis_also_refreshes_the_recommendations(tmp_path, monkeypatch
     given(command="python -m selftopo analyze")
     assert cli.main(["analyze"]) == 0
     assert (tmp_path / "insights.json").exists() and (tmp_path / "recommendations.json").exists()
+
+
+# --------------------------------------------------------------------------- fibre
+
+def fiber_food(grams, coverage=95, kcal=2300, days=DAYS):
+    return [{"date": day(i).isoformat(), "calories_kcal": kcal, "protein_g": 160,
+             "fiber_g": grams(i) if callable(grams) else grams, "fiber_coverage_pct": coverage} for i in range(days)]
+
+
+def test_fiber_rule_threshold_and_minimum_days(tmp_path, monkeypatch, given):
+    """Rule 22: 18 g a day gives a card, 26 g does not; days with 80 % coverage, under 1,200 kcal or only 3 counted days give none."""
+    goal = {"koerper": {"metric": "weight", "target": 78}}
+    cases = {
+        "18 g": fiber_food(18),
+        "26 g": fiber_food(26),
+        "18 g, 80 % coverage": fiber_food(18, coverage=80),
+        "18 g, incomplete days": fiber_food(18, kcal=1100),
+        "18 g, 3 of 7 days counted": [{**r, "fiber_coverage_pct": 95 if i % 7 in (0, 1, 2) else 50} for i, r in enumerate(fiber_food(18))],
+        "no fibre columns": [{"date": day(i).isoformat(), "calories_kcal": 2300, "protein_g": 160} for i in range(DAYS)],
+    }
+    shown = {name: "fiber" in rules(build(write(tmp_path, monkeypatch, food=food), goals=goal)) for name, food in cases.items()}
+    given(shown=shown)
+    assert shown == {"18 g": True, "26 g": False, "18 g, 80 % coverage": False, "18 g, incomplete days": False,
+                     "18 g, 3 of 7 days counted": False, "no fibre columns": False}
+
+
+def test_fiber_card_content(tmp_path, monkeypatch, given):
+    """The card names the mean (18 g), the target of 30 g, foods, the measure and Reynolds 2019."""
+    data = write(tmp_path, monkeypatch, food=fiber_food(18))
+    result = build(data, goals={"koerper": {"metric": "weight", "target": 78}})
+    card = next(c for c in result["cards"] + result["more"] if c["rule"] == "fiber")
+    given(card=card)
+    assert card["title"]["text"] == "Ballaststoffe auf {0} g pro Tag anheben, z. B. mit Haferflocken, Hülsenfrüchten, Vollkornbrot oder Leinsamen"
+    assert card["title"]["vars"][0]["n"] == 30
+    assert card["current"]["text"] == "{0} g/Tag" and card["current"]["vars"][0]["n"] == 18
+    assert card["measure"]["text"] == "Ballaststoffe g/Tag, 7-Tage-Mittel"
+    assert card["sources"] == ["reynolds2019"] and result["sources"]["reynolds2019"]["label"] == "Reynolds 2019"
+
+
+def test_fiber_rule_documented(given):
+    """Rule 22 is in the catalogue and in docs/recommendations.md with its source; its texts are translated (checked for all rules in test_recommend_dashboard)."""
+    from pathlib import Path
+    doc = (Path(__file__).resolve().parent.parent / "docs" / "recommendations.md").read_text(encoding="utf-8")
+    rule = recommend.RULES["fiber"]
+    given(rule=rule)
+    assert (rule.number, rule.kind, rule.evidence, rule.sources) == (22, "lever", "B", ("reynolds2019",))
+    assert "| 22 | `fiber` |" in doc and "https://doi.org/10.1016/S0140-6736(18)31809-9" in doc

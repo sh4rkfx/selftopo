@@ -41,6 +41,9 @@ EXPERIMENT_MIN_DAYS = 10  # per phase; fewer gives no result, only "too little d
 KCAL_PER_KG = 7700  # energy in one kg of body weight change, the usual approximation
 MAX_LOSS_PCT_PER_WEEK = 1.0  # safety: never suggest a faster pace
 MIN_BMI = 20.0  # safety: no weight-loss advice below this BMI or towards a goal below it
+FIBER_LOW, FIBER_TARGET = 25, 30  # g per day: EFSA's adequate intake, DGE reference value (as in the dashboard)
+FIBER_MIN_COVERAGE = 90  # % of a day's kcal from entries with a fibre value, as in the dashboard
+FIBER_MIN_DAYS = 4  # counted days in the last 7 for the fibre rule
 
 # --------------------------------------------------------------------------- goals
 
@@ -130,6 +133,7 @@ SOURCES = {
     "neter2003": ("Neter 2003", "https://doi.org/10.1161/01.HYP.0000094221.86888.AE"),
     "zheng2015": ("Zheng 2015", "https://pubmed.ncbi.nlm.nih.gov/25521523/"),
     "madigan2015": ("Madigan 2015", "https://pubmed.ncbi.nlm.nih.gov/26293454/"),
+    "reynolds2019": ("Reynolds 2019", "https://doi.org/10.1016/S0140-6736(18)31809-9"),
 }
 
 
@@ -166,6 +170,7 @@ RULES = {r.id: r for r in [
     Rule("blood-pressure-elevated", 19, "lever", "B", (), ("cornelissen2013", "he2013", "neter2003"), 3),
     Rule("late-meal", 20, "experiment", "C", ("schlaf",), (), 2),
     Rule("weighing", 21, "lever", "data", ("koerper",), ("zheng2015", "madigan2015"), 1),
+    Rule("fiber", 22, "lever", "B", (), ("reynolds2019",), 1),
 ]}
 EVIDENCE_ORDER = {"guideline": 0, "B": 1, "data": 2, "C": 3}
 
@@ -266,7 +271,11 @@ def load(today: date | None = None, settings: dict[str, Any] | None = None) -> D
         days["intake_kcal"] = _num(f, "calories_kcal")  # every logged day, also incomplete ones
         for name in ("protein", "carbs", "fat", "alcohol"):
             days[f"intake_{name}_g"] = _num(f, f"{name}_g")
-    for col in ("hrv", "resting_hr", "sleep_hours", "steps", "weight_kg", "protein_g", "calories_kcal"):
+        # Fibre counts on completely logged days whose entries have a fibre value for most of the kcal
+        counted = (_num(f, "calories_kcal") >= analyze.MIN_COMPLETE_KCAL) & (days.index < pd.Timestamp(today)) & (
+            _num(f, "fiber_coverage_pct") >= FIBER_MIN_COVERAGE)
+        days["fiber_g"] = _num(f, "fiber_g").where(counted)
+    for col in ("hrv", "resting_hr", "sleep_hours", "steps", "weight_kg", "protein_g", "calories_kcal", "fiber_g"):
         if col not in days:
             days[col] = np.nan
     # Expenditure with a measured RMR in place of Garmin's resting kcal, plus the thermic effect of
@@ -587,6 +596,19 @@ def rule_protein(data: Data) -> Card | None:
                 text("Du isst im Mittel {0} g/kg. Über etwa 1,6 g/kg brachte mehr Eiweiß im Mittel keinen weiteren "
                      "Zuwachs an fettfreier Masse.", n(per_kg, 1)),
                 text("Eiweiß g/kg, Muskelmasse"), text("{0} g/kg", n(per_kg, 1)))
+
+
+def rule_fiber(data: Data) -> Card | None:
+    """Rule 22: fibre below 25 g in the 7-day mean of counted days (at least FIBER_MIN_DAYS of them)."""
+    fiber = data.mean("fiber_g", 7, minimum=FIBER_MIN_DAYS)
+    if fiber is None or fiber >= FIBER_LOW:
+        return None
+    return Card("fiber", text("Ballaststoffe auf {0} g pro Tag anheben, z. B. mit Haferflocken, Hülsenfrüchten, "
+                              "Vollkornbrot oder Leinsamen", n(FIBER_TARGET)),
+                text("Du isst im Mittel {0} g pro Tag. Mit 25 bis 29 g pro Tag war das Risiko für Sterblichkeit, "
+                     "Herzkrankheit, Typ-2-Diabetes und Darmkrebs um 15 bis 30 % geringer als mit den wenigsten "
+                     "Ballaststoffen.", n(fiber)),
+                text("Ballaststoffe g/Tag, 7-Tage-Mittel"), text("{0} g/Tag", n(fiber)))
 
 
 def rule_food_logging(data: Data) -> Card | None:
@@ -939,8 +961,9 @@ def build(data: Data, settings: dict[str, Any]) -> dict[str, Any]:
             if (c := rule_weight_pace(data, goals["koerper"], progress["koerper"])):
                 cards.append(c)
         candidates = [
-            rule_protein, rule_food_logging, rule_weighing, rule_endurance, rule_activity_minutes, rule_steps,
-            rule_sleep_regularity, rule_late_training, rule_intervals, rule_alcohol, rule_late_meal, rule_caffeine,
+            rule_protein, rule_fiber, rule_food_logging, rule_weighing, rule_endurance, rule_activity_minutes,
+            rule_steps, rule_sleep_regularity, rule_late_training, rule_intervals, rule_alcohol, rule_late_meal,
+            rule_caffeine,
         ]
         for fn in candidates:
             if (c := fn(data)):
