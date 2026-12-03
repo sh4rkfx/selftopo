@@ -1029,7 +1029,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
       <div class="card span2" data-tab="Empfehlungen" data-icon="list">
         <div class="card-head"><h3>Was dich deinen Zielen näher bringt</h3><p class="sub" id="reco-cards-sub"></p></div>
         <div class="info" hidden>
-          <p>Höchstens drei Karten, der Rest unter „weitere“. Reihenfolge: zuerst Sicherheit, dann Leitlinien und Studien, dann Datenqualität, dann Experimente aus deinen Daten; bei gleicher Stufe die mit weniger Aufwand. „Später“ blendet eine Karte 14 Tage aus, „Passt nicht“ dauerhaft. Beides und gestartete Experimente stehen in settings.json und werden mit „Speichern“ dort eingetragen.</p>
+          <p>Höchstens drei Karten, der Rest unter „weitere“. Reihenfolge: zuerst Sicherheit, dann Leitlinien und Studien, dann Datenqualität, dann Experimente aus deinen Daten; bei gleicher Stufe die mit weniger Aufwand. „Mach ich“ nimmt eine Karte aus Studien für 14 Tage vor: Sie verschwindet so lange, unter Experimente steht danach die Messung im Vergleich zu den 14 Tagen davor, und trifft sie noch zu, kommt sie zurück. „Später“ blendet eine Karte 14 Tage aus, „Passt nicht“ dauerhaft. Alles das und gestartete Experimente stehen in settings.json und werden mit „Speichern“ dort eingetragen.</p>
         </div>
         <div id="reco-cards"></div>
       </div>
@@ -2094,7 +2094,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 "Die Regeln laufen täglich im Workflow mit <code>python -m selftopo analyze</code> und stehen mit Schwellen und Quellen in docs/recommendations.md. Die Heute-Karte im Überblick rechnet die Seite zusätzlich selbst, damit sie nicht einen Tag zu spät kommt.": "The rules run daily in the workflow with <code>python -m selftopo analyze</code>; they are listed with thresholds and sources in docs/recommendations.md. The page also works out the Today card in the overview itself, so it is never a day late.",
 "selftopo ist kein Medizinprodukt; die Empfehlungen sind Vorschläge für gesunde Erwachsene. Ab einem Blutdruck von 140/90 mmHg im Mittel gibt es nur den Hinweis auf ärztliche Abklärung und keine Experimente.": "selftopo is not a medical device; the recommendations are suggestions for healthy adults. From an average blood pressure of 140/90 mmHg there is only the advice to have it checked by a doctor, and no experiments.",
 "Was dich deinen Zielen näher bringt": "What brings you closer to your goals",
-"Höchstens drei Karten, der Rest unter „weitere“. Reihenfolge: zuerst Sicherheit, dann Leitlinien und Studien, dann Datenqualität, dann Experimente aus deinen Daten; bei gleicher Stufe die mit weniger Aufwand. „Später“ blendet eine Karte 14 Tage aus, „Passt nicht“ dauerhaft. Beides und gestartete Experimente stehen in settings.json und werden mit „Speichern“ dort eingetragen.": "At most three cards, the rest under \"more\". Order: safety first, then guidelines and studies, then data quality, then experiments from your data; at the same level, the one with less effort. \"Later\" hides a card for 14 days, \"Does not fit\" for good. Both, and started experiments, live in settings.json; \"Save\" writes them there.",
+"Höchstens drei Karten, der Rest unter „weitere“. Reihenfolge: zuerst Sicherheit, dann Leitlinien und Studien, dann Datenqualität, dann Experimente aus deinen Daten; bei gleicher Stufe die mit weniger Aufwand. „Mach ich“ nimmt eine Karte aus Studien für 14 Tage vor: Sie verschwindet so lange, unter Experimente steht danach die Messung im Vergleich zu den 14 Tagen davor, und trifft sie noch zu, kommt sie zurück. „Später“ blendet eine Karte 14 Tage aus, „Passt nicht“ dauerhaft. Alles das und gestartete Experimente stehen in settings.json und werden mit „Speichern“ dort eingetragen.": "At most three cards, the rest under \"more\". Order: safety first, then guidelines and studies, then data quality, then experiments from your data; at the same level, the one with less effort. \"I'll do it\" takes on a study card for 14 days: it is hidden for that time, afterwards Experiments compares the measurement with the 14 days before, and it comes back if it still applies. \"Later\" hides a card for 14 days, \"Does not fit\" for good. All of this, and started experiments, live in settings.json; \"Save\" writes them there.",
 "Deine Ziele": "Your goals",
 "Höchstens ein Ziel pro Bereich. Der aktuelle Wert ist das 7-Tage-Mittel (VO2max: der neueste Wert). Das Tempo ist der Trend der letzten 4 Wochen (Ruhepuls und aktive Minuten 8, VO2max 12 Wochen); die Prognose rechnet ihn bis zum Ziel weiter. Mit Datum steht dabei, welches Tempo nötig wäre.": "At most one goal per area. The current value is the 7-day average (VO2max: the newest value). The pace is the trend of the last 4 weeks (resting HR and active minutes 8, VO2max 12 weeks); the forecast extends it to the goal. With a date, the pace that date needs is shown as well.",
 "Experimente": "Experiments",
@@ -3732,7 +3732,10 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 "Ziel ab {0} g/kg": "goal from {0} g/kg",
 "Training Readiness von Garmin": "Training Readiness from Garmin",
 "Bett {0}": "bed {0}",
-"an {0} von 7 Tagen": "on {0} of 7 days"
+"an {0} von 7 Tagen": "on {0} of 7 days",
+"Mach ich": "I'll do it",
+"Vorgemerkt: du machst es ab heute; das Ergebnis steht nach 14 Tagen unter Experimente.": "Noted: you start today; the result shows under Experiments after 14 days.",
+"Vorgenommen": "Taken on"
 }
 </script>
 <script>
@@ -3761,7 +3764,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   const DATE_LOCALE = LANG === "de" ? "de-AT" : "en-GB";
   // Semantic version of this dashboard, the same as selftopo.__version__ and the newest entry in
   // CHANGELOG.md (tests/test_versions.py keeps the three equal)
-  const APP_VERSION = "2.25.1";
+  const APP_VERSION = "2.26.0";
   // Day and month: "24.11." in German; in English "24 Nov", because "24/11" reads as a fraction
   // or, to US readers, as month/day
   const DM = LANG === "de" ? { day: "2-digit", month: "2-digit" } : { day: "numeric", month: "short" };
@@ -9025,8 +9028,15 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   const EXPERIMENT_METRIC_LABELS = {
     hrv: ["HRV", "ms", 0], resting_hr: [T("Ruhepuls"), "bpm", 1], sleep_score: ["Sleep Score", "", 0],
     sleep_hours: [T("Schlafdauer"), "h", 1], steps: [T("Schritte"), "", 0], weight: [T("Gewicht"), "kg", 1],
+    protein_g: [T("Eiweiß"), "g", 0], fiber_g: [T("Ballaststoffe"), "g", 0],
   };
   const EXPERIMENT_DAYS = 14;
+  // "Mach ich" on a study or guideline card: noted like an experiment, with the daily values the card
+  // names (track), so the 14 days are compared with the 14 before; null for cards without such values
+  function commitmentFor(card, startIso) {
+    if (card.kind !== "lever" || !card.track?.length) return null;
+    return { rule: card.rule, start: startIso, days: EXPERIMENT_DAYS, metrics: card.track, title: card.title, kind: "commitment" };
+  }
   const HIDE_DAYS = 14;
 
   // Goals in settings.json, checked like parse_goals in selftopo/recommend.py; problems go to the settings
@@ -9220,7 +9230,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
         afterDraft();
       });
       node.append(html("p", { class: "reco-pending" }, [
-        draftExp ? T("Experiment vorgemerkt, Start heute.") : draftHidden.dismissed ? T("Vorgemerkt: passt nicht.") : T("Vorgemerkt: ausgeblendet bis {0}.", [ddmm(isoToT(draftHidden.until))]),
+        draftExp ? (draftExp.kind === "commitment" ? T("Vorgemerkt: du machst es ab heute; das Ergebnis steht nach 14 Tagen unter Experimente.") : T("Experiment vorgemerkt, Start heute.")) : draftHidden.dismissed ? T("Vorgemerkt: passt nicht.") : T("Vorgemerkt: ausgeblendet bis {0}.", [ddmm(isoToT(draftHidden.until))]),
         undo,
       ]));
       return node;
@@ -9233,6 +9243,12 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
         afterDraft();
       });
       actions.push(start);
+    }
+    const commitment = commitmentFor(card, tToIso(todayT()));
+    if (commitment) {
+      const doIt = html("button", { type: "button", class: "primary-btn", text: T("Mach ich") });
+      doIt.addEventListener("click", () => { recoDraft.experiments.push(commitment); afterDraft(); });
+      actions.push(doIt);
     }
     const later = html("button", { type: "button", class: "ghost-btn", text: T("Später") });
     later.addEventListener("click", () => { recoDraft.hidden[card.rule] = { until: isoAdd(tToIso(todayT()), HIDE_DAYS) }; afterDraft(); });
@@ -9258,7 +9274,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     });
     return html("article", { class: "experiment" }, [
       html("div", { class: "goal-top" }, [
-        html("b", { text: e.title ? recoText(e.title) : T("Experiment") }),
+        html("b", { text: e.title ? recoText(e.title) : e.kind === "commitment" ? T("Vorgenommen") : T("Experiment") }),
         html("span", { class: `state-badge ${e.status === "done" ? "good" : "none"}`, text: e.status === "done" ? T("abgeschlossen") : e.pending ? T("vorgemerkt") : T("läuft") }),
       ]),
       html("p", { text: T("Seit {0} · Tag {1} von {2} · verglichen mit den {2} Tagen davor", [ddmm(isoToT(e.start)), elapsed, days]) }),

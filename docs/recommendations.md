@@ -104,7 +104,7 @@ below Garmin's resting energy (total minus active calories), with intake from co
 YAZIO days or, without them, estimated from Garmin's expenditure and the observed pace; without a
 BMI or Garmin's calories there is no weight-loss card at all; experiments only change habits.
 
-## Experiments, later, does not fit
+## Experiments, "Mach ich", later, does not fit
 
 ```json
 {
@@ -121,6 +121,20 @@ An experiment compares its days with as many days before it: median and quartile
 only from 10 days per phase; `title` is the card's title, written by the dashboard. While it runs, its card is not offered; once done, it is not
 suggested again. `until` hides a card up to that date, `dismissed` for good.
 
+**Mach ich** on a lever card notes the same kind of entry with `"kind": "commitment"` and the
+daily values the card names in its `track` (for example `steps` for rule 12, `sleep_hours` for
+rule 8, `protein_g` for rule 4, `fiber_g` for rule 22). It is compared like an experiment. While
+it runs its card is not offered; afterwards the card comes back if the rule still applies. Cards
+without such a value (food logging, weekly sets, activity minutes, blood pressure) have no button.
+
+| `track` | Rules |
+|---|---|
+| `steps` | 12 `steps` |
+| `sleep_hours` | 8 `sleep-duration`; with `sleep_score` 2 `late-training`, 9 `sleep-regularity`, 11 `caffeine` |
+| `weight` | 3 `weight-pace`, 21 `weighing` |
+| `protein_g`, `fiber_g` | 4 `protein`, 22 `fiber` |
+| `resting_hr`, `hrv` | 6 `endurance`, 16 `intervals` |
+
 ## recommendations.json
 
 | Key | Content |
@@ -129,7 +143,7 @@ suggested again. `until` hides a card up to that date, `dismissed` for good.
 | `today` | The Today card or `null`; `reasons` lists the values behind it, `pause` the infection pattern |
 | `safety` | Cards that only advise a medical check |
 | `goals` | Per goal: `current`, `pace_per_week`, `needed_per_week`, `eta`, `status` (`reached`, `on-track`, `off-track`, `no-data`) |
-| `cards`, `more` | At most three cards, then the rest. Each has `rule`, `number`, `kind` (`lever`, `experiment`), `evidence`, `sources`, `title`, `why`, `measure`, `current` and, for experiments, `experiment` |
+| `cards`, `more` | At most three cards, then the rest. Each has `rule`, `number`, `kind` (`lever`, `experiment`), `evidence`, `sources`, `title`, `why`, `measure`, `current`, for experiments `experiment`, for levers with a daily value `track` |
 | `experiments` | State of each experiment in `settings.json` with per-metric results |
 | `notes` | Hints such as conflicting goals |
 | `sources` | Label and link of every cited source |
