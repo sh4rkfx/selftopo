@@ -2090,7 +2090,6 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 "Einschalten hat nicht geklappt: {0}": "Turning on failed: {0}",
 "{0}, 14 Tage": "{0}, 14 days",
 "im Bereich": "in range",
-"noch nicht": "not yet",
 "Empfehlungen führen zu deinen Zielen. Jede zeigt ihren Beleg: <b>Aus Studien</b> (Studie oder Leitlinie, Quelle verlinkt) oder <b>In deinen Daten</b> (ein belastbarer Zusammenhang aus der Auswertung). Was nur in deinen Daten steckt, ist ein Zusammenhang, keine Ursache, und wird deshalb als Experiment angeboten: 14 Tage, dann vergleicht selftopo mit den 14 Tagen davor.": "Recommendations lead to your goals. Each shows its evidence: <b>From studies</b> (a study or guideline, source linked) or <b>In your data</b> (a robust relationship from the analysis). What only your data shows is a relationship, not a cause, so it is offered as an experiment: 14 days, then selftopo compares them with the 14 days before.",
 "Die Regeln laufen täglich im Workflow mit <code>python -m selftopo analyze</code> und stehen mit Schwellen und Quellen in docs/recommendations.md. Die Heute-Karte im Überblick rechnet die Seite zusätzlich selbst, damit sie nicht einen Tag zu spät kommt.": "The rules run daily in the workflow with <code>python -m selftopo analyze</code>; they are listed with thresholds and sources in docs/recommendations.md. The page also works out the Today card in the overview itself, so it is never a day late.",
 "selftopo ist kein Medizinprodukt; die Empfehlungen sind Vorschläge für gesunde Erwachsene. Ab einem Blutdruck von 140/90 mmHg im Mittel gibt es nur den Hinweis auf ärztliche Abklärung und keine Experimente.": "selftopo is not a medical device; the recommendations are suggestions for healthy adults. From an average blood pressure of 140/90 mmHg there is only the advice to have it checked by a doctor, and no experiments.",
@@ -2159,8 +2158,6 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 "Zwischenstände sind unsicher; das Ergebnis gibt es nach Tag {0}, ab 10 Tagen pro Phase.": "Interim values are uncertain; the result comes after day {0}, from 10 days per phase.",
 "ab {0} pro Muskelgruppe": "{0} or more per muscle group",
 "abgeschlossen": "done",
-"auf Kurs": "on track",
-"außerhalb": "outside",
 "beim jetzigen Tempo nicht erreichbar": "not reached at the current pace",
 "bis (optional)": "by (optional)",
 "erreicht": "reached",
@@ -2179,7 +2176,6 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 "so etwa im {0}": "around {0}",
 "vor {0}": "before {0}",
 "vorgemerkt": "noted",
-"zu langsam": "too slow",
 "zu wenig Daten": "too little data",
 "{0} Empfehlungen": "{0} recommendations",
 "{0} Experimente": "{0} experiments",
@@ -2441,12 +2437,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 "Kalorien": "Calories",
 "{0} von 7 geloggt": "{0} of 7 logged",
 "BMI {0}": "BMI {0}",
-"Bilanz {0} · {1}/7 Tage": "Balance {0} · {1}/7 days",
 "Eiweiß": "Protein",
-"Ziel ab {0}": "goal from {0}",
-"Ziel erreicht": "Goal reached",
-"unter {0}–{1}": "below {0}–{1}",
-"Bereich {0}–{1}": "range {0}–{1}",
 "{0} ggü. 60 Tagen": "{0} vs. 60 days",
 "Readiness, zuletzt": "Readiness, latest",
 "Stufe {0}": "Level {0}",
@@ -2595,7 +2586,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 "Nachtpaar": "Pair of nights",
 "7 Tage": "7 days",
 "Bereich Hypertonie": "Hypertension range",
-"erhöht": "elevated",
+"erhöht": "raised",
 "nicht erhöht": "not elevated",
 ", Puls {0}": ", HR {0}",
 "zuletzt {0} mmHg am {1}{2}": "latest {0} mmHg on {1}{2}",
@@ -3718,7 +3709,30 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 "Ballaststoffe auf {0} g pro Tag anheben, z. B. mit Haferflocken, Hülsenfrüchten, Vollkornbrot oder Leinsamen": "Raise fibre to {0} g a day, e.g. with oats, pulses, wholegrain bread or linseed",
 "Du isst im Mittel {0} g pro Tag. Mit 25 bis 29 g pro Tag war das Risiko für Sterblichkeit, Herzkrankheit, Typ-2-Diabetes und Darmkrebs um 15 bis 30 % geringer als mit den wenigsten Ballaststoffen.": "You eat {0} g a day on average. With 25 to 29 g a day, the risk of death, heart disease, type 2 diabetes and colorectal cancer was 15 to 30 % lower than with the least fibre.",
 "Ballaststoffe g/Tag, 7-Tage-Mittel": "Fibre g/day, 7-day mean",
-"{0} g/Tag": "{0} g/day"
+"{0} g/Tag": "{0} g/day",
+"nähert sich": "approaching",
+"unter Ziel": "below goal",
+"über Ziel": "above goal",
+"im Plan": "on plan",
+"hinter Plan": "behind plan",
+"darunter": "below",
+"zu spät": "too late",
+"{0} min unter {1}": "{0} min below {1}",
+"{0} unter {1}": "{0} below {1}",
+"{0} über {1}": "{0} above {1}",
+"noch {0}": "{0} to go",
+"nötig {0}/Woche": "needs {0}/week",
+"BMI niedrig": "BMI low",
+"BMI hoch": "BMI high",
+"BMI erhöht": "BMI raised",
+"BMI normal": "BMI normal",
+"Defizit": "deficit",
+"Überschuss": "surplus",
+"{0} kcal/Tag · {1}/7 Tage": "{0} kcal/day · {1}/7 days",
+"Ziel ab {0} g/kg": "goal from {0} g/kg",
+"Training Readiness von Garmin": "Training Readiness from Garmin",
+"Bett {0}": "bed {0}",
+"an {0} von 7 Tagen": "on {0} of 7 days"
 }
 </script>
 <script>
@@ -3747,7 +3761,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   const DATE_LOCALE = LANG === "de" ? "de-AT" : "en-GB";
   // Semantic version of this dashboard, the same as selftopo.__version__ and the newest entry in
   // CHANGELOG.md (tests/test_versions.py keeps the three equal)
-  const APP_VERSION = "2.24.0";
+  const APP_VERSION = "2.25.0";
   // Day and month: "24.11." in German; in English "24 Nov", because "24/11" reads as a fraction
   // or, to US readers, as month/day
   const DM = LANG === "de" ? { day: "2-digit", month: "2-digit" } : { day: "numeric", month: "short" };
@@ -6448,6 +6462,17 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   // Tile states past a threshold, explained in the tiles' ⓘ: "good", "warn", "crit", or "" for none
   const bmiLevel = (bmi) => (bmi == null ? "" : bmi < 18.5 || bmi >= 30 ? "crit" : bmi >= 25 ? "warn" : "good");
   const balanceLevel = (balance) => (balance == null ? "" : balance < 0 ? "good" : balance > 0 ? "crit" : "");
+  // Pill words of the tiles without a goal: the state in the metric's own terms, not "gut" or "mittel"
+  const bmiWord = (bmi) => (bmi == null ? null : bmi < 18.5 ? T("BMI niedrig") : bmi >= 30 ? T("BMI hoch") : bmi >= 25 ? T("BMI erhöht") : T("BMI normal"));
+  const balanceWord = (balance) => (balance == null || balance === 0 ? null : balance < 0 ? T("Defizit") : T("Überschuss"));
+  // Garmin's level as the pill word, so the tile never says "mittel" above "Stufe niedrig"
+  const readinessWord = (level) => (READINESS_LABELS[level] || "").toLowerCase() || null;
+  // A low level gets a pill with Garmin's word and a line naming the source; otherwise the level in the line
+  function readinessDelta(level, day) {
+    const low = level === "LOW" || level === "POOR";
+    const text = low ? T("Training Readiness von Garmin") : readinessLevelText(level);
+    return { icon: null, text: `${text}${day ? `, ${day}` : ""}`, level: low ? "warn" : "", word: low ? readinessWord(level) : null };
+  }
   // Counts for the summary above the tiles: poor, fair, good, then not rated; only counts above zero
   function tileSummary(levels) {
     const rated = ["crit", "warn", "good"].map((level) => ({ level, n: levels.filter((l) => l === level).length }));
@@ -6500,20 +6525,22 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 
     // With a goal for the metric, the tile shows the goal's verdict (the same as on the goal card);
     // otherwise the threshold verdict. Without this a weight could be "gut" (BMI) on the tile and
-    // "zu langsam" (goal) a few centimetres below.
-    const withGoal = (metric, delta) => {
+    // "unter Ziel" (goal) a few centimetres below.
+    // The line names the gap to the goal (goalLine), followed by `tail`; without a gap the tile's own line.
+    const withGoal = (metric, delta, tail = null) => {
       const g = goalFor(metric);
       if (!g) return delta;
       const [cls, badge] = goalBadge(g);
       const level = cls === "good" ? "good" : cls === "warn" ? "warn" : "";
-      return { icon: delta?.icon ?? "target", text: delta?.text ?? "", level, word: T("Ziel: {0}", [badge]) };
+      const gap = goalLine(g);
+      return { icon: gap ? "target" : delta?.icon ?? "target", text: gap ? [gap, tail].filter(Boolean).join(" · ") : delta?.text ?? "", level, word: badge };
     };
     const tiles = [
       tile("koerper", "koerper", T("Gewicht"), fmt(w?.weight7, 1), "kg",
         asOf(w) ?? (goalFor("weight")
           ? withGoal("weight", { icon: direction(weightDelta, 0.05), text: weightDelta != null ? `${fmtSigned(weightDelta, 1)} kg` : "" })
           : weightDelta != null || bmi ? {
-            icon: weightDelta != null ? direction(weightDelta, 0.05) : null, level: weightLevel,
+            icon: weightDelta != null ? direction(weightDelta, 0.05) : null, level: weightLevel, word: bmiWord(bmi?.bmi7),
             text: [bmi ? T("BMI {0}", [fmt(bmi.bmi7, 1)]) : null, weightDelta != null ? `${fmtSigned(weightDelta, 1)} kg` : null].filter(Boolean).join(" · "),
           } : null), spark("weight7")),
     ];
@@ -6521,35 +6548,35 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
       tiles.push(
         tile("ernaehrung", "flame", T("Kalorien"), fmt(kc?.kcal7), "kcal",
           asOf(kc) ?? (bal
-            ? { icon: null, text: T("Bilanz {0} · {1}/7 Tage", [fmtSigned(bal.balance7), foodDays7]), level: kcalLevel }
+            ? { icon: null, text: T("{0} kcal/Tag · {1}/7 Tage", [fmtSigned(bal.balance7), foodDays7]), level: kcalLevel, word: balanceWord(bal.balance7) }
             : { icon: "calendar", text: T("{0} von 7 geloggt", [foodDays7]) }), spark("kcal7")),
         tile("ernaehrung", "egg", T("Eiweiß"), fmt(pk?.proteinKg7, 1), "g/kg",
           asOf(pk) ?? (pk ? (pk.proteinKg7 < PROTEIN_REFS[0]
-            ? { icon: "target", text: T("Ziel ab {0}", [fmt(PROTEIN_REFS[0], 1)]), level: "warn" }
-            : { icon: "check", text: T("Ziel erreicht"), level: "good" }) : null), spark("proteinKg7")),
+            ? { icon: "target", text: T("Ziel ab {0} g/kg", [fmt(PROTEIN_REFS[0], 1)]), level: "warn", word: T("unter Ziel") }
+            : { icon: "check", text: T("Ziel ab {0} g/kg", [fmt(PROTEIN_REFS[0], 1)]), level: "good", word: T("erreicht") }) : null), spark("proteinKg7")),
       );
     }
     tiles.push(
       tile("erholung", "pulse", "HRV", fmt(h?.hrv7), "ms",
         h?.hrvLow != null && goalFor("hrv") ? withGoal("hrv", { icon: hrvRatio < 1 ? "alert" : "check", text: `${fmt(h.hrvLow)}–${fmt(h.hrvHigh)}` })
         : h?.hrvLow != null ? (hrvRatio < 1
-          ? { icon: "alert", text: T("unter {0}–{1}", [fmt(h.hrvLow), fmt(h.hrvHigh)]), level: hrvRatio < 0.92 ? "crit" : "warn" }
-          : { icon: "check", text: T("Bereich {0}–{1}", [fmt(h.hrvLow), fmt(h.hrvHigh)]), level: "good" }) : null, spark("hrv7")),
+          ? { icon: "alert", text: T("Bereich {0}–{1} ms", [fmt(h.hrvLow), fmt(h.hrvHigh)]), level: hrvRatio < 0.92 ? "crit" : "warn", word: T("darunter") }
+          : { icon: "check", text: T("Bereich {0}–{1} ms", [fmt(h.hrvLow), fmt(h.hrvHigh)]), level: "good", word: T("im Bereich") }) : null, spark("hrv7")),
       tile("erholung", "heart", T("Ruhepuls"), fmt(r?.rhr7, 1), "bpm",
         goalFor("resting_hr") ? withGoal("resting_hr", rhrGap != null ? { icon: direction(rhrGap, 0.3), text: T("{0} ggü. 60 Tagen", [fmtSigned(rhrGap, 1)]) } : null)
-          : rhrGap != null ? { icon: direction(rhrGap, 0.3), text: T("{0} ggü. 60 Tagen", [fmtSigned(rhrGap, 1)]), level: rhrGap > 5 ? "crit" : rhrGap > 2.5 ? "warn" : "" } : null, spark("rhr7")),
+          : rhrGap != null ? { icon: direction(rhrGap, 0.3), text: T("{0} ggü. 60 Tagen", [fmtSigned(rhrGap, 1)]), level: rhrGap > 5 ? "crit" : rhrGap > 2.5 ? "warn" : "", word: T("erhöht") } : null, spark("rhr7")),
       tile("erholung", "bolt", rd && rd.t === M.t1 ? "Readiness" : T("Readiness, zuletzt"), fmt(rd?.ready), "",
-        rd ? { icon: null, text: `${readinessLevelText(rd.readyLevel)}${rd.t === M.t1 ? "" : `, ${ddmm(rd.t)}`}`, level: rd.readyLevel === "LOW" || rd.readyLevel === "POOR" ? "warn" : "" } : null, spark("ready")),
+        rd ? readinessDelta(rd.readyLevel, rd.t === M.t1 ? null : ddmm(rd.t)) : null, spark("ready")),
       tile("schlaf", "schlaf", T("Schlaf"), sl ? fmtDuration(sl.sleepH7 * 60).replace(" h", "") : "–", "h",
         bed || ss ? (goalFor("bedtime") || goalFor("sleep_hours"))
-          ? withGoal(goalFor("bedtime") ? "bedtime" : "sleep_hours", { icon: "clock", text: bed ? fmtClock(bed.bed7) : `Score ${fmt(ss.sleep7)}` })
+          ? withGoal(goalFor("bedtime") ? "bedtime" : "sleep_hours", { icon: "clock", text: bed ? fmtClock(bed.bed7) : `Score ${fmt(ss.sleep7)}` }, bed ? T("Bett {0}", [fmtClock(bed.bed7)]) : null)
           : { icon: "clock", text: [bed ? fmtClock(bed.bed7) : null, ss ? `Score ${fmt(ss.sleep7)}` : null].filter(Boolean).join(" · ") } : null, spark("sleepH7")),
       tile("sport", "kraft", T("Sätze, 7 Tage"), fmt(setsLast7), "",
         { icon: direction(setsLast7 - setsPrev7, 0), text: `${fmtSigned(setsLast7 - setsPrev7)} · ${sessions7} ${sessions7 === 1 ? T("Einheit") : T("Einheiten")}` }, spark("sets7Sum")),
       tile("aktivitaeten", "aktivitaeten", T("Aktiv, 7 Tage"), M.hasActivities ? fmt(activeH7, 1) : "–", "h",
         M.hasActivities ? { icon: direction(activeH7 - activeHPrev7, 0.05), text: T("{0} h · {1} Akt.", [fmtSigned(activeH7 - activeHPrev7, 1), activities7]) } : { icon: null, text: T("keine Daten der Uhr") }, spark("active7Sum")),
       tile("aktivitaeten", "steps", T("Schritte"), fmt(st7?.steps7), "",
-        withGoal("steps", { icon: "target", text: T("Ziel an {0} von 7", [goalDays7]) }), spark("steps7")),
+        withGoal("steps", { icon: "target", text: T("Ziel an {0} von 7", [goalDays7]) }, T("an {0} von 7 Tagen", [goalDays7])), spark("steps7")),
     );
     $("tiles").replaceChildren(...tiles);
     $("tiles").classList.toggle("ten", M.hasNutrition);
@@ -9093,18 +9120,34 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   }
 
   const GOAL_STATE = {
-    reached: ["good", T("erreicht")], "on-track": ["good", T("auf Kurs")], "off-track": ["warn", T("zu langsam")], "no-data": ["none", T("keine Daten")],
+    reached: ["good", T("erreicht")], "on-track": ["good", T("nähert sich")], "off-track": ["warn", T("unter Ziel")], "no-data": ["none", T("keine Daten")],
   };
   const monthYear = (iso) => fmtDate(isoToT(iso), { month: "long", year: "numeric" });
 
   // Level and word of a goal's state; the goal card, the tile and the area conclusion all use it,
   // so one metric never gets two different verdicts
+  // The word names the state in the goal's own terms: a target without a date is reached, being
+  // approached, or still below (above); a target with a date is reached, on plan or behind it.
   function goalBadge(g) {
     let [cls, badge] = GOAL_STATE[g.status] || GOAL_STATE["no-data"];
-    if (g.metric === "hrv" && g.status === "off-track") badge = T("außerhalb");
-    if (g.metric === "hrv" && g.status === "reached") badge = T("im Bereich");
-    if ((g.metric === "bedtime" || g.metric === "weekly_sets") && g.status === "off-track") badge = T("noch nicht");
+    if (g.status === "reached" && g.metric === "hrv") badge = T("im Bereich");
+    if (g.status === "on-track" && g.by) badge = T("im Plan");
+    if (g.status === "off-track") {
+      badge = g.metric === "hrv" ? T("darunter") : g.metric === "bedtime" ? T("zu spät") : g.metric === "weekly_sets" ? T("unter Ziel")
+        : g.by ? T("hinter Plan") : g.remaining < 0 ? T("über Ziel") : T("unter Ziel");
+    }
     return [cls, badge];
+  }
+  // The gap to a goal for the tile's line: "35 min unter 7:30", "3.406 unter 10.000", "noch −5,8 kg · nötig −1,4 kg/Woche"
+  function goalLine(g) {
+    if (g.status === "reached" || g.remaining == null) return null;
+    const gap = Math.abs(g.remaining);
+    if (g.metric === "sleep_hours") return T("{0} min unter {1}", [fmt(gap * 60), fmtDuration(g.target * 60).replace(" h", "")]);
+    if (g.metric === "steps") return g.remaining > 0 ? T("{0} unter {1}", [fmt(gap), fmt(g.target)]) : T("{0} über {1}", [fmt(gap), fmt(g.target)]);
+    if (g.metric !== "weight") return null;
+    const parts = [T("noch {0}", [`${fmtSigned(g.remaining, 1)} kg`])];
+    if (g.needed_per_week != null) parts.push(T("nötig {0}/Woche", [`${fmtSigned(g.needed_per_week, 1)} kg`]));
+    return parts.join(" · ");
   }
   // The goal for a metric, if one is set and evaluated
   const goalFor = (metric) => (state.recommendations?.goals || []).find((g) => g.metric === metric && GOAL_STATE[g.status] && g.status !== "no-data") || null;

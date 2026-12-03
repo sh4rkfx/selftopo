@@ -139,11 +139,11 @@ def test_an_open_area_shows_two_cards_first(given):
 # ---- One verdict per metric (#72)
 
 @pytest.mark.parametrize(("metric", "status", "expected"), [
-    ("weight", "on-track", ["good", "auf Kurs"]),
-    ("weight", "off-track", ["warn", "zu langsam"]),
-    ("hrv", "off-track", ["warn", "außerhalb"]),
+    ("weight", "on-track", ["good", "nähert sich"]),
+    ("weight", "off-track", ["warn", "unter Ziel"]),
+    ("hrv", "off-track", ["warn", "darunter"]),
     ("hrv", "reached", ["good", "im Bereich"]),
-    ("bedtime", "off-track", ["warn", "noch nicht"]),
+    ("bedtime", "off-track", ["warn", "zu spät"]),
     ("steps", "no-data", ["none", "keine Daten"]),
 ])
 def test_goal_verdict_is_one_word_for_tile_card_and_conclusion(given, metric, status, expected):

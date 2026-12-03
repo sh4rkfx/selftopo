@@ -6,6 +6,22 @@ wording change the patch version; within a major version, data files and setting
 compatible. The workflow in each data repository follows the tag of its major version (`v2`,
 before that `v1`).
 
+## 2.25.0 – 2026-12-03
+
+[#157](https://github.com/sh4rkfx/selftopo/pull/157)
+
+### Dashboard
+
+- Tile pills name the state in the metric's own words instead of *gut / mittel / schlecht* or
+  *Ziel: zu langsam*: a goal without a date is *erreicht*, *nähert sich* or *unter / über Ziel*;
+  a goal with a date is *erreicht*, *im Plan* or *hinter Plan*; HRV *im Bereich / darunter*;
+  resting heart rate *erhöht*; calories *Defizit / Überschuss*; weight without a goal *BMI normal
+  / erhöht / hoch / niedrig*; protein *erreicht / unter Ziel*; readiness Garmin's level. Bedtime
+  goals read *zu spät*. Goal cards and area conclusions use the same words.
+- The line under a goal pill names the gap: *45 min unter 7:30 · Bett 23:00*,
+  *2.500 unter 10.000 · an 2 von 7 Tagen*, *noch −4,0 kg · nötig −0,5 kg/Woche*. Calories show
+  *−400 kcal/Tag*, protein and HRV name their unit.
+
 ## 2.24.0 – 2026-12-01
 
 [#155](https://github.com/sh4rkfx/selftopo/pull/155)
