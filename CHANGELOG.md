@@ -6,6 +6,18 @@ wording change the patch version; within a major version, data files and setting
 compatible. The workflow in each data repository follows the tag of its major version (`v2`,
 before that `v1`).
 
+## 2.26.0 – 2026-12-03
+
+[#161](https://github.com/sh4rkfx/selftopo/pull/161)
+
+### Recommendations
+
+- *Mach ich* on a study or guideline card: it is noted in `settings.json` like an experiment
+  (`"kind": "commitment"`, 14 days, the daily values the card names in its new `track`). The card
+  stays away while it runs; under *Experimente* the median of those values during the 14 days is
+  compared with the 14 days before, protein and fibre included. Afterwards the card comes back
+  if the rule still applies.
+
 ## 2.25.1 – 2026-12-03
 
 [#159](https://github.com/sh4rkfx/selftopo/pull/159)

@@ -261,7 +261,7 @@ the dashboard read the same file, and every key is optional.
 | `main_lifts` | barbell bench press, squat, deadlift, weighted pull-up | dashboard | e1RM charts by exact Hevy exercise name; `label` is the chart title, `add_bodyweight` adds body weight to the load. Without a match, the four most frequent exercises are shown |
 | `grip_exercises` | `Left-hand Grip Strength`, `Right-hand Grip Strength` (also `Handkraft links`, `Handkraft rechts`) | both | Hevy exercises holding dynamometer readings; kept out of hard sets, tonnage and e1RM |
 | `goals` | none | both | One goal per area for the recommendations, e.g. `{"koerper": {"metric": "weight", "target": 75, "by": "2027-03-31"}}`; see [docs/recommendations.md](docs/recommendations.md) |
-| `experiments`, `recommendations_hidden` | none | both | Running experiments and recommendations hidden with *Later* or *Does not fit*; written by the dashboard |
+| `experiments`, `recommendations_hidden` | none | both | Running experiments, recommendations taken on with *Mach ich* (`"kind": "commitment"`), and recommendations hidden with *Later* or *Does not fit*; written by the dashboard |
 | `push` | none | both | Public key and the devices that receive push notifications; written by the dashboard, see [docs/push.md](docs/push.md) |
 | `rmrCorrectionMode` | `off` | both | `factor` or `absolute`: a measured resting metabolic rate (Befunde) corrects Garmin's resting kcal, see *Energy expenditure* |
 | `rmrFactorOverride` | none | both | Your own factor (0.5–2) instead of the one computed from the measurement |
@@ -274,7 +274,7 @@ the dashboard read the same file, and every key is optional.
 Edit the file under gear icon → *General* and press *Save*. With a token that has *Contents: Read
 and write*, the dashboard commits `settings.json` to the data repository itself
 ("Dashboard: update settings (…)"), keeping changes made elsewhere in the meantime, and the next
-workflow run uses it. The same *Save* works for goals, *Later*, *Does not fit* and experiments in
+workflow run uses it. The same *Save* works for goals, *Mach ich*, *Later*, *Does not fit* and experiments in
 *Recommendations*, push notifications and *Save for all devices* under Sport → Strength →
 *Choose exercises*. With a read-only token, *Create on GitHub* opens a prefilled new file and
 *Edit on GitHub* copies the content for you to paste; you save with *Commit changes* and reload.

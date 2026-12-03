@@ -174,6 +174,15 @@ RULES = {r.id: r for r in [
 ]}
 EVIDENCE_ORDER = {"guideline": 0, "B": 1, "data": 2, "C": 3}
 
+# Daily values in which a lever's effect shows; "Mach ich" compares them before and during 14 days.
+# Levers without one (food logging, weekly sets, activity minutes, blood pressure) get no button.
+LEVER_TRACK = {
+    "late-training": ["sleep_score", "sleep_hours"], "weight-pace": ["weight"], "protein": ["protein_g"],
+    "endurance": ["resting_hr", "hrv"], "sleep-duration": ["sleep_hours"], "caffeine": ["sleep_score", "sleep_hours"],
+    "sleep-regularity": ["sleep_score", "sleep_hours"], "steps": ["steps"], "intervals": ["resting_hr", "hrv"],
+    "weighing": ["weight"], "fiber": ["fiber_g"],
+}
+
 
 def n(value: float, decimals: int = 0) -> dict[str, Any]:
     return {"n": round(float(value), decimals), "d": decimals}
@@ -199,7 +208,8 @@ class Card:
             "rule": rule.id, "number": rule.number, "kind": rule.kind, "evidence": rule.evidence,
             "areas": list(rule.areas), "sources": list(rule.sources),
             "title": self.title, "why": self.why, "measure": self.measure, "current": self.current,
-            "experiment": self.experiment, **self.extra,
+            "experiment": self.experiment, "track": LEVER_TRACK.get(rule.id) if rule.kind == "lever" else None,
+            **self.extra,
         }
 
 
@@ -889,11 +899,15 @@ def rule_own_data(data: Data, goals: dict[str, Goal]) -> list[Card]:
 # --------------------------------------------------------------------------- experiments
 
 EXPERIMENT_METRICS = {"hrv": "hrv", "resting_hr": "resting_hr", "sleep_score": "sleep_score",
-                      "sleep_hours": "sleep_hours", "steps": "steps", "weight": "weight_kg"}
+                      "sleep_hours": "sleep_hours", "steps": "steps", "weight": "weight_kg",
+                      "protein_g": "protein_g", "fiber_g": "fiber_g"}
 
 
 def evaluate_experiment(data: Data, entry: dict[str, Any]) -> dict[str, Any] | None:
-    """Compare the experiment days with as many days before: median and interquartile range per metric."""
+    """Compare the experiment days with as many days before: median and interquartile range per metric.
+
+    Entries with kind "commitment" come from "Mach ich" on a lever card; they are evaluated the same way.
+    """
     try:
         start = date.fromisoformat(str(entry["start"]))
     except (KeyError, ValueError):
@@ -904,7 +918,8 @@ def evaluate_experiment(data: Data, entry: dict[str, Any]) -> dict[str, Any] | N
     elapsed = max(0, min(days, (data.today - start).days + 1))
     out = {"rule": rule.id if rule else entry.get("rule"), "start": start.isoformat(), "days": days,
            "elapsed": elapsed, "status": "running" if data.today <= end else "done", "metrics": [],
-           "title": entry.get("title") if isinstance(entry.get("title"), dict) else None}
+           "title": entry.get("title") if isinstance(entry.get("title"), dict) else None,
+           "kind": "commitment" if entry.get("kind") == "commitment" else "experiment"}
     metrics = entry.get("metrics") or ["hrv", "resting_hr", "sleep_score"]
     for metric in metrics:
         column = EXPERIMENT_METRICS.get(metric)
@@ -945,9 +960,13 @@ def build(data: Data, settings: dict[str, Any]) -> dict[str, Any]:
     progress = {area: goal_progress(data, goal) for area, goal in goals.items()}
     active_areas = set(goals)
     experiments = [e for e in settings.get("experiments") or [] if isinstance(e, dict)]
-    running = {str(e.get("rule")) for e in experiments}
-    done = {str(e.get("rule")) for e in experiments
-            if (ev := evaluate_experiment(data, e)) is not None and ev["status"] == "done"}
+    evaluated = [(e, evaluate_experiment(data, e)) for e in experiments]
+    # An experiment's card stays away for good; a commitment's only while it runs, so a lever that
+    # still applies after the 14 days comes back
+    running = {str(e.get("rule")) for e, ev in evaluated
+               if e.get("kind") != "commitment" or (ev is not None and ev["status"] == "running")}
+    done = {str(e.get("rule")) for e, ev in evaluated
+            if ev is not None and ev["status"] == "done" and e.get("kind") != "commitment"}
     hidden = _hidden(settings, data.today) | done
 
     def wanted(rule: str) -> bool:
@@ -1002,7 +1021,7 @@ def build(data: Data, settings: dict[str, Any]) -> dict[str, Any]:
         "goals": list(progress.values()),
         "cards": [c.to_json() for c in cards[:MAX_LEVERS]],
         "more": [c.to_json() for c in cards[MAX_LEVERS:]],
-        "experiments": [ev for e in experiments if (ev := evaluate_experiment(data, e)) is not None],
+        "experiments": [ev for _, ev in evaluated if ev is not None],
         "notes": notes,
         "sources": {k: {"label": label, "url": url} for k, (label, url) in SOURCES.items()},
     }
