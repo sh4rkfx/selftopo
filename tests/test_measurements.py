@@ -27,7 +27,7 @@ def row(date, kind, value, **more):
 
 def test_unreadable_rows_are_counted_not_shown(given):
     """Missing or impossible date, a text as value, an unknown kind or a blood value without a name."""
-    rows = [row("2026-11-23", "rmr_kcal", "2455"), row("", "waist_cm", "90"), row("2026-11-01", "waist_cm", "neunzig"),
+    rows = [row("2026-11-23", "rmr_kcal", "2310"), row("", "waist_cm", "90"), row("2026-11-01", "waist_cm", "neunzig"),
             row("2026-11-01", "glucose", "90"), row("2026-11-01", "blood", "86"), row("2026-02-30", "waist_cm", "90")]
     given(rows=rows)
     out = parse(rows)
@@ -52,14 +52,14 @@ def test_reference_states(given):
 def test_card_shows_newest_per_measure_with_rer_and_without_proposals(given):
     """Two waist values → the newer one, counted 2; the RER of the same day rides along; a proposal stays out."""
     rows = [row("2026-11-02", "waist_cm", "91.1"), row("2026-11-23", "waist_cm", "90.4"),
-            row("2026-11-23", "rmr_kcal", "2455"), row("2026-11-23", "rer", "0.77"),
+            row("2026-11-23", "rmr_kcal", "2310"), row("2026-11-23", "rer", "0.82"),
             row("2026-11-24", "vo2max_lab", "44", status="proposed"),
             row("2026-10-30", "blood", "86", name="Ferritin"), row("2026-05-02", "blood", "70", name="ferritin")]
     groups = run(HELPERS, f"measurementGroups(parseMeasurements({json.dumps(rows)}).list).map((g) => [g.group, g.items.map((i) => [i.m.kind, i.m.value, i.n, i.rer && i.rer.value])])")
     given(groups=groups)
     assert groups == [
         ["body", [["waist_cm", 90.4, 2, None]]],
-        ["metabolism", [["rmr_kcal", 2455, 1, 0.77]]],
+        ["metabolism", [["rmr_kcal", 2310, 1, 0.82]]],
         ["blood", [["blood", 86, 2, None]]],
     ]
 
@@ -73,24 +73,24 @@ def validate(fields):
 
 
 def test_numbers_in_german_or_english_notation(given):
-    """91,5 and 91.5 are the same; 2.455 is two thousand; text is not a number."""
-    got = run(ENTRY, '["91,5", "91.5", "2.455", "0,77", ""].map(parseNumber).concat([Number.isNaN(parseNumber("neun"))])')
+    """91,5 and 91.5 are the same; 2.310 is two thousand; text is not a number."""
+    got = run(ENTRY, '["91,5", "91.5", "2.310", "0,82", ""].map(parseNumber).concat([Number.isNaN(parseNumber("neun"))])')
     given(parsed=got)
-    assert got == [91.5, 91.5, 2455, 0.77, None, True]
+    assert got == [91.5, 91.5, 2310, 0.82, None, True]
 
 
 def test_rmr_with_rer_becomes_two_rows(given):
     """The RER entered with the resting metabolic rate is stored as its own row of the same day."""
-    out = validate({"kind": "rmr_kcal", "date": "2026-11-23", "value": "2.455", "rer": "0,77", "source": "Kalorimetrie"})
+    out = validate({"kind": "rmr_kcal", "date": "2026-11-23", "value": "2.310", "rer": "0,82", "source": "Kalorimetrie"})
     given(rows=out["rows"])
-    assert [(r["kind"], r["value"], r["unit"], r["date"]) for r in out["rows"]] == [("rmr_kcal", "2455", "kcal/d", "2026-11-23"), ("rer", "0.77", "", "2026-11-23")]
+    assert [(r["kind"], r["value"], r["unit"], r["date"]) for r in out["rows"]] == [("rmr_kcal", "2310", "kcal/d", "2026-11-23"), ("rer", "0.82", "", "2026-11-23")]
 
 
 def test_out_of_range_future_and_missing_fields_are_explained(given):
     """Waist in mm, a date tomorrow, a blood value without name and unit, a RER of 1.3."""
     waist = validate({"kind": "waist_cm", "date": "2026-11-25", "value": "905"})["errors"]
     blood = validate({"kind": "blood", "date": "2026-11-20", "value": "86", "lo": "400", "hi": "30"})["errors"]
-    rer = validate({"kind": "rmr_kcal", "date": "2026-11-20", "value": "2455", "rer": "1,3"})["errors"]
+    rer = validate({"kind": "rmr_kcal", "date": "2026-11-20", "value": "2310", "rer": "1,3"})["errors"]
     given(waist=waist, blood=blood, rer=rer)
     assert set(waist) == {"date", "value"} and "Stimmt die Einheit" in waist["value"]
     assert set(blood) == {"name", "unit", "ref"}
@@ -99,7 +99,7 @@ def test_out_of_range_future_and_missing_fields_are_explained(given):
 
 def test_change_replaces_by_id_and_csv_is_sorted_and_quoted(given):
     """Editing keeps one row per id, deleting drops it; the file is sorted by date and quotes commas."""
-    rows = [{"id": "a", "date": "2026-11-23", "kind": "rmr_kcal", "value": "2455"}, {"id": "b", "date": "2026-10-01", "kind": "waist_cm", "value": "91"}]
+    rows = [{"id": "a", "date": "2026-11-23", "kind": "rmr_kcal", "value": "2310"}, {"id": "b", "date": "2026-10-01", "kind": "waist_cm", "value": "91"}]
     put = [{"id": "a", "date": "2026-11-23", "kind": "rmr_kcal", "value": "2400", "note": "nüchtern, 7:30"}]
     csv = run(ENTRY, f"measureCsv(applyMeasureChange({json.dumps(rows)}, {{ put: {json.dumps(put)}, remove: ['b'] }}))")
     given(csv=csv)
@@ -121,8 +121,8 @@ Seite 1 von 1"""
 
 METABOLIC = """Sportmedizin · Leistungsdiagnostik
 Untersuchungsdatum 23.11.2026
-Ruheumsatz (gemessen): 2.455 kcal/Tag
-RER 0,77
+Ruheumsatz (gemessen): 2.310 kcal/Tag
+RER 0,82
 Grundumsatz Harris-Benedict: 1.890 kcal/Tag"""
 
 SPIRO = """Spiroergometrie 14.10.2026
@@ -146,19 +146,19 @@ def test_lab_report_lines_with_reference_ranges(given):
 
 
 def test_metabolic_test_finds_measured_rmr_and_rer_not_the_formula(given):
-    """The measured 2,455 kcal, not the Harris-Benedict estimate below it; RER 0.77."""
+    """The measured 2,310 kcal, not the Harris-Benedict estimate below it; RER 0.82."""
     out = extract(METABOLIC)
     given(found=out)
     assert out["date"] == "2026-11-23"
-    assert [(i["kind"], i["value"]) for i in out["items"]] == [("rmr_kcal", 2455), ("rer", 0.77)]
+    assert [(i["kind"], i["value"]) for i in out["items"]] == [("rmr_kcal", 2310), ("rer", 0.82)]
 
 
 def test_formula_and_predicted_lines_are_never_measurements(given):
     """An estimate above the measured value is skipped; a report with only estimates gives nothing."""
-    first = extract("Resting metabolic rate (Harris-Benedict estimate): 1.890 kcal/day\nRMR measured 2.455 kcal/day\nVO2max predicted 41,0 ml/kg/min\nVO2max 44,2 ml/kg/min")
+    first = extract("Resting metabolic rate (Harris-Benedict estimate): 1.890 kcal/day\nRMR measured 2.310 kcal/day\nVO2max predicted 41,0 ml/kg/min\nVO2max 44,2 ml/kg/min")
     only = extract("Ruheumsatz nach Mifflin-St Jeor: 1.850 kcal/Tag\nVO2max Sollwert 41 ml/kg/min")
     given(first=first, only=only)
-    assert [(i["kind"], i["value"]) for i in first["items"]] == [("rmr_kcal", 2455), ("vo2max_lab", 44.2)]
+    assert [(i["kind"], i["value"]) for i in first["items"]] == [("rmr_kcal", 2310), ("vo2max_lab", 44.2)]
     assert only["items"] == []
 
 
@@ -177,9 +177,9 @@ def test_dexa_report(given):
 
 
 @pytest.mark.parametrize(("text", "date", "unclear"), [
-    ("Collection date: 11/23/2026\nRMR 2.455 kcal/day", "2026-11-23", False),  # US: 23 must be the day
-    ("Date of test: 23/11/2026\nRMR 2.455 kcal/day", "2026-11-23", False),     # UK
-    ("Date: 11/10/2026\nRMR 2.455 kcal/day", None, True),                      # 11 Oct or 10 Nov: ask
+    ("Collection date: 11/23/2026\nRMR 2.310 kcal/day", "2026-11-23", False),  # US: 23 must be the day
+    ("Date of test: 23/11/2026\nRMR 2.310 kcal/day", "2026-11-23", False),     # UK
+    ("Date: 11/10/2026\nRMR 2.310 kcal/day", None, True),                      # 11 Oct or 10 Nov: ask
 ])
 def test_slash_dates_only_when_unambiguous(given, text, date, unclear):
     """A day above 12 decides between US and UK order; otherwise the dialog leaves the date empty."""
@@ -191,11 +191,11 @@ def test_slash_dates_only_when_unambiguous(given, text, date, unclear):
 
 def test_thousands_separators_follow_the_report(given):
     """US "1,000" with decimal points elsewhere is a thousand; German "1,000" with decimal commas is one."""
-    us = extract("Ferritin 1,000 ng/mL 30 - 400\nHbA1c 5.4 % 4.0 - 5.6\nRMR 2,455 kcal/day")
+    us = extract("Ferritin 1,000 ng/mL 30 - 400\nHbA1c 5.4 % 4.0 - 5.6\nRMR 2,310 kcal/day")
     de = extract("TSH 1,000 mU/l 0,27 - 4,2\nHbA1c 5,4 % 4,0 - 5,6")
     unclear = extract("Ferritin 1,000 ng/mL 30 - 400")
     given(us=us, de=de, unclear=unclear)
-    assert [(i.get("name", i["kind"]), i["value"]) for i in us["items"]] == [("rmr_kcal", 2455), ("Ferritin", 1000), ("HbA1c", 5.4)]
+    assert [(i.get("name", i["kind"]), i["value"]) for i in us["items"]] == [("rmr_kcal", 2310), ("Ferritin", 1000), ("HbA1c", 5.4)]
     assert [(i["name"], i["value"], i["lo"], i["hi"]) for i in de["items"]] == [("TSH", 1.0, 0.27, 4.2), ("HbA1c", 5.4, 4.0, 5.6)]
     assert unclear["items"] == []
 
@@ -228,7 +228,7 @@ def test_nothing_found_and_no_future_date(given):
 def test_proposals_are_grouped_by_file_and_confirmed_unchanged(given):
     """Claude's values come per report file; accepting one keeps every field and only flips its status."""
     rows = [row("2026-10-30", "blood", "86", id="a", name="Ferritin", unit="µg/l", ref_low="30", ref_high="400", source="Claude", file="files/lab.jpg", status="proposed"),
-            row("2026-11-23", "rmr_kcal", "2455", id="b", unit="kcal/d", source="Claude", file="files/spiro.png", status="proposed"),
+            row("2026-11-23", "rmr_kcal", "2310", id="b", unit="kcal/d", source="Claude", file="files/spiro.png", status="proposed"),
             row("2026-10-30", "blood", "24", id="c", name="Vitamin D", unit="ng/ml", ref_low="30", ref_high="100", source="Claude", file="files/lab.jpg", status="proposed"),
             row("2026-11-02", "waist_cm", "91.1", id="d")]
     expr = (f"(() => {{ const l = parseMeasurements({json.dumps(rows)}).list.filter((m) => m.status === 'proposed'); "
@@ -244,14 +244,14 @@ def test_proposals_are_grouped_by_file_and_confirmed_unchanged(given):
 def test_rmr_range_columns_are_optional(given):
     """A measured RMR keeps its 95 % and 99 % range; files without the columns still load, a range
     that does not contain the value is dropped, and the dialog checks both bounds."""
-    rows = [row("2026-11-23", "rmr_kcal", "2390", range95_low="2110", range95_high="2670", range99_low="2020", range99_high="2760"),
+    rows = [row("2026-11-23", "rmr_kcal", "2250", range95_low="1970", range95_high="2530", range99_low="1880", range99_high="2620"),
             row("2026-10-01", "rmr_kcal", "2300"), row("2026-09-01", "rmr_kcal", "2300", range95_low="2400", range95_high="2600")]
     out = {m["date"]: [m["range95"], m["range99"]] for m in parse(rows)["list"]}
-    ok = validate({"kind": "rmr_kcal", "date": "2026-11-23", "value": "2390", "lo95": "2110", "hi95": "2670", "lo99": "2020", "hi99": "2760"})
-    half = validate({"kind": "rmr_kcal", "date": "2026-11-23", "value": "2390", "lo95": "2110"})["errors"]
-    outside = validate({"kind": "rmr_kcal", "date": "2026-11-23", "value": "2390", "lo95": "2400", "hi95": "2670"})["errors"]
-    narrower = validate({"kind": "rmr_kcal", "date": "2026-11-23", "value": "2390", "lo95": "2110", "hi95": "2670", "lo99": "2200", "hi99": "2760"})["errors"]
+    ok = validate({"kind": "rmr_kcal", "date": "2026-11-23", "value": "2250", "lo95": "1970", "hi95": "2530", "lo99": "1880", "hi99": "2620"})
+    half = validate({"kind": "rmr_kcal", "date": "2026-11-23", "value": "2250", "lo95": "1970"})["errors"]
+    outside = validate({"kind": "rmr_kcal", "date": "2026-11-23", "value": "2250", "lo95": "2400", "hi95": "2530"})["errors"]
+    narrower = validate({"kind": "rmr_kcal", "date": "2026-11-23", "value": "2250", "lo95": "1970", "hi95": "2530", "lo99": "2200", "hi99": "2620"})["errors"]
     given(parsed=out, row=ok["rows"][0], half=half, outside=outside, narrower=narrower)
-    assert out == {"2026-11-23": [[2110, 2670], [2020, 2760]], "2026-10-01": [None, None], "2026-09-01": [None, None]}
-    assert [ok["rows"][0][k] for k in ("range95_low", "range95_high", "range99_low", "range99_high")] == ["2110", "2670", "2020", "2760"]
+    assert out == {"2026-11-23": [[1970, 2530], [1880, 2620]], "2026-10-01": [None, None], "2026-09-01": [None, None]}
+    assert [ok["rows"][0][k] for k in ("range95_low", "range95_high", "range99_low", "range99_high")] == ["1970", "2530", "1880", "2620"]
     assert set(half) == {"r95"} and set(outside) == {"r95"} and set(narrower) == {"r99"}

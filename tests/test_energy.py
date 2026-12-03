@@ -26,7 +26,7 @@ TODAY = date(2026, 11, 25)
 MEASURED = date(2026, 11, 23)
 
 
-def garmin(start=date(2026, 10, 20), end=TODAY, rest=2139, active=lambda d: 400 + (d.day % 5) * 60, skip=(), partial=None):
+def garmin(start=date(2026, 10, 20), end=TODAY, rest=2000, active=lambda d: 400 + (d.day % 5) * 60, skip=(), partial=None):
     """One row per day: calories_total = rest + active, calories_active = active."""
     rows, d = [], start
     while d <= end:
@@ -38,7 +38,7 @@ def garmin(start=date(2026, 10, 20), end=TODAY, rest=2139, active=lambda d: 400 
     return rows
 
 
-def rmr(day, value=2390, status="confirmed", **more):
+def rmr(day, value=2250, status="confirmed", **more):
     return {"id": f"{day}-rmr", "date": day.isoformat(), "kind": "rmr_kcal", "value": str(value), "status": status, **more}
 
 
@@ -78,13 +78,13 @@ def python(tmp_path, rows, measurements, settings, today=TODAY, fraction=1.0):
 
 def test_reference_uses_complete_plausible_days(tmp_path, given):
     """14 days up to and including 23.11. (10.–23.11.): 12.11. has no data and 15.11. only 900 kcal
-    (below half the median), so 12 days of 2,139 kcal; a measurement on the running day leaves it out."""
+    (below half the median), so 12 days of 2,000 kcal; a measurement on the running day leaves it out."""
     rows = garmin(skip={date(2026, 11, 12)}, partial={date(2026, 11, 15): 900, TODAY: 1200})
     js = dashboard(rows, [rmr(MEASURED), rmr(TODAY, 2400)], {})
     _, py = python(tmp_path, rows, [rmr(MEASURED), rmr(TODAY, 2400)], {})
     given(window="2026-11-10 to 2026-11-23", reference=js["periods"][0]["ref"], running_day=js["periods"][1]["ref"])
-    assert js["periods"][0]["ref"] == {"kcal": 2139, "n": 12, "from": "2026-11-10", "to": "2026-11-23", "warn": False}
-    assert py[0]["ref"] == {"kcal": 2139, "n": 12, "from": date(2026, 11, 10), "to": date(2026, 11, 23), "warn": False}
+    assert js["periods"][0]["ref"] == {"kcal": 2000, "n": 12, "from": "2026-11-10", "to": "2026-11-23", "warn": False}
+    assert py[0]["ref"] == {"kcal": 2000, "n": 12, "from": date(2026, 11, 10), "to": date(2026, 11, 23), "warn": False}
     # 12.–24.11.: 13 days without 12.11. and 15.11.; the running day 25.11. (1,200) is not counted
     assert js["periods"][1]["ref"]["n"] == py[1]["ref"]["n"] == 11 and js["periods"][1]["ref"]["to"] == "2026-11-24"
 
@@ -97,20 +97,20 @@ def test_few_reference_days_warn(tmp_path, given):
     given(reference=js["periods"][0]["ref"], factor=js["periods"][0]["factor"])
     assert js["periods"][0]["ref"]["n"] == py[0]["ref"]["n"] == 3
     assert js["periods"][0]["ref"]["warn"] is True and py[0]["ref"]["warn"] is True
-    assert js["periods"][0]["factor"] == py[0]["factor"] == 1.117
+    assert js["periods"][0]["factor"] == py[0]["factor"] == 1.125
 
 
 def test_factor_and_override(tmp_path, given):
-    """2,390 / 2,139 = 1.117 (3 decimals); rmrFactorOverride 1.1 takes precedence, the measured factor stays visible."""
+    """2,250 / 2,000 = 1.125 (3 decimals); rmrFactorOverride 1.1 takes precedence, the measured factor stays visible."""
     rows = garmin()
     measured = dashboard(rows, [rmr(MEASURED)], {"rmrCorrectionMode": "factor"})["periods"][0]
     override = dashboard(rows, [rmr(MEASURED)], {"rmrCorrectionMode": "factor", "rmrFactorOverride": 1.1})
     frame, py = python(tmp_path, rows, [rmr(MEASURED)], {"rmrCorrectionMode": "factor", "rmrFactorOverride": 1.1})
     given(measured=measured["factor"], override=override["periods"][0]["factor"], day="2026-11-24")
-    assert measured["factor"] == 1.117
-    assert override["periods"][0]["factor"] == py[0]["factor"] == 1.1 and override["periods"][0]["measuredFactor"] == py[0]["measured_factor"] == 1.117
-    assert override["days"]["2026-11-24"][1] == pytest.approx(2139 * 1.1)
-    assert frame.loc["2026-11-24", "resting_kcal"] == pytest.approx(2139 * 1.1)
+    assert measured["factor"] == 1.125
+    assert override["periods"][0]["factor"] == py[0]["factor"] == 1.1 and override["periods"][0]["measuredFactor"] == py[0]["measured_factor"] == 1.125
+    assert override["days"]["2026-11-24"][1] == pytest.approx(2000 * 1.1)
+    assert frame.loc["2026-11-24", "resting_kcal"] == pytest.approx(2000 * 1.1)
 
 
 @pytest.mark.parametrize(("settings", "problems"), [({"rmrCorrectionMode": "on"}, 1), ({"rmrFactorOverride": 3}, 1), ({"rmrFactorOverride": "x"}, 1), ({}, 0)])
@@ -128,8 +128,8 @@ def test_invalid_energy_settings_mean_off(given, settings, problems):
 
 
 def test_modes_factor_absolute_and_today_prorated(tmp_path, given):
-    """Factor: resting = 2,139 × 1.117; absolute: resting = 2,390; on the running day at 12:00 the
-    absolute value is half, 1,195, while Garmin's own value for today is already partial."""
+    """Factor: resting = 2,000 × 1.125; absolute: resting = 2,250; on the running day at 12:00 the
+    absolute value is half, 1,125, while Garmin's own value for today is already partial."""
     rows = garmin(partial={TODAY: 1100})
     out = {}
     for mode in ("factor", "absolute"):
@@ -139,12 +139,12 @@ def test_modes_factor_absolute_and_today_prorated(tmp_path, given):
         assert frame.loc["2026-11-24", "resting_kcal"] == pytest.approx(js["days"]["2026-11-24"][1])
         assert frame.loc["2026-11-25", "resting_kcal"] == pytest.approx(js["days"]["2026-11-25"][1])
     given(resting=out)
-    assert out["factor"]["24.11."] == pytest.approx(2139 * 1.117) and out["factor"]["today"] == pytest.approx(1100 * 1.117)
-    assert out["absolute"] == {"24.11.": 2390, "today": 1195}
+    assert out["factor"]["24.11."] == pytest.approx(2000 * 1.125) and out["factor"]["today"] == pytest.approx(1100 * 1.125)
+    assert out["absolute"] == {"24.11.": 2250, "today": 1125}
 
 
 def test_validity_periods_and_only_confirmed(tmp_path, given):
-    """2,300 from 10.11., 2,450 from 20.11.; the proposal of 15.11. does not count; before 10.11. Garmin's 2,139."""
+    """2,300 from 10.11., 2,450 from 20.11.; the proposal of 15.11. does not count; before 10.11. Garmin's 2,000."""
     rows = garmin()
     ms = [rmr(date(2026, 11, 10), 2300), rmr(date(2026, 11, 15), 3000, status="proposed"), rmr(date(2026, 11, 20), 2450)]
     js = dashboard(rows, ms, {"rmrCorrectionMode": "absolute"})
@@ -153,7 +153,7 @@ def test_validity_periods_and_only_confirmed(tmp_path, given):
     given(periods=[(p["from"], p["to"], p["rmr"]) for p in js["periods"]], resting=rest)
     assert [(p["from"], p["to"]) for p in js["periods"]] == [("2026-11-10", "2026-11-19"), ("2026-11-20", None)]
     assert [(p["from"], p["to"]) for p in py] == [(date(2026, 11, 10), date(2026, 11, 19)), (date(2026, 11, 20), None)]
-    assert rest == {"2026-11-09": 2139, "2026-11-10": 2300, "2026-11-15": 2300, "2026-11-19": 2300, "2026-11-20": 2450, "2026-11-24": 2450}
+    assert rest == {"2026-11-09": 2000, "2026-11-10": 2300, "2026-11-15": 2300, "2026-11-19": 2300, "2026-11-20": 2450, "2026-11-24": 2450}
     assert frame["resting_kcal"].loc["2026-11-09":"2026-11-24"].tolist() == [js["days"][d][1] for d in sorted(js["days"]) if "2026-11-09" <= d <= "2026-11-24"]
 
 
@@ -165,10 +165,10 @@ def test_measured_rmr_replaces_garmin_resting(tmp_path, given):
     raw = next(r for r in rows if r["date"] == "2026-11-24")
     rest_garmin, rest, burned, garmin_total = js["days"]["2026-11-24"]
     given(garmin_total=raw["calories_total"], active=raw["calories_active"], expenditure=burned)
-    assert burned == 2390 + raw["calories_active"] and burned != raw["calories_total"] + 2390
-    assert garmin_total == raw["calories_total"] and rest_garmin == 2139
+    assert burned == 2250 + raw["calories_active"] and burned != raw["calories_total"] + 2250
+    assert garmin_total == raw["calories_total"] and rest_garmin == 2000
     assert frame.loc["2026-11-24", "expenditure_kcal"] == burned
-    assert frame.loc["2026-11-24", "calories_total"] == raw["calories_total"] and frame.loc["2026-11-24", "resting_garmin"] == 2139
+    assert frame.loc["2026-11-24", "calories_total"] == raw["calories_total"] and frame.loc["2026-11-24", "resting_garmin"] == 2000
 
 
 def test_all_off_output_unchanged(tmp_path, given):
@@ -192,7 +192,7 @@ def test_python_and_dashboard_agree(tmp_path, given):
         d = date(2026, 9, 27) + timedelta(days=i)
         if rnd.random() < 0.1:
             continue
-        rest = rnd.choice([2139, 2144, 900]) if rnd.random() < 0.15 else 2139
+        rest = rnd.choice([2000, 2144, 900]) if rnd.random() < 0.15 else 2000
         act = rnd.randint(20, 1100)
         row = {"date": d.isoformat(), "calories_total": rest + act, "calories_active": act}
         if rnd.random() < 0.7:  # logged, some days incomplete, some with alcohol
@@ -305,8 +305,8 @@ def test_tef_is_added_exactly_once(tmp_path, given):
     corrected, frame = both(tmp_path, rows, {"rmrCorrectionMode": "absolute", "tefMode": "macro"}, ms=[rmr(MEASURED)])
     garmin_only, _ = both(tmp_path, rows, {"tefMode": "macro"}, ms=[rmr(MEASURED)])
     given(corrected=corrected["days"][DAY.isoformat()][2], garmin_plus_tef=garmin_only["days"][DAY.isoformat()][2])
-    assert corrected["days"][DAY.isoformat()][2] == pytest.approx(2390 + raw["calories_active"] + 256.3)
-    assert frame.loc[DAY.isoformat(), "expenditure_kcal"] == pytest.approx(2390 + raw["calories_active"] + 256.3)
+    assert corrected["days"][DAY.isoformat()][2] == pytest.approx(2250 + raw["calories_active"] + 256.3)
+    assert frame.loc[DAY.isoformat(), "expenditure_kcal"] == pytest.approx(2250 + raw["calories_active"] + 256.3)
     assert garmin_only["days"][DAY.isoformat()][2] == pytest.approx(raw["calories_total"] + 256.3)
 
 
@@ -328,19 +328,19 @@ def test_tef_never_added_to_adaptive_tdee(given):
 # --------------------------------------------------------------------------- total and range
 
 
-RANGE = {"range95_low": "2110", "range95_high": "2670", "range99_low": "2020", "range99_high": "2760"}
+RANGE = {"range95_low": "1970", "range95_high": "2530", "range99_low": "1880", "range99_high": "2620"}
 
 
 def test_total_is_component_sum(tmp_path, given):
-    """Measured 2,390 + active × activeKcalFactor 0.9 + TEF 256.3; the factor alone also applies to Garmin's resting kcal."""
+    """Measured 2,250 + active × activeKcalFactor 0.9 + TEF 256.3; the factor alone also applies to Garmin's resting kcal."""
     rows = logged(garmin(), DAY, 2500, 160, 285, 80)
     active = next(r for r in rows if r["date"] == DAY.isoformat())["calories_active"]
     js, frame = both(tmp_path, rows, {"rmrCorrectionMode": "absolute", "tefMode": "macro", "activeKcalFactor": 0.9}, ms=[rmr(MEASURED, **RANGE)])
     only, frame_only = both(tmp_path, rows, {"activeKcalFactor": 0.9})
     total = js["days"][DAY.isoformat()][2]
     given(active=active, total=total, active_factor_only=only["days"][DAY.isoformat()][2])
-    assert total == pytest.approx(2390 + 0.9 * active + 256.3) and frame.loc[DAY.isoformat(), "expenditure_kcal"] == pytest.approx(total)
-    assert only["days"][DAY.isoformat()][2] == pytest.approx(2139 + 0.9 * active) and frame_only.loc[DAY.isoformat(), "expenditure_kcal"] == pytest.approx(2139 + 0.9 * active)
+    assert total == pytest.approx(2250 + 0.9 * active + 256.3) and frame.loc[DAY.isoformat(), "expenditure_kcal"] == pytest.approx(total)
+    assert only["days"][DAY.isoformat()][2] == pytest.approx(2000 + 0.9 * active) and frame_only.loc[DAY.isoformat(), "expenditure_kcal"] == pytest.approx(2000 + 0.9 * active)
 
 
 def test_range_root_sum_square(tmp_path, given):
@@ -356,9 +356,9 @@ def test_range_root_sum_square(tmp_path, given):
     assert (lo, hi) == pytest.approx((total - half, total + half))
     assert (frame.loc[DAY.isoformat(), "expenditure_low"], frame.loc[DAY.isoformat(), "expenditure_high"]) == pytest.approx((lo, hi))
     factor, frame_f = both(tmp_path, rows, {"rmrCorrectionMode": "factor"}, ms=[rmr(MEASURED, **RANGE)])
-    rest = 2139 * 1.117
+    rest = 2000 * 1.125
     f_lo, f_hi, _ = factor["range"][DAY.isoformat()]
-    expected = ((280 * rest / 2390) ** 2 + (0.15 * active) ** 2) ** 0.5
+    expected = ((280 * rest / 2250) ** 2 + (0.15 * active) ** 2) ** 0.5
     assert factor["days"][DAY.isoformat()][2] - f_lo == pytest.approx(expected) and frame_f.loc[DAY.isoformat(), "expenditure_high"] == pytest.approx(f_hi)
 
 
@@ -382,7 +382,7 @@ def test_balance_uses_corrected_total(tmp_path, given):
 ADAPT = HELPERS + ["KCAL_PER_KG", "rollingMean", "adaptiveTdee"]
 
 
-def adaptive(window=28, logged_days=None, burned=3000, noise=0.5, rest=2390, active=700, n=40):
+def adaptive(window=28, logged_days=None, burned=3000, noise=0.5, rest=2250, active=700, n=40):
     """n days ending 24.11.: 2,500 kcal on logged days, weight −0.05 kg/day ± `noise` alternating, the check on the last day."""
     logged_days = n if logged_days is None else logged_days
     expr = f"""(() => {{ const t0 = isoToT('2026-11-24') - {n - 1} * DAY, days = [];
@@ -426,7 +426,7 @@ def test_difference_kcal_and_percent(given):
 
 
 def test_hint_over_ten_percent_never_automatic(given):
-    """Corrected 3,300 is about 15 % over the adaptive 2,844: over 28 days a hint with the active-kcal factor (2,844 − 2,390) / 700 = 0.65;
+    """Corrected 3,300 is about 15 % over the adaptive 2,844: over 28 days a hint with the active-kcal factor (2,844 − 2,250) / 700 = 0.85;
     over 21 days no hint; a gap no factor in 0.5–1.5 closes names the log and the measurement; the factor is never set."""
     a = adaptive(burned=3300)
     short = adaptive(burned=3300, window=21)
@@ -434,11 +434,11 @@ def test_hint_over_ten_percent_never_automatic(given):
     texts = run(ADAPT + ["nf", "fmt", "fmtSigned", "fmtDate", "ddmm", "adaptiveText"], f"[adaptiveText({json.dumps(a)}).hint, adaptiveText({json.dumps(wide)}).hint, adaptiveText({json.dumps(a)}, true).hint]")
     from jsdashboard import declaration
     given(pct=a["pct"], factor=a["factor"], hint=texts[0])
-    assert a["hint"] is True and a["factor"] == round((a["tdee"] - 2390) / 700, 2) == 0.65 and short["hint"] is False
-    assert "Mit dem Faktor 0,65 auf die Aktivkalorien" in texts[0] and "selftopo setzt ihn nicht selbst" in texts[0]
+    assert a["hint"] is True and a["factor"] == round((a["tdee"] - 2250) / 700, 2) == 0.85 and short["hint"] is False
+    assert "Mit dem Faktor 0,85 auf die Aktivkalorien" in texts[0] and "selftopo setzt ihn nicht selbst" in texts[0]
     assert wide["factor"] is None and "Mahlzeiten fehlen" in texts[1]
     # with TEF off the gap may be digestion: no factor, switch TEF on first
-    assert "die Verdauung ist ausgeschaltet" in texts[2] and "Faktor 0,65" not in texts[2]
+    assert "die Verdauung ist ausgeschaltet" in texts[2] and "Faktor 0,85" not in texts[2]
     assert "activeKcalFactor" not in declaration("adaptiveTdee") and "activeKcalFactor" not in declaration("rebuildModel")
 
 
@@ -447,7 +447,7 @@ def test_adaptive_compares_the_logged_days(given):
     expenditure, the 5 unlogged days at 5,000, and the comparison still uses 3,000."""
     expr = """(() => { const t0 = isoToT('2026-11-24') - 39 * DAY, days = [];
       for (let i = 0; i < 40; i++) { const log = i < 35 || i % 2 === 0 || i === 39;
-        days.push({ t: t0 + i * DAY, kcal: log ? 2500 : null, weight: 90 - 0.05 * i, burnedFull: log ? 3000 : 5000, rest: 2390, activeGarmin: 610, tef: null }); }
+        days.push({ t: t0 + i * DAY, kcal: log ? 2500 : null, weight: 90 - 0.05 * i, burnedFull: log ? 3000 : 5000, rest: 2250, activeGarmin: 610, tef: null }); }
       rollingMean(days, "weight", "weight7", 7); return adaptiveTdee(days, 39, 28); })()"""
     a = run(ADAPT, expr)
     given(logged=a["logged"], corrected=a["corrected"])
@@ -457,7 +457,7 @@ def test_adaptive_compares_the_logged_days(given):
 def test_adaptive_uses_the_weighed_interval(given):
     """Weigh-ins from day 4 of the window on, so the smoothed weight (3 weigh-ins) starts on day 6: intake before it (5,000 kcal) stays out."""
     expr = """(() => { const t0 = isoToT('2026-11-24') - 27 * DAY, days = [];
-      for (let i = 0; i < 28; i++) days.push({ t: t0 + i * DAY, kcal: i < 6 ? 5000 : 2500, weight: i < 4 ? null : 90, burnedFull: 3000, rest: 2390, activeGarmin: 610, tef: null });
+      for (let i = 0; i < 28; i++) days.push({ t: t0 + i * DAY, kcal: i < 6 ? 5000 : 2500, weight: i < 4 ? null : 90, burnedFull: 3000, rest: 2250, activeGarmin: 610, tef: null });
       rollingMean(days, "weight", "weight7", 7); return adaptiveTdee(days, 27, 28); })()"""
     a = run(ADAPT, expr)
     given(tdee=a["tdee"])
@@ -468,7 +468,7 @@ def test_adaptive_waits_for_a_window_after_the_correction(given):
     """A measurement on 10.11. makes the 28-day window to 24.11. a mix of raw and corrected days: no check,
     instead the date from which it is possible (37 days after 10.11. minus one: 07.12.)."""
     expr = """(() => { const t0 = isoToT('2026-11-24') - 39 * DAY, days = [];
-      for (let i = 0; i < 40; i++) days.push({ t: t0 + i * DAY, kcal: 2500, weight: 90 - 0.05 * i, burnedFull: 3000, rest: 2390, activeGarmin: 610, tef: null });
+      for (let i = 0; i < 40; i++) days.push({ t: t0 + i * DAY, kcal: 2500, weight: 90 - 0.05 * i, burnedFull: 3000, rest: 2250, activeGarmin: 610, tef: null });
       rollingMean(days, "weight", "weight7", 7);
       const a = adaptiveTdee(days, 39, 28, isoToT('2026-11-10'));
       return [a.ok, tToIso(a.from), adaptiveText(a).hint, adaptiveTdee(days, 39, 28, isoToT('2026-10-20')).ok]; })()"""
@@ -481,7 +481,7 @@ def test_adaptive_waits_for_a_window_after_the_correction(given):
 def test_adaptive_needs_three_weighins_at_each_end(given):
     """One weigh-in a week gives a 7-day mean of a single day: not enough; three in the end weeks are."""
     expr = """(() => { const run = (every) => { const t0 = isoToT('2026-11-24') - 39 * DAY, days = [];
-        for (let i = 0; i < 40; i++) days.push({ t: t0 + i * DAY, kcal: 2500, weight: i % every === 0 ? 90 - 0.05 * i : null, burnedFull: 3000, rest: 2390, activeGarmin: 610, tef: null });
+        for (let i = 0; i < 40; i++) days.push({ t: t0 + i * DAY, kcal: 2500, weight: i % every === 0 ? 90 - 0.05 * i : null, burnedFull: 3000, rest: 2250, activeGarmin: 610, tef: null });
         rollingMean(days, "weight", "weight7", 7); return adaptiveTdee(days, 39, 28).ok; };
       return [run(7), run(2)]; })()"""
     weekly, every_other_day = run(ADAPT, expr)
@@ -492,7 +492,7 @@ def test_adaptive_needs_three_weighins_at_each_end(given):
 def test_adaptive_hint_needs_a_28_day_weight_span(given):
     """Weigh-ins only from day 7 of a 28-day window: the check runs over 21 days but gives no factor hint, even 14 % apart."""
     expr = """(() => { const t0 = isoToT('2026-11-24') - 39 * DAY, days = [];
-      for (let i = 0; i < 40; i++) days.push({ t: t0 + i * DAY, kcal: 2500, weight: i >= 16 ? 90 - 0.05 * i : null, burnedFull: 3300, rest: 2390, activeGarmin: 700, tef: null });
+      for (let i = 0; i < 40; i++) days.push({ t: t0 + i * DAY, kcal: 2500, weight: i >= 16 ? 90 - 0.05 * i : null, burnedFull: 3300, rest: 2250, activeGarmin: 700, tef: null });
       rollingMean(days, "weight", "weight7", 7); return adaptiveTdee(days, 39, 28); })()"""
     a = run(ADAPT, expr)
     given(ok=a["ok"], pct=a["pct"], hint=a["hint"])
@@ -511,7 +511,7 @@ def test_newest_measurement_bounds_the_check_without_a_factor(given):
 def test_adaptive_sample_needs_garmin_days_too(given):
     """Complete logs on 28 days but Garmin only on 10 of them: below 80 % of days with both, so no comparison."""
     expr = """(() => { const t0 = isoToT('2026-11-24') - 39 * DAY, days = [];
-      for (let i = 0; i < 40; i++) days.push({ t: t0 + i * DAY, kcal: 2500, weight: 90 - 0.05 * i, burnedFull: i >= 30 ? 3000 : null, rest: 2390, activeGarmin: 610, tef: null });
+      for (let i = 0; i < 40; i++) days.push({ t: t0 + i * DAY, kcal: 2500, weight: 90 - 0.05 * i, burnedFull: i >= 30 ? 3000 : null, rest: 2250, activeGarmin: 610, tef: null });
       rollingMean(days, "weight", "weight7", 7); return adaptiveTdee(days, 39, 28); })()"""
     a = run(ADAPT, expr)
     given(ok=a["ok"], logged=a["logged"])
@@ -521,7 +521,7 @@ def test_adaptive_sample_needs_garmin_days_too(given):
 def test_adaptive_stays_fast_with_a_long_sparse_history(given):
     """Five years of weekly weigh-ins: checking every day stays well under a second."""
     expr = """(() => { const n = 1830, t0 = isoToT('2026-11-24') - (n - 1) * DAY, days = [];
-      for (let i = 0; i < n; i++) days.push({ t: t0 + i * DAY, kcal: 2500, weight: i % 7 ? null : 90, burnedFull: 3000, rest: 2390, activeGarmin: 610, tef: null });
+      for (let i = 0; i < n; i++) days.push({ t: t0 + i * DAY, kcal: 2500, weight: i % 7 ? null : 90, burnedFull: 3000, rest: 2250, activeGarmin: 610, tef: null });
       rollingMean(days, "weight", "weight7", 7); const s = Date.now();
       for (let i = 0; i < n; i++) adaptiveTdee(days, i, 28); return Date.now() - s; })()"""
     ms = run(ADAPT, expr)
@@ -532,7 +532,7 @@ def test_adaptive_stays_fast_with_a_long_sparse_history(given):
 def test_adaptive_sample_needs_both_garmin_columns(given):
     """A day with Garmin's total but no active kcal cannot be corrected, so it stays out of the sample."""
     expr = """(() => { const t0 = isoToT('2026-11-24') - 39 * DAY, days = [];
-      for (let i = 0; i < 40; i++) days.push({ t: t0 + i * DAY, kcal: 2500, weight: 90 - 0.05 * i, burnedFull: 3000, rest: i >= 30 ? 2390 : null, activeGarmin: i >= 30 ? 610 : null, tef: null });
+      for (let i = 0; i < 40; i++) days.push({ t: t0 + i * DAY, kcal: 2500, weight: 90 - 0.05 * i, burnedFull: 3000, rest: i >= 30 ? 2250 : null, activeGarmin: i >= 30 ? 610 : null, tef: null });
       rollingMean(days, "weight", "weight7", 7); return adaptiveTdee(days, 39, 28); })()"""
     a = run(ADAPT, expr)
     given(ok=a["ok"], logged=a["logged"])
