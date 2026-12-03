@@ -159,7 +159,21 @@ connected; a yellow notice says so.
 
 - **Overview.** Up to ten tiles for the last 7 days: weight, calories and protein (with YAZIO), HRV,
   resting heart rate, Training Readiness, sleep, hard sets, active time, steps. Each tile shows a
-  28-day sparkline and links to its area.
+  28-day sparkline and links to its area. A rated tile's pill names its state in the metric's own
+  words, and the line below gives the number behind it:
+
+  | Verdict | Tiles | Pill words |
+  |---|---|---|
+  | Goal without a date | sleep, steps (and others with a goal) | erreicht · nähert sich · unter Ziel / über Ziel |
+  | Goal with a date | weight with a date | erreicht · im Plan · hinter Plan (line: gap and pace needed) |
+  | Range | HRV, resting heart rate | im Bereich · darunter · erhöht |
+  | Energy balance | calories | Defizit · Überschuss |
+  | BMI class (WHO) | weight without a goal | BMI normal · BMI erhöht · BMI hoch · BMI niedrig |
+  | Protein reference | protein | erreicht · unter Ziel (from 1.6 g/kg) |
+  | Garmin's level | Training Readiness | Garmin's word, shown when low |
+
+  Bedtime goals read *zu spät*, weekly-sets goals *unter Ziel*. Goal cards and area conclusions
+  use the same words.
 - **Notable this week.** Every weekly value (7-day mean of measurements, 7-day sum of training
   amounts) is compared with the 5th to 95th percentile of the same value over the 120 days before.
   Only values outside that range are listed; yellow when the direction is rather unfavourable
