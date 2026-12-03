@@ -349,7 +349,7 @@ replaces it. Choose how under gear icon → *General* → *Energy expenditure*:
   reference is the mean of Garmin's resting kcal on the 14 days up to and including the day of the
   measurement, without the running day, without days lacking either column and without days below
   half the window's median (a sync in the middle of a day). With fewer than 5 such days the factor
-  is still used and the settings say it is uncertain. Example: 2,390 ÷ 2,139 = 1.117.
+  is still used and the settings say it is uncertain. Example: 2,250 ÷ 2,000 = 1.125.
 - **Validity.** Each measurement applies from its date until the day before the next one; days
   before the first measurement stay as Garmin has them. Only confirmed rows count, not proposals.
 - **Never both.** The measured value replaces Garmin's resting kcal; the two are never added.
@@ -394,17 +394,17 @@ energy spent on digesting food, so `tefMode` adds it, exactly once:
     below = total − √(R² + (TEF − TEF_low)² + (0.15 · active)²)
     above = total + √(R² + (TEF_high − TEF)² + (0.15 · active)²)
 
-R is half the 95 % range of the measured RMR (2,110–2,670 → 280 kcal), scaled to the day's resting
+R is half the 95 % range of the measured RMR (1,970–2,530 → 280 kcal), scaled to the day's resting
 kcal; without a range or a measurement in use it is 0. The ±15 % on active kcal is a fixed
 assumption; wrist-worn devices often miss energy expenditure by more, which the adaptive check
-below can reveal. Example: 2,390 + 460 + 256 = 3,106 kcal,
-range ±297 → 2,810–3,400.
+below can reveal. Example: 2,250 + 460 + 256 = 2,966 kcal,
+range ±295 → 2,670–3,260.
 
 The energy balance, every expenditure mean and the recommendations use the corrected total. The
 calories chart shows it as the dashed line with its range as a band and a vertical line on the day
 of each measurement in use; the line above the chart splits it into its parts with Garmin's own
-value next to it, for example *3,110 kcal (resting 2,390 · active 460 · TEF 260) · Garmin: 2,600 ·
-range 2,810–3,400*, averaged over the days since the newest measurement, at most the 7 before today,
+value next to it, for example *2,970 kcal (resting 2,250 · active 460 · TEF 260) · Garmin: 2,600 ·
+range 2,670–3,260*, averaged over the days since the newest measurement, at most the 7 before today,
 without days whose Garmin resting kcal is below 90 % of its 28-day median (synced before the day
 ended).
 

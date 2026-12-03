@@ -66,8 +66,8 @@ def test_tool_result_becomes_checked_rows(given):
     name and a second Ferritin are dropped; units come from the kind, not from the answer. Ferritin,
     printed twice with different values, is ambiguous and only proposed."""
     result = {"date": "2026-11-23", "values": [
-        {"kind": "rmr_kcal", "value": 2455, "unit": "kcal"},
-        {"kind": "rer", "value": 0.77},
+        {"kind": "rmr_kcal", "value": 2310, "unit": "kcal"},
+        {"kind": "rer", "value": 0.82},
         {"kind": "vo2max_lab", "value": 4.4, "unit": "l/min"},
         {"kind": "blood", "name": "Ferritin", "value": 86, "unit": "µg/l", "ref_low": 30, "ref_high": 400},
         {"kind": "blood", "name": "ferritin", "value": 90, "unit": "µg/l"},
@@ -76,7 +76,7 @@ def test_tool_result_becomes_checked_rows(given):
     rows = reports.to_rows(result, "files/x.pdf", TODAY)
     given(rows=rows)
     assert [(r["kind"], r["name"], r["value"], r["unit"], r["ref_low"], r["ref_high"]) for r in rows] == [
-        ("rmr_kcal", "", "2455", "kcal/d", "", ""), ("rer", "", "0.77", "", "", ""),
+        ("rmr_kcal", "", "2310", "kcal/d", "", ""), ("rer", "", "0.82", "", "", ""),
         ("blood", "Ferritin", "86", "µg/l", "30", "400")]
     assert [r["status"] for r in rows] == ["confirmed", "confirmed", "proposed"] and {r["file"] for r in rows} == {"files/x.pdf"}
     assert {r["source"] for r in rows} == {"automatisch gelesen"}
@@ -223,15 +223,15 @@ def test_rows_are_confirmed_only_when_unambiguous(given):
     and no other value for that day; otherwise a proposal."""
     def status(values, date="2026-11-23", existing=None, file="files/x.pdf"):
         return [r["status"] for r in reports.to_rows({"date": date, "values": values}, file, TODAY, existing)]
-    rmr = {"kind": "rmr_kcal", "value": 2455, "unit": "kcal/d"}
+    rmr = {"kind": "rmr_kcal", "value": 2310, "unit": "kcal/d"}
     cases = {
         "clear": status([rmr]),
         "date only from the file name": status([rmr], date=None, file="files/2026-11-23-test.pdf"),
-        "twice in the report": status([rmr, {**rmr, "value": 2390}]),
+        "twice in the report": status([rmr, {**rmr, "value": 2250}]),
         "unit does not fit": status([{**rmr, "unit": "kJ/d"}]),
         "blood without unit": status([{"kind": "blood", "name": "Ferritin", "value": 86, "unit": None}]),
-        "another value that day": status([rmr], existing=[{"date": "2026-11-23", "kind": "rmr_kcal", "value": "2390", "status": "confirmed"}]),
-        "only a proposal that day": status([rmr], existing=[{"date": "2026-11-23", "kind": "rmr_kcal", "value": "2390", "status": "proposed"}]),
+        "another value that day": status([rmr], existing=[{"date": "2026-11-23", "kind": "rmr_kcal", "value": "2250", "status": "confirmed"}]),
+        "only a proposal that day": status([rmr], existing=[{"date": "2026-11-23", "kind": "rmr_kcal", "value": "2250", "status": "proposed"}]),
     }
     given(cases=cases)
     assert cases == {"clear": ["confirmed"], "date only from the file name": ["proposed"], "twice in the report": ["proposed"],
@@ -241,30 +241,30 @@ def test_rows_are_confirmed_only_when_unambiguous(given):
 
 def test_rmr_range_is_read(given):
     """The 95 % and 99 % range of a resting metabolic rate are kept when they contain the value; the schema asks for them."""
-    rows = reports.to_rows({"date": "2026-11-23", "values": [{"kind": "rmr_kcal", "value": 2390, "unit": "kcal/d",
-                            "range95_low": 2110, "range95_high": 2670, "range99_low": 2500, "range99_high": 2760}]}, "files/x.pdf", TODAY)
+    rows = reports.to_rows({"date": "2026-11-23", "values": [{"kind": "rmr_kcal", "value": 2250, "unit": "kcal/d",
+                            "range95_low": 1970, "range95_high": 2530, "range99_low": 2500, "range99_high": 2760}]}, "files/x.pdf", TODAY)
     props = reports.TOOL["input_schema"]["properties"]["values"]["items"]["properties"]
     given(row=rows[0])
-    assert (rows[0]["range95_low"], rows[0]["range95_high"]) == ("2110", "2670") and rows[0]["range99_low"] == ""
+    assert (rows[0]["range95_low"], rows[0]["range95_high"]) == ("1970", "2530") and rows[0]["range99_low"] == ""
     assert {"range95_low", "range95_high", "range99_low", "range99_high"} <= set(props) and "95 % and 99 % range" in reports.PROMPT
 
 
 def test_rmr_99_range_must_contain_the_95_range(given):
     """A 99 % range narrower than the 95 % range is dropped; the 95 % range stays."""
-    rows = reports.to_rows({"date": "2026-11-23", "values": [{"kind": "rmr_kcal", "value": 2390, "unit": "kcal/d",
-                            "range95_low": 2110, "range95_high": 2670, "range99_low": 2200, "range99_high": 2600}]}, "files/x.pdf", TODAY)
+    rows = reports.to_rows({"date": "2026-11-23", "values": [{"kind": "rmr_kcal", "value": 2250, "unit": "kcal/d",
+                            "range95_low": 1970, "range95_high": 2530, "range99_low": 2200, "range99_high": 2600}]}, "files/x.pdf", TODAY)
     given(row=rows[0])
-    assert (rows[0]["range95_low"], rows[0]["range95_high"], rows[0]["range99_low"], rows[0]["range99_high"]) == ("2110", "2670", "", "")
+    assert (rows[0]["range95_low"], rows[0]["range95_high"], rows[0]["range99_low"], rows[0]["range99_high"]) == ("1970", "2530", "", "")
 
 
 def test_claude_adds_only_what_the_dashboard_missed(data, monkeypatch, given):
-    """The dashboard took RMR 2,455 from the PDF; Claude reads it too and adds only the missed Ferritin."""
+    """The dashboard took RMR 2,310 from the PDF; Claude reads it too and adds only the missed Ferritin."""
     (data / "files" / "r.pdf").write_bytes(b"x")
-    write_rows(data / "measurements.csv", reports.FIELDS, [{"id": "a", "date": "2026-11-23", "kind": "rmr_kcal", "value": "2455",
+    write_rows(data / "measurements.csv", reports.FIELDS, [{"id": "a", "date": "2026-11-23", "kind": "rmr_kcal", "value": "2310",
                                                              "status": "confirmed", "file": "files/r.pdf", "source": "automatisch gelesen"}])
     monkeypatch.setattr(reports, "ask_claude", lambda *a: {"date": "2026-11-23", "values": [
         {"kind": "rmr_kcal", "value": 2454.8, "unit": "kcal/d"}, {"kind": "blood", "name": "Ferritin", "value": 86, "unit": "µg/l"}]})
     reports.evaluate(api_key="k", today=TODAY)
     got = [(r["kind"], r["value"], r["status"]) for r in read_rows(data / "measurements.csv")]
     given(rows=got)
-    assert sorted(got) == [("blood", "86", "confirmed"), ("rmr_kcal", "2455", "confirmed")]
+    assert sorted(got) == [("blood", "86", "confirmed"), ("rmr_kcal", "2310", "confirmed")]

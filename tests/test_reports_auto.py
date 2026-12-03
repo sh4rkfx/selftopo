@@ -20,24 +20,24 @@ ROWS = READ + ["AUTO_SOURCE", "reportRows"]
 # The text layout pdf.js gives for a SpiroFit "Resting Test" (lines by baseline), names left out
 SPIROFIT = """Resting Test
 23.11.2026, 08:13:26
-Größe 180 cm Gewicht 80.0 kg
+Größe 175 cm Gewicht 75.0 kg
 RMR
 Dieser Wert gibt an, wie viele Kalorien der Körper im völligen Ruhezustand verbraucht, was dem Grundumsatz (BMR)
 ähnelt. Die Ruheenergieverbrauchsrate steht hauptsächlich im Zusammenhang mit der fettfreien Körpermasse,
-2.455 kcal/d
+2.310 kcal/d
 einschließlich Muskelgewebe und innerer Organe, jedoch nicht mit Körperfett.
 Ein langsamerer Stoffwechsel ist oft durch eine verringerte Ruheenergiezufuhr (RMR – Resting Metabolic Rate)
 Ruheumsatz im Vergleich Lebensstilbedingte Kalorien
 Minimum gemessen Maximum
-2.454,8
+2.309,6
 1.350 kcal/d
 berechnet
-1.841,6
-3.805 kcal/d
+1.790,2
+3.650 kcal/d
 Täglicher Gesamtenergieverbrauch
 RER in Ruhe Der Respiratorische Austauschquotient (RER) in Ruhe ist ein Wert, der es ermöglicht, das Verhältnis der im
 Ruhezustand verwendeten Brennstoffquellen (Kohlenhydrate vs. Fette) grob zu bestimmen. Werte näher bei 0,7 deuten
-0,77
+0,82
 darauf hin, dass Fett die Hauptenergiequelle ist, während Werte näher bei 1,0 auf eine erhöhte Nutzung von"""
 
 
@@ -50,32 +50,32 @@ def rows(found, existing=(), fallback=None, file="files/2026-11-23-test.pdf"):
 
 
 def test_value_below_its_label(given):
-    """RMR 2,455 kcal/d and RER 0.77 below their headings, dated 23.11.2026; not the comparison
+    """RMR 2,310 kcal/d and RER 0.82 below their headings, dated 23.11.2026; not the comparison
     figures (2,454.8, calculated 1,841.6), lifestyle 1,350, the total 3,805 or the 0.7 in the text."""
     found = extract(SPIROFIT)
     given(found=found)
-    assert found == {"date": "2026-11-23", "items": [{"kind": "rmr_kcal", "value": 2455}, {"kind": "rer", "value": 0.77}]}
+    assert found == {"date": "2026-11-23", "items": [{"kind": "rmr_kcal", "value": 2310}, {"kind": "rer", "value": 0.82}]}
     # Under a heading of another figure nothing is taken
     other = extract("Ruheumsatz im Vergleich\n1.350 kcal/d\n")
     assert other["items"] == []
     # Another figure's heading between the RMR heading and a value: that value is not the RMR
-    between = extract("RMR\nTotal energy expenditure\n3.805 kcal/d\n")
+    between = extract("RMR\nTotal energy expenditure\n3.650 kcal/d\n")
     assert between["items"] == []
 
 
 def test_unambiguous_rules(given):
     """Confirmed with the report's own date, the kind once and no other value that day; a blood value
     also needs a name and a unit; otherwise a proposal."""
-    rmr = {"kind": "rmr_kcal", "value": 2455}
+    rmr = {"kind": "rmr_kcal", "value": 2310}
     cases = {
         "clear": rows({"date": "2026-11-23", "items": [rmr]}),
         "date from the file name": rows({"date": None, "items": [rmr]}, fallback="2026-11-23"),
-        "twice": rows({"date": "2026-11-23", "items": [rmr, {**rmr, "value": 2390}]}),
-        "other value that day": rows({"date": "2026-11-23", "items": [rmr]}, existing=[{"date": "2026-11-23", "kind": "rmr_kcal", "value": 2390, "name": ""}]),
+        "twice": rows({"date": "2026-11-23", "items": [rmr, {**rmr, "value": 2250}]}),
+        "other value that day": rows({"date": "2026-11-23", "items": [rmr]}, existing=[{"date": "2026-11-23", "kind": "rmr_kcal", "value": 2250, "name": ""}]),
         "blood without unit": rows({"date": "2026-11-23", "items": [{"kind": "blood", "name": "Ferritin", "value": 86, "unit": ""}]}),
     }
     status = {k: [r["status"] for r in v] for k, v in cases.items()}
-    same = rows({"date": "2026-11-23", "items": [rmr]}, existing=[{"date": "2026-11-23", "kind": "rmr_kcal", "value": 2455, "name": ""}])
+    same = rows({"date": "2026-11-23", "items": [rmr]}, existing=[{"date": "2026-11-23", "kind": "rmr_kcal", "value": 2310, "name": ""}])
     given(status=status, already_there=same)
     assert status == {"clear": ["confirmed"], "date from the file name": ["proposed"], "twice": ["proposed", "proposed"],
                       "other value that day": ["proposed"], "blood without unit": ["proposed"]}
@@ -87,8 +87,8 @@ def test_unambiguous_saved_confirmed_others_proposed(given):
     out = rows(extract(SPIROFIT))
     given(rows=out)
     assert [(r["kind"], r["value"], r["unit"], r["status"], r["file"], r["source"]) for r in out] == [
-        ("rmr_kcal", "2455", "kcal/d", "confirmed", "files/2026-11-23-test.pdf", "automatisch gelesen"),
-        ("rer", "0.77", "", "confirmed", "files/2026-11-23-test.pdf", "automatisch gelesen")]
+        ("rmr_kcal", "2310", "kcal/d", "confirmed", "files/2026-11-23-test.pdf", "automatisch gelesen"),
+        ("rer", "0.82", "", "confirmed", "files/2026-11-23-test.pdf", "automatisch gelesen")]
     assert len({r["id"] for r in out}) == 2
 
 
@@ -120,8 +120,8 @@ def test_auto_read_is_retried_and_never_overlaps(given):
     """A failed download is not remembered; two calls during one pass share it; a proposal of that day does not make a value ambiguous."""
     body = re.search(r"  async function readUnreadReports\(cred\) \{.*?\n  \}", HTML, re.S).group(0)
     guard = re.search(r"  function autoReadReports\(cred = loadCredentials\(\)\) \{.*?\n  \}", HTML, re.S).group(0)
-    proposal = rows({"date": "2026-11-23", "items": [{"kind": "rmr_kcal", "value": 2455}]},
-                    existing=[{"date": "2026-11-23", "kind": "rmr_kcal", "value": 2390, "name": "", "status": "proposed"}])
+    proposal = rows({"date": "2026-11-23", "items": [{"kind": "rmr_kcal", "value": 2310}]},
+                    existing=[{"date": "2026-11-23", "kind": "rmr_kcal", "value": 2250, "name": "", "status": "proposed"}])
     given(status=[r["status"] for r in proposal])
     assert "if (found) tried[f.path] = f.sha;" in body and "autoReading ||=" in guard
     assert "const key = `${AUTO_READ_KEY}:${cred.repo}`;" in body  # remembered per data repository
@@ -137,10 +137,10 @@ def test_file_name_date_is_checked(given):
 
 def test_two_devices_write_one_copy(given):
     """The same file read on two devices gives the same ids; a second write adds nothing and keeps an edit."""
-    found = {"date": "2026-11-23", "items": [{"kind": "rmr_kcal", "value": 2455}, {"kind": "rer", "value": 0.77}]}
+    found = {"date": "2026-11-23", "items": [{"kind": "rmr_kcal", "value": 2310}, {"kind": "rer", "value": 0.82}]}
     a, b = rows(found), rows(found)
-    edited = [{**a[0], "value": "2390"}, a[1]]
+    edited = [{**a[0], "value": "2250"}, a[1]]
     merged = run(["applyMeasureChange"], f"applyMeasureChange({json.dumps(edited)}, {{ add: {json.dumps(b)} }})")
     given(ids=[r["id"] for r in a], merged=[(r["kind"], r["value"]) for r in merged])
     assert [r["id"] for r in a] == [r["id"] for r in b] and len({r["id"] for r in a}) == 2
-    assert [(r["kind"], r["value"]) for r in merged] == [("rmr_kcal", "2390"), ("rer", "0.77")]
+    assert [(r["kind"], r["value"]) for r in merged] == [("rmr_kcal", "2250"), ("rer", "0.82")]

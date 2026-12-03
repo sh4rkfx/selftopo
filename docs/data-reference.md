@@ -218,7 +218,7 @@ has *Contents: Read and write*; with a read-only token it gives you the lines to
 layer, reads the values in the browser with pdf.js (a copy in `dashboard/vendor/`, no CDN) and fixed rules (resting metabolic rate and
 RER, lab VO2max in ml/kg/min, DEXA values only from a DEXA report, waist, and lab lines with a
 reference range), also a value printed below its heading as in SpiroFit's report tiles ("RMR" …
-"2.455 kcal/d"), never one under a comparison, lifestyle or total figure. They are shown ticked for
+"2.310 kcal/d"), never one under a comparison, lifestyle or total figure. They are shown ticked for
 review; values already entered are unticked. Report
 files go to `files/` in the data repository and stay in its Git history, even after they are
 deleted.

@@ -6,6 +6,15 @@ wording change the patch version; within a major version, data files and setting
 compatible. The workflow in each data repository follows the tag of its major version (`v2`,
 before that `v1`).
 
+## 2.25.1 – 2026-12-03
+
+[#159](https://github.com/sh4rkfx/selftopo/pull/159)
+
+### Docs and tests
+
+- Examples in tests, README, CHANGELOG and code comments use invented values for the measured
+  resting metabolic rate, Garmin's resting kcal and the sample report, instead of real ones.
+
 ## 2.25.0 – 2026-12-03
 
 [#157](https://github.com/sh4rkfx/selftopo/pull/157)
@@ -71,7 +80,7 @@ before that `v1`).
   that day), the rest as proposals for the review box. The Befunde card says what was entered;
   the rows show *automatisch gelesen*.
 - The PDF reader finds values printed below their heading, as in SpiroFit's resting test
-  (RMR 2,455 kcal/d, RER 0.77), and skips comparison, lifestyle and total figures next to them.
+  (RMR 2,310 kcal/d, RER 0.82), and skips comparison, lifestyle and total figures next to them.
 
 ### Reports
 
@@ -101,7 +110,7 @@ before that `v1`).
 - With a correction the expenditure is corrected resting kcal + active kcal + TEF, with a range
   (root-sum-square of half the RMR's 95 % range, the TEF's low and high variant and ±15 % of active
   kcal). *Kalorien pro Tag* splits it into its parts with Garmin's value next to it, e.g.
-  *3,110 kcal (Ruhe 2,390 · aktiv 460 · TEF 260) · Garmin: 2,600 · Spanne 2,810–3,400*, draws the
+  *2,970 kcal (Ruhe 2,250 · aktiv 460 · TEF 260) · Garmin: 2,600 · Spanne 2,670–3,260*, draws the
   range as a band and a line on the day of the measurement, also in *Verbrauch laut deinem Log*.
   Balance and expenditure means use the corrected value.
 - New setting *Factor on Garmin's active kcal* (`activeKcalFactor`, 0.5–1.5), never set by itself.
@@ -138,7 +147,7 @@ before that `v1`).
 
 - A measured resting metabolic rate corrects Garmin's resting kcal: under gear icon → *General* →
   *Energy expenditure* choose *Factor on Garmin's resting kcal* (RMR ÷ Garmin's mean of the 14 days
-  up to the measurement, e.g. 2,390 ÷ 2,139 = 1.117) or *Measured value instead of Garmin's*, and
+  up to the measurement, e.g. 2,250 ÷ 2,000 = 1.125) or *Measured value instead of Garmin's*, and
   optionally an own factor. The settings show the factor and what it rests on. It applies from
   the day of the measurement until the next one, replaces Garmin's resting kcal and never adds to
   it; balance, expenditure means and *Verbrauch laut deinem Log* use it. Garmin's raw data stay as
