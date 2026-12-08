@@ -237,6 +237,15 @@ button { font: inherit; }
   display: grid; gap: 18px;
 }
 .top { display: grid; gap: 8px; }
+/* The logo heads the page: the mark (tools/logo.py) and the name in the display face */
+.top .logo { display: flex; align-items: center; gap: 10px; color: var(--ink); margin-bottom: 8px; }
+.logo-mark { flex: none; width: 37px; height: 42px; }
+.logo-name { font-family: var(--font-display); font-size: 1.625rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+@media (max-width: 759px) {
+  .top .logo { gap: 8px; margin-bottom: 4px; }
+  .logo-mark { width: 30px; height: 34px; }
+  .logo-name { font-size: 1.375rem; }
+}
 .top .eyebrow { margin-bottom: -4px; }
 .top-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 16px; }
 .top .title { display: grid; gap: 6px; min-width: 0; }
@@ -926,6 +935,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="6" stroke-width="1.8"/><circle cx="12" cy="12" r="2.3" stroke-width="1.8"/><path d="M12 3.4v2.6M12 18v2.6M3.4 12h2.6M18 12h2.6M5.9 5.9l1.85 1.85M16.25 16.25l1.85 1.85M5.9 18.1l1.85-1.85M16.25 7.75l1.85-1.85" stroke-width="2.6"/></g></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></g></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="logo" viewBox="8 16 190 214"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M21.6 108.0A80 100 0 0 1 177.2 102.0"/><path d="M40.5 188.2A80 90 0 0 0 176.6 154.0"/><path d="M41.9 108.0A60 80 0 0 1 118.5 51.9"/><path d="M141.7 70.5A60 80 0 0 1 158.1 108.0"/><path d="M42.5 148.0A60 70 0 0 0 157.5 148.0"/><path d="M62.3 108.0A40 60 0 0 1 137.7 108.0"/><path d="M63.3 148.0A40 50 0 0 0 136.7 148.0"/><path d="M20 128L80 128L92 92L106 148L113 128L172 128"/></g><circle cx="180" cy="128" r="11" style="fill:var(--s1)"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 20 20"><path d="M5.5 8l4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
@@ -956,6 +966,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 <div class="wrap" id="top">
 <main class="main" id="main">
   <header class="top">
+    <div class="logo"><svg class="logo-mark" aria-hidden="true"><use href="#logo"/></svg><span class="logo-name">selftopo</span></div>
     <span class="eyebrow" id="eyebrow">Garmin Connect · Hevy</span>
     <div class="top-row">
       <div class="title">
@@ -3765,7 +3776,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   const DATE_LOCALE = LANG === "de" ? "de-AT" : "en-GB";
   // Semantic version of this dashboard, the same as selftopo.__version__ and the newest entry in
   // CHANGELOG.md (tests/test_versions.py keeps the three equal)
-  const APP_VERSION = "2.27.0";
+  const APP_VERSION = "2.28.0";
   // Day and month: "24.11." in German; in English "24 Nov", because "24/11" reads as a fraction
   // or, to US readers, as month/day
   const DM = LANG === "de" ? { day: "2-digit", month: "2-digit" } : { day: "numeric", month: "short" };

@@ -197,3 +197,48 @@ def test_readme_shows_the_logo_in_light_and_dark(given):
     given(head=head.strip().splitlines()[:3])
     assert '<source media="(prefers-color-scheme: dark)" srcset="dashboard/icons/logo-dark.svg">' in head
     assert '<img src="dashboard/icons/logo.svg"' in head
+
+
+def test_dashboard_header_opens_with_the_logo(given):
+    """The page header starts with the mark and the name selftopo, above the sources and the date; the mark is the dashboard's own symbol, generated from the same geometry."""
+    html = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
+    header = html[html.index('<header class="top">'):html.index("</header>", html.index('<header class="top">'))]
+    first = header.split("\n")[1].strip()
+    given(first_line=first)
+    assert first == '<div class="logo"><svg class="logo-mark" aria-hidden="true"><use href="#logo"/></svg><span class="logo-name">selftopo</span></div>'
+    assert header.index('class="logo"') < header.index('id="eyebrow"') < header.index('id="title"')
+    assert html.count('<symbol id="logo" ') == 1
+    assert logo.symbol() in html
+
+
+def test_header_logo_follows_the_theme(given):
+    """In the header the lines take the text colour and the dot the page's blue, so the logo reads in the light and the dark theme."""
+    symbol = logo.symbol()
+    given(symbol_start=symbol[:80])
+    assert 'stroke="currentColor"' in symbol
+    assert 'style="fill:var(--s1)"' in symbol
+    html = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
+    assert ".top .logo { display: flex; align-items: center; gap: 10px; color: var(--ink);" in html
+
+
+def test_header_logo_is_large_on_desktop_and_smaller_on_phones(given):
+    """The mark is 42 px high next to a 1.625rem name on wide screens and 34 px next to a 1.375rem name below 760 px; the mark keeps its proportions."""
+    html = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
+    sizes = re.findall(r"\.logo-mark \{ (?:flex: none; )?width: (\d+)px; height: (\d+)px; \}", html)
+    names = re.findall(r"\.logo-name \{ (?:font-family: var\(--font-display\); )?font-size: ([\d.]+)rem;", html)
+    given(marks=sizes, names=names)
+    assert sizes == [("37", "42"), ("30", "34")]
+    assert names == ["1.625", "1.375"]
+    ratio = logo.VIEWBOX[2] / logo.VIEWBOX[3]
+    for w, h in sizes:
+        assert abs(int(w) / int(h) - ratio) < 0.03
+
+
+def test_header_logo_name_has_an_english_entry(given):
+    """The name next to the mark is a text block of its own; the English dictionary has an entry for it, so the English page lists nothing as missing."""
+    html = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
+    block = html[html.index('<script type="application/json" id="i18n-en">'):]
+    block = block[block.index(">") + 1:block.index("</script>")]
+    english = json.loads(block)
+    given(entry=english.get("selftopo"))
+    assert english.get("selftopo") == "selftopo"

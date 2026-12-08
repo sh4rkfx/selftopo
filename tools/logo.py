@@ -5,7 +5,8 @@ pulse line runs in through a gap on the left, peaks, dips and ends in the blue d
 gap of the outer ridge on the right. Every SVG file of the logo is generated from the geometry
 here, so the files never drift apart:
 
-    python tools/logo.py            # writes the SVG files into dashboard/icons/
+    python tools/logo.py            # writes the SVG files into dashboard/icons/ and the
+                                    # logo symbol into dashboard/index.html
     node tools/render_icons.mjs     # renders the PNG icons from them (needs Playwright)
 """
 
@@ -83,10 +84,13 @@ def mark(colours: dict[str, str]) -> str:
     pulse = "M" + "L".join(f"{x} {y}" for x, y in PULSE)
     paths = "".join(f'<path d="{_arc(*segment)}"/>' for segment in ridges())
     x, y, r = DOT
+    dot = colours["dot"]
+    # A CSS variable only works as a style, not as a presentation attribute
+    fill = f'style="fill:{dot}"' if dot.startswith("var(") else f'fill="{dot}"'
     return (
         f'<g fill="none" stroke="{colours["ink"]}" stroke-width="{STROKE}" stroke-linecap="round" '
         f'stroke-linejoin="round">{paths}<path d="{pulse}"/></g>'
-        f'<circle cx="{x}" cy="{y}" r="{r}" fill="{colours["dot"]}"/>'
+        f'<circle cx="{x}" cy="{y}" r="{r}" {fill}/>'
     )
 
 
@@ -119,6 +123,20 @@ def app_icon(height: float, rounded: bool) -> str:
     return _svg("0 0 512 512", body)
 
 
+def symbol() -> str:
+    """The mark as a symbol for the dashboard's icon sprite: lines in the text colour, the dot in
+    the page's blue (--s1), so it follows the light and the dark theme."""
+    view_box = " ".join(map(str, VIEWBOX))
+    return f'<symbol id="logo" viewBox="{view_box}">{mark({"ink": "currentColor", "dot": "var(--s1)"})}</symbol>'
+
+
+def update_dashboard(html: str) -> str:
+    """The dashboard's HTML with its logo symbol replaced by the current one."""
+    start = html.index('<symbol id="logo" ')
+    end = html.index("</symbol>", start) + len("</symbol>")
+    return html[:start] + symbol() + html[end:]
+
+
 # Height of the mark on the 512 canvas. The maskable one keeps the whole mark inside the safe
 # zone, the circle of radius 204 px (40 %) around the centre that every mask leaves visible.
 ICON_MARK_HEIGHT = 312
@@ -139,3 +157,6 @@ if __name__ == "__main__":
     for name, text in files().items():
         (ICONS / name).write_text(text, encoding="utf-8")
         print(f"wrote dashboard/icons/{name}")
+    page = ICONS.parent / "index.html"
+    page.write_text(update_dashboard(page.read_text(encoding="utf-8")), encoding="utf-8")
+    print("updated the logo symbol in dashboard/index.html")

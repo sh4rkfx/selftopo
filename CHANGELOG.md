@@ -6,6 +6,17 @@ wording change the patch version; within a major version, data files and setting
 compatible. The workflow in each data repository follows the tag of its major version (`v2`,
 before that `v1`).
 
+## 2.28.0 – 2026-12-08
+
+[#163](https://github.com/sh4rkfx/selftopo/pull/163)
+
+### Dashboard
+
+- The logo heads the page: the mark and the name selftopo stand above the sources and the date,
+  42 px high on wide screens and 34 px on phones. The lines take the text colour and the dot the
+  page's blue, so it reads in the light and the dark theme. `python tools/logo.py` also writes the
+  mark into the dashboard's icon sprite.
+
 ## 2.27.0 – 2026-12-08
 
 [#163](https://github.com/sh4rkfx/selftopo/pull/163)

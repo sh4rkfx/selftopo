@@ -96,7 +96,7 @@ in the code; English comes from the dictionary in the script block `i18n-en`.
 
 The logo and every icon come from one geometry in `tools/logo.py`: `python tools/logo.py` writes the
 SVG files in `dashboard/icons/` (`logo.svg` and `logo-dark.svg` for documents, `icon.svg` and
-`maskable.svg` for the app), and `node tools/render_icons.mjs` renders the PNG icons from them; it
+`maskable.svg` for the app) and the `logo` symbol in `dashboard/index.html`, and `node tools/render_icons.mjs` renders the PNG icons from them; it
 needs Node.js with Playwright. Change the geometry there, never the files, and commit both.
 `tests/test_logo.py` checks that the files match the geometry and that no two lines touch.
 
