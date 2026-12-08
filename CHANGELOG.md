@@ -6,6 +6,21 @@ wording change the patch version; within a major version, data files and setting
 compatible. The workflow in each data repository follows the tag of its major version (`v2`,
 before that `v1`).
 
+## 2.27.0 – 2026-12-08
+
+[#163](https://github.com/sh4rkfx/selftopo/pull/163)
+
+### Logo
+
+- selftopo has a logo: a fingerprint of contour lines with the pulse line running through it,
+  ending in the blue dot. It replaces the pulse line on the app icon, the favicon and the Apple
+  touch icon, and opens the README, in ink on light and in white on dark backgrounds.
+- New `icon.svg` as a sharp favicon in the dashboard, on the test page and on the start page, and
+  in the manifest; the service worker keeps it for offline use. Installed apps pick up the new
+  icon with the next start.
+- Every logo file comes from one geometry in `tools/logo.py`; `tools/render_icons.mjs` renders
+  the PNG icons from it.
+
 ## 2.26.0 – 2026-12-03
 
 [#161](https://github.com/sh4rkfx/selftopo/pull/161)
