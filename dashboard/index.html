@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#e8eae4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0b0a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="selftopo">
@@ -156,7 +157,18 @@ button { font: inherit; }
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: flex; align-items: center; gap: 12px;
 }
-.brand { flex: none; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding: 6px 4px; }
+/* The logo opens the bar and leads back to the overview: mark and name on wide screens, the mark
+   alone on phones, where the areas need the room */
+.brand {
+  flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 2px; margin-right: 8px;
+  border-right: 1px solid var(--ring); color: var(--ink); text-decoration: none;
+}
+.brand .logo-mark { width: 23px; height: 26px; }
+.brand .logo-name { font-family: var(--font-display); font-size: 1.1875rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+@media (max-width: 759px) {
+  .brand { gap: 0; padding: 0 10px 0 4px; margin-right: 2px; }
+  .brand .logo-name { display: none; }
+}
 .nav { display: flex; gap: 2px; min-width: 0; flex: 1; overflow-x: auto; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
 .nav a {
@@ -189,7 +201,7 @@ button { font: inherit; }
    help move into the header row. */
 /* The bar holds only the areas, so their names fit; range, refresh, settings and help sit in the
    header row on every width */
-.bar .seg-host, .brand, .bar .icon-btn { display: none !important; }
+.bar .seg-host, .bar .icon-btn { display: none !important; }
 .nav a { min-height: 44px; padding: 0 11px; }
 @media (max-width: 759px) {
   .bar-in { padding-block: 3px; padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: 0; }
@@ -925,13 +937,14 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="6" stroke-width="1.8"/><circle cx="12" cy="12" r="2.3" stroke-width="1.8"/><path d="M12 3.4v2.6M12 18v2.6M3.4 12h2.6M18 12h2.6M5.9 5.9l1.85 1.85M16.25 16.25l1.85 1.85M5.9 18.1l1.85-1.85M16.25 7.75l1.85-1.85" stroke-width="2.6"/></g></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></g></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="logo" viewBox="8 16 190 214"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M21.6 108.0A80 100 0 0 1 177.2 102.0"/><path d="M40.5 188.2A80 90 0 0 0 176.6 154.0"/><path d="M41.9 108.0A60 80 0 0 1 118.5 51.9"/><path d="M141.7 70.5A60 80 0 0 1 158.1 108.0"/><path d="M42.5 148.0A60 70 0 0 0 157.5 148.0"/><path d="M62.3 108.0A40 60 0 0 1 137.7 108.0"/><path d="M63.3 148.0A40 50 0 0 0 136.7 148.0"/><path d="M20 128L80 128L92 92L106 148L113 128L172 128"/></g><circle cx="180" cy="128" r="11" style="fill:var(--s1)"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 20 20"><path d="M5.5 8l4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
 <div class="bar" id="bar">
   <div class="bar-in">
-    <a class="brand" href="#top" title="Zum Überblick (Taste 0)">selftopo</a>
+    <a class="brand" href="#top" aria-label="selftopo" title="Zum Überblick (Taste 0)"><svg class="logo-mark" aria-hidden="true"><use href="#logo"/></svg><span class="logo-name">selftopo</span></a>
     <nav class="nav" id="nav" aria-label="Bereiche">
       <a href="#top" class="nav-top" title="Überblick (Taste 0)"><svg class="ic" aria-hidden="true"><use href="#i-ueberblick"/></svg><span class="lbl">Überblick</span></a>
       <a href="#empfehlungen" class="tint-teal" data-tint title="Empfehlungen (Taste 1)"><svg class="ic" aria-hidden="true"><use href="#i-empfehlungen"/></svg><span class="lbl">Empfehlungen</span></a>
@@ -3764,7 +3777,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   const DATE_LOCALE = LANG === "de" ? "de-AT" : "en-GB";
   // Semantic version of this dashboard, the same as selftopo.__version__ and the newest entry in
   // CHANGELOG.md (tests/test_versions.py keeps the three equal)
-  const APP_VERSION = "2.26.0";
+  const APP_VERSION = "2.28.0";
   // Day and month: "24.11." in German; in English "24 Nov", because "24/11" reads as a fraction
   // or, to US readers, as month/day
   const DM = LANG === "de" ? { day: "2-digit", month: "2-digit" } : { day: "numeric", month: "short" };

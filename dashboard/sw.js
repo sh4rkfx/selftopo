@@ -5,7 +5,7 @@
 // untouched: the data files next to the dashboard, the GitHub API and the web fonts.
 // The page keeps its own snapshot of the last loaded data (see "offline snapshot").
 
-const VERSION = "37";
+const VERSION = "39";
 const CACHE = `selftopo-app-${VERSION}`;
 const APP_FILES = [
   "./",
@@ -15,6 +15,7 @@ const APP_FILES = [
   "./icons/maskable-512.png",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png",
+  "./icons/icon.svg",
 ];
 
 self.addEventListener("install", (event) => {

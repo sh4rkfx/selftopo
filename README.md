@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="dashboard/icons/logo-dark.svg">
+    <img src="dashboard/icons/logo.svg" alt="selftopo logo: a fingerprint of contour lines with a pulse line running through it" width="96">
+  </picture>
+</p>
+
 # selftopo
 
 [![Tests](https://github.com/sh4rkfx/selftopo/actions/workflows/test.yml/badge.svg)](https://sh4rkfx.github.io/selftopo/dashboard/tests.html)

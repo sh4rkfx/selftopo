@@ -94,6 +94,12 @@ in the code; English comes from the dictionary in the script block `i18n-en`.
   text, open the page with `?lang=en`, show every info box and look at
   `window.selftopoI18nMissing` in the browser console: it lists everything still German.
 
+The logo and every icon come from one geometry in `tools/logo.py`: `python tools/logo.py` writes the
+SVG files in `dashboard/icons/` (`logo.svg` and `logo-dark.svg` for documents, `icon.svg` and
+`maskable.svg` for the app) and the `logo` symbol in `dashboard/index.html`, and `node tools/render_icons.mjs` renders the PNG icons from them; it
+needs Node.js with Playwright. Change the geometry there, never the files, and commit both.
+`tests/test_logo.py` checks that the files match the geometry and that no two lines touch.
+
 After changing `index.html`, `manifest.webmanifest` or the icons, raise `VERSION` in
 `dashboard/sw.js`, so installed apps drop their old copy. `tests.html` has its own small German and
 English dictionary in its script (`EN`).
