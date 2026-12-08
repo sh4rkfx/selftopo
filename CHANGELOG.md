@@ -12,10 +12,10 @@ before that `v1`).
 
 ### Dashboard
 
-- The logo heads the page: the mark and the name selftopo stand above the sources and the date,
-  42 px high on wide screens and 34 px on phones. The lines take the text colour and the dot the
-  page's blue, so it reads in the light and the dark theme. `python tools/logo.py` also writes the
-  mark into the dashboard's icon sprite.
+- The logo opens the navigation bar, before the areas, and leads back to the overview: the mark
+  and the name selftopo on wide screens, the mark alone on phones. The lines take the text colour
+  and the dot the page's blue, so it reads in the light and the dark theme. `python tools/logo.py`
+  also writes the mark into the dashboard's icon sprite.
 
 ## 2.27.0 – 2026-12-08
 

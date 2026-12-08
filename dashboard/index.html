@@ -157,7 +157,18 @@ button { font: inherit; }
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: flex; align-items: center; gap: 12px;
 }
-.brand { flex: none; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding: 6px 4px; }
+/* The logo opens the bar and leads back to the overview: mark and name on wide screens, the mark
+   alone on phones, where the areas need the room */
+.brand {
+  flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 2px; margin-right: 8px;
+  border-right: 1px solid var(--ring); color: var(--ink); text-decoration: none;
+}
+.brand .logo-mark { width: 23px; height: 26px; }
+.brand .logo-name { font-family: var(--font-display); font-size: 1.1875rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+@media (max-width: 759px) {
+  .brand { gap: 0; padding: 0 10px 0 4px; margin-right: 2px; }
+  .brand .logo-name { display: none; }
+}
 .nav { display: flex; gap: 2px; min-width: 0; flex: 1; overflow-x: auto; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
 .nav a {
@@ -190,7 +201,7 @@ button { font: inherit; }
    help move into the header row. */
 /* The bar holds only the areas, so their names fit; range, refresh, settings and help sit in the
    header row on every width */
-.bar .seg-host, .brand, .bar .icon-btn { display: none !important; }
+.bar .seg-host, .bar .icon-btn { display: none !important; }
 .nav a { min-height: 44px; padding: 0 11px; }
 @media (max-width: 759px) {
   .bar-in { padding-block: 3px; padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: 0; }
@@ -237,15 +248,6 @@ button { font: inherit; }
   display: grid; gap: 18px;
 }
 .top { display: grid; gap: 8px; }
-/* The logo heads the page: the mark (tools/logo.py) and the name in the display face */
-.top .logo { display: flex; align-items: center; gap: 10px; color: var(--ink); margin-bottom: 8px; }
-.logo-mark { flex: none; width: 37px; height: 42px; }
-.logo-name { font-family: var(--font-display); font-size: 1.625rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-@media (max-width: 759px) {
-  .top .logo { gap: 8px; margin-bottom: 4px; }
-  .logo-mark { width: 30px; height: 34px; }
-  .logo-name { font-size: 1.375rem; }
-}
 .top .eyebrow { margin-bottom: -4px; }
 .top-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 16px; }
 .top .title { display: grid; gap: 6px; min-width: 0; }
@@ -942,7 +944,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 
 <div class="bar" id="bar">
   <div class="bar-in">
-    <a class="brand" href="#top" title="Zum Überblick (Taste 0)">selftopo</a>
+    <a class="brand" href="#top" aria-label="selftopo" title="Zum Überblick (Taste 0)"><svg class="logo-mark" aria-hidden="true"><use href="#logo"/></svg><span class="logo-name">selftopo</span></a>
     <nav class="nav" id="nav" aria-label="Bereiche">
       <a href="#top" class="nav-top" title="Überblick (Taste 0)"><svg class="ic" aria-hidden="true"><use href="#i-ueberblick"/></svg><span class="lbl">Überblick</span></a>
       <a href="#empfehlungen" class="tint-teal" data-tint title="Empfehlungen (Taste 1)"><svg class="ic" aria-hidden="true"><use href="#i-empfehlungen"/></svg><span class="lbl">Empfehlungen</span></a>
@@ -966,7 +968,6 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 <div class="wrap" id="top">
 <main class="main" id="main">
   <header class="top">
-    <div class="logo"><svg class="logo-mark" aria-hidden="true"><use href="#logo"/></svg><span class="logo-name">selftopo</span></div>
     <span class="eyebrow" id="eyebrow">Garmin Connect · Hevy</span>
     <div class="top-row">
       <div class="title">

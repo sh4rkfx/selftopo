@@ -199,39 +199,52 @@ def test_readme_shows_the_logo_in_light_and_dark(given):
     assert '<img src="dashboard/icons/logo.svg"' in head
 
 
-def test_dashboard_header_opens_with_the_logo(given):
-    """The page header starts with the mark and the name selftopo, above the sources and the date; the mark is the dashboard's own symbol, generated from the same geometry."""
+def _css_rule(html: str, selector: str, within: str = "") -> str:
+    """The declarations of a CSS rule, optionally inside the block that starts with `within`."""
+    css = html[html.index("<style>", html.index("<style>") + 1):]
+    if within:
+        css = css[css.index(within):]
+    start = css.index(selector + " {") + len(selector) + 2
+    return css[start:css.index("}", start)].strip()
+
+
+def test_bar_opens_with_the_logo(given):
+    """The navigation bar starts with the logo, mark and name selftopo, before the areas; it leads to the overview and has the name as its accessible label. The mark is the dashboard's own symbol, generated from the same geometry as the icons."""
     html = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
-    header = html[html.index('<header class="top">'):html.index("</header>", html.index('<header class="top">'))]
-    first = header.split("\n")[1].strip()
-    given(first_line=first)
-    assert first == '<div class="logo"><svg class="logo-mark" aria-hidden="true"><use href="#logo"/></svg><span class="logo-name">selftopo</span></div>'
-    assert header.index('class="logo"') < header.index('id="eyebrow"') < header.index('id="title"')
+    bar = html[html.index('<div class="bar-in">'):html.index("</nav>", html.index('<div class="bar-in">'))]
+    brand = bar.split("\n")[1].strip()
+    given(brand=brand)
+    assert brand == '<a class="brand" href="#top" aria-label="selftopo" title="Zum Überblick (Taste 0)"><svg class="logo-mark" aria-hidden="true"><use href="#logo"/></svg><span class="logo-name">selftopo</span></a>'
+    assert bar.index('class="brand"') < bar.index('<nav class="nav"')
     assert html.count('<symbol id="logo" ') == 1
     assert logo.symbol() in html
+    assert '<div class="logo">' not in html
 
 
-def test_header_logo_follows_the_theme(given):
-    """In the header the lines take the text colour and the dot the page's blue, so the logo reads in the light and the dark theme."""
-    symbol = logo.symbol()
-    given(symbol_start=symbol[:80])
-    assert 'stroke="currentColor"' in symbol
-    assert 'style="fill:var(--s1)"' in symbol
+def test_bar_logo_is_shown_and_follows_the_theme(given):
+    """The bar's logo is no longer hidden; its lines take the text colour and the dot the page's blue, so it reads in the light and the dark theme, and a thin line separates it from the areas."""
     html = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
-    assert ".top .logo { display: flex; align-items: center; gap: 10px; color: var(--ink);" in html
+    hidden = next(line for line in html.splitlines() if "display: none !important" in line and ".bar .seg-host" in line)
+    rule = _css_rule(html, ".brand")
+    given(hidden=hidden, brand=rule)
+    assert ".brand" not in hidden
+    assert "color: var(--ink);" in rule and "border-right: 1px solid var(--ring);" in rule
+    assert 'stroke="currentColor"' in logo.symbol() and 'style="fill:var(--s1)"' in logo.symbol()
 
 
-def test_header_logo_is_large_on_desktop_and_smaller_on_phones(given):
-    """The mark is 42 px high next to a 1.625rem name on wide screens and 34 px next to a 1.375rem name below 760 px; the mark keeps its proportions."""
+def test_bar_logo_has_text_on_desktop_and_only_the_mark_on_phones(given):
+    """Wide screens show the mark (26 px, in its own proportions) next to the name; below 760 px the name is hidden and the mark stands alone, so the areas keep their room."""
     html = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
-    sizes = re.findall(r"\.logo-mark \{ (?:flex: none; )?width: (\d+)px; height: (\d+)px; \}", html)
-    names = re.findall(r"\.logo-name \{ (?:font-family: var\(--font-display\); )?font-size: ([\d.]+)rem;", html)
-    given(marks=sizes, names=names)
-    assert sizes == [("37", "42"), ("30", "34")]
-    assert names == ["1.625", "1.375"]
-    ratio = logo.VIEWBOX[2] / logo.VIEWBOX[3]
-    for w, h in sizes:
-        assert abs(int(w) / int(h) - ratio) < 0.03
+    mark = _css_rule(html, ".brand .logo-mark")
+    name = _css_rule(html, ".brand .logo-name")
+    phone = _css_rule(html, ".brand .logo-name", within="  .brand { gap: 0;")
+    given(mark=mark, name=name, phone=phone)
+    assert mark == "width: 23px; height: 26px;"
+    assert abs(23 / 26 - logo.VIEWBOX[2] / logo.VIEWBOX[3]) < 0.03
+    assert "font-family: var(--font-display);" in name and "font-weight: 700;" in name
+    assert phone == "display: none;"
+    media = html[html.index("@media (max-width: 759px) {\n  .brand { gap: 0;") - 40:html.index("  .brand { gap: 0;")]
+    assert "@media (max-width: 759px)" in media
 
 
 def test_header_logo_name_has_an_english_entry(given):
