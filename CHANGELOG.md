@@ -6,6 +6,23 @@ wording change the patch version; within a major version, data files and setting
 compatible. The workflow in each data repository follows the tag of its major version (`v2`,
 before that `v1`).
 
+## 2.29.0 – 2026-12-12
+
+[#166](https://github.com/sh4rkfx/selftopo/pull/166)
+
+### Settings
+
+- The settings are four tabs with one topic each: *Ziele* (step goal, one goal per area),
+  *Berechnung* (time zone, grip strength, energy expenditure), *Daten* (connection, files,
+  settings file) and *App* (language, install, push, about). The setup guide is a page of *Daten*
+  with a button back.
+- Every section has a heading and one short sentence; longer help is folded. Under *Daten*,
+  *Verbinden*, *Dateien* and *Einstellungsdatei* are folded; *Verbinden* opens by itself while
+  nothing is connected. The push key is folded and opens when it is missing.
+- The goals are a table with one header row instead of a label over every field; on phones each
+  field keeps its label.
+- *Ziele* and *Berechnung* share one save bar at the bottom of the dialog.
+
 ## 2.28.0 – 2026-12-08
 
 [#163](https://github.com/sh4rkfx/selftopo/pull/163)

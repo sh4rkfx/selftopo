@@ -779,17 +779,23 @@ pre.csv { margin: 0; font-family: var(--font-mono); font-size: 0.75rem; backgrou
 
 /* Goals in the settings */
 .goal-fields { display: grid; gap: 10px; }
-.goal-row { display: grid; gap: 4px 10px; grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr); align-items: end; }
-.goal-row .area-name { font-size: 0.8125rem; font-weight: 600; padding-bottom: 8px; }
+.goal-fields { gap: 6px; }
+.goal-row { display: grid; gap: 4px 10px; grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr); align-items: center; }
+.goal-head { font-size: 0.75rem; color: var(--muted); }
+.goal-row .area-name { font-size: 0.8125rem; font-weight: 600; }
 .goal-row label { font-size: 0.75rem; color: var(--ink-2); display: grid; gap: 3px; }
+/* The column header names the fields on wide screens; on phones each field shows its own label */
+.goal-row label .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .goal-row select, .goal-row input {
   font: inherit; font-size: 0.8125rem; height: 36px; padding: 0 8px; border: 1px solid var(--ring-strong); border-radius: 7px;
   background: var(--surface); color: var(--ink); min-width: 0; width: 100%;
 }
 .goal-row input.bad { border-color: var(--crit); }
 @media (max-width: 759px) {
-  .goal-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .goal-row .area-name { grid-column: 1 / -1; padding-bottom: 0; }
+  .goal-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; padding-top: 6px; }
+  .goal-row .area-name { grid-column: 1 / -1; }
+  .goal-head { display: none; }
+  .goal-row label .lbl { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
   .goal-row select, .goal-row input { height: 44px; }
 }
 
@@ -830,11 +836,33 @@ dialog.prefs[open] { display: flex; flex-direction: column; }
 .prefs-pane { display: grid; gap: 26px; padding-top: 18px; }
 .prefs-group { display: grid; gap: 10px; align-content: start; }
 .prefs-group h3 { margin: 0; font-size: 0.9375rem; }
+.prefs-group h4 { margin: 0; font-size: 0.8125rem; font-weight: 600; }
+.prefs-group > .sub { margin: -4px 0 0; }
 .prefs-group .seg { justify-self: start; }
+.settings-panes { display: contents; }
+.prefs-sub { display: grid; gap: 8px; margin-top: 6px; }
+.prefs-sub .sub { margin: 0; }
+.field.narrow { max-width: 22rem; }
+/* Sections that stay folded until needed: the heading is the toggle */
+.prefs-fold { border-top: 1px solid var(--ring); padding-top: 14px; }
+.prefs-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; min-height: 32px; }
+.prefs-fold > summary::-webkit-details-marker { display: none; }
+.prefs-fold > summary::after { content: ""; width: 8px; height: 8px; border-right: 1.6px solid var(--ink-2); border-bottom: 1.6px solid var(--ink-2); transform: rotate(45deg); margin: -4px 6px 0 0; transition: transform 0.15s; }
+.prefs-fold[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.prefs-fold-body { display: grid; gap: 10px; margin-top: 10px; }
+.prefs-fold-body > .sub { margin: 0; }
+.settings-json { max-height: 18rem; overflow: auto; }
+.setup-back { justify-self: start; }
+/* Save bar under the Ziele and Berechnung tabs */
+.prefs-foot { display: grid; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--ring); background: var(--surface); }
+.prefs-foot[hidden] { display: none; }
+.prefs-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.prefs-foot-note { flex: 1 1 14rem; min-width: 0; margin: 0; }
 @media (max-width: 759px) {
   dialog.prefs { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
   .prefs-head { padding: max(14px, env(safe-area-inset-top, 0px)) 16px 10px; }
-  .prefs-body { padding: 0 16px max(24px, env(safe-area-inset-bottom, 0px)); }
+  .prefs-body { padding: 0 16px 24px; }
+  .prefs-foot { padding: 10px 16px max(10px, env(safe-area-inset-bottom, 0px)); }
   .prefs-tabs button { padding-inline: 4px; }
 }
 
@@ -1878,52 +1906,65 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
       <button class="ghost-btn" type="button" id="prefs-close">Schließen</button>
     </div>
     <div class="seg prefs-tabs" role="tablist" aria-label="Bereiche der Einstellungen">
-      <button type="button" role="tab" id="tab-general" aria-controls="pane-general" data-pane="general">Allgemein</button>
-      <button type="button" role="tab" id="tab-connection" aria-controls="pane-connection" data-pane="connection">Verbindung</button>
-      <button type="button" role="tab" id="tab-setup" aria-controls="pane-setup" data-pane="setup">Einrichtung</button>
+      <button type="button" role="tab" id="tab-goals" aria-controls="pane-goals" data-pane="goals">Ziele</button>
+      <button type="button" role="tab" id="tab-calc" aria-controls="pane-calc" data-pane="calc">Berechnung</button>
+      <button type="button" role="tab" id="tab-data" aria-controls="pane-data" data-pane="data">Daten</button>
       <button type="button" role="tab" id="tab-app" aria-controls="pane-app" data-pane="app">App</button>
     </div>
   </div>
   <div class="prefs-body">
-    <section class="prefs-pane" id="pane-general" role="tabpanel" aria-labelledby="tab-general">
+    <form class="settings-panes" id="settings-form" novalidate>
+    <section class="prefs-pane" id="pane-goals" role="tabpanel" aria-labelledby="tab-goals">
       <div class="prefs-group">
-        <h3>Sprache</h3>
-        <div class="seg" role="group" aria-label="Sprache" id="lang-seg">
-          <button type="button" data-lang="de" lang="de">Deutsch</button>
-          <button type="button" data-lang="en" lang="en">English</button>
+        <h3>Schritte</h3>
+        <p class="sub">Gilt für jeden Tag, auch ohne eigenes Ziel unter Aktivitäten.</p>
+        <div class="field narrow">
+          <label for="set-steps">Schrittziel pro Tag</label>
+          <input id="set-steps" type="number" min="1000" max="50000" step="500" inputmode="numeric">
         </div>
-        <p class="sub">Gilt für diesen Browser. Zahlen und Datumsangaben folgen der Sprache.</p>
       </div>
       <div class="prefs-group">
-        <h3>Persönliche Einstellungen</h3>
-        <p class="sub" id="settings-sub"></p>
-        <p class="sub">Sie stehen in der Datei settings.json in deinem Daten-Repository, und der tägliche Abruf liest dieselbe Datei. „Speichern“ schreibt sie direkt ins Repository, wenn der Token Schreibrecht hat; mit einem Lese-Token speicherst du auf GitHub mit „Commit changes“. Ohne Zeitzone nimmt die Seite die des Browsers, der Abruf auf GitHub aber UTC.</p>
-        <ul class="settings-problems" id="settings-problems" hidden></ul>
-        <form class="settings-grid" id="settings-form" novalidate>
+        <h3 id="goals-title">Ziele je Bereich</h3>
+        <p class="sub">Höchstens eines pro Bereich. Kacheln und Empfehlungen messen dich daran.</p>
+        <div class="goal-fields" id="goal-fields" role="group" aria-labelledby="goals-title"></div>
+        <p class="settings-lifts" id="settings-lifts"></p>
+      </div>
+    </section>
+    <section class="prefs-pane" id="pane-calc" role="tabpanel" aria-labelledby="tab-calc" hidden>
+      <div class="prefs-group">
+        <h3>Zeitzone</h3>
+        <p class="sub">Legt fest, wann ein Tag beginnt, hier und beim täglichen Abruf.</p>
+        <div class="field narrow">
+          <label class="vh" for="set-tz">Zeitzone</label>
+          <input id="set-tz" type="text" list="set-tz-list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Europe/Berlin">
+          <datalist id="set-tz-list"></datalist>
+          <span class="sub" id="set-tz-note"></span>
+        </div>
+      </div>
+      <div class="prefs-group">
+        <h3>Handkraft</h3>
+        <p class="sub">Welche Hevy-Übungen als Handkraft zählen. Mehrere Namen trennst du mit Komma.</p>
+        <div class="settings-grid">
           <div class="field">
-            <label for="set-tz">Zeitzone</label>
-            <input id="set-tz" type="text" list="set-tz-list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Europe/Berlin">
-            <datalist id="set-tz-list"></datalist>
-            <span class="sub" id="set-tz-note"></span>
-          </div>
-          <div class="field">
-            <label for="set-steps">Schrittziel pro Tag</label>
-            <input id="set-steps" type="number" min="1000" max="50000" step="500" inputmode="numeric">
-          </div>
-          <div class="field">
-            <label for="set-grip-left">Handkraft links (Hevy-Übung)</label>
+            <label for="set-grip-left">Links</label>
             <input id="set-grip-left" type="text" autocomplete="off" spellcheck="false">
           </div>
           <div class="field">
-            <label for="set-grip-right">Handkraft rechts (Hevy-Übung)</label>
+            <label for="set-grip-right">Rechts</label>
             <input id="set-grip-right" type="text" autocomplete="off" spellcheck="false">
           </div>
-          <fieldset class="goal-fields energy-fields" id="energy-fields">
-            <legend>Energieverbrauch</legend>
+        </div>
+      </div>
+      <div class="prefs-group" id="energy-fields">
+        <h3>Energieverbrauch</h3>
+        <p class="sub">Wie selftopo deinen Verbrauch aus Garmins Werten schätzt. Ohne Änderung gelten Garmins Werte.</p>
+        <div class="prefs-sub">
+          <h4>Ruheumsatz</h4>
+          <div class="settings-grid">
             <div class="field">
-              <label for="set-rmr-mode">Gemessener Ruheumsatz</label>
+              <label for="set-rmr-mode">Grundlage</label>
               <select id="set-rmr-mode">
-                <option value="off">Aus: Garmins Ruheumsatz</option>
+                <option value="off">Garmins Ruheumsatz</option>
                 <option value="factor">Faktor auf Garmins Ruheumsatz</option>
                 <option value="absolute">Gemessener Wert statt Garmins</option>
               </select>
@@ -1932,9 +1973,14 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
               <label for="set-rmr-factor">Eigener Faktor (optional)</label>
               <input id="set-rmr-factor" type="text" inputmode="decimal" autocomplete="off" placeholder="aus der Messung">
             </div>
-            <p class="sub wide" id="set-rmr-info"></p>
+          </div>
+          <p class="sub" id="set-rmr-info"></p>
+        </div>
+        <div class="prefs-sub">
+          <h4>Verdauung</h4>
+          <div class="settings-grid">
             <div class="field">
-              <label for="set-tef-mode">Verdauung (thermischer Effekt)</label>
+              <label for="set-tef-mode">Berechnung</label>
               <select id="set-tef-mode">
                 <option value="off">Aus</option>
                 <option value="flat">Pauschal, Anteil der Aufnahme</option>
@@ -1945,16 +1991,9 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
               <label for="set-tef-flat">Pauschaler Anteil in %</label>
               <input id="set-tef-flat" type="text" inputmode="decimal" autocomplete="off" placeholder="10">
             </div>
-            <p class="sub wide" id="set-tef-info"></p>
-            <div class="field">
-              <label for="set-adaptive-days">Abgleich mit Aufnahme und Gewicht (Tage)</label>
-              <input id="set-adaptive-days" type="number" min="21" max="90" step="1" inputmode="numeric" placeholder="28">
-            </div>
-            <div class="field">
-              <label for="set-active-factor">Faktor auf Garmins Aktivkalorien (optional)</label>
-              <input id="set-active-factor" type="text" inputmode="decimal" autocomplete="off" placeholder="1">
-            </div>
-            <details class="token-help wide" id="set-tef-coef">
+          </div>
+          <p class="sub" id="set-tef-info"></p>
+          <details class="token-help" id="set-tef-coef">
               <summary>Anteile je Makronährstoff anpassen</summary>
               <div class="table-wrap"><table class="tef-table">
                 <thead><tr><th scope="col">Makronährstoff</th><th scope="col">typisch</th><th scope="col">niedrig</th><th scope="col">hoch</th></tr></thead>
@@ -1962,27 +2001,26 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
               </table></div>
               <p class="sub">Anteil der Energie, den die Verdauung kostet: 0,25 heißt 25 %. Leer: Standardwert.</p>
             </details>
-          </fieldset>
-          <fieldset class="goal-fields" id="goal-fields">
-            <legend>Ziele für die Empfehlungen, höchstens eines pro Bereich</legend>
-          </fieldset>
-        </form>
-        <p class="settings-lifts" id="settings-lifts"></p>
-        <div class="picker-actions">
-          <button class="primary-btn" type="button" id="settings-save" hidden>Speichern</button>
-          <a class="primary-btn" id="settings-github" target="_blank" rel="noopener" hidden>Auf GitHub speichern</a>
-          <button class="ghost-btn" type="button" id="settings-copy">Inhalt kopieren</button>
-          <span class="sub" id="settings-status" role="status" aria-live="polite"></span>
         </div>
-        <details class="token-help">
-          <summary>settings.json ansehen</summary>
-          <pre class="code settings-json" id="settings-json"></pre>
-        </details>
+        <div class="prefs-sub">
+          <h4>Abgleich mit Aufnahme und Gewicht</h4>
+          <div class="settings-grid">
+            <div class="field">
+              <label for="set-adaptive-days">Zeitraum in Tagen</label>
+              <input id="set-adaptive-days" type="number" min="21" max="90" step="1" inputmode="numeric" placeholder="28">
+            </div>
+            <div class="field">
+              <label for="set-active-factor">Faktor auf Garmins Aktivkalorien (optional)</label>
+              <input id="set-active-factor" type="text" inputmode="decimal" autocomplete="off" placeholder="1">
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="prefs-pane" id="pane-connection" role="tabpanel" aria-labelledby="tab-connection" hidden>
+    </form>
+    <section class="prefs-pane" id="pane-data" role="tabpanel" aria-labelledby="tab-data" hidden>
       <div class="prefs-group">
-        <h3>Daten-Repository</h3>
+        <h3>Verbindung</h3>
         <p class="sub" id="prefs-conn-status"></p>
         <p class="sub" id="prefs-sync" hidden></p>
         <div class="picker-actions" id="prefs-conn-actions"></div>
@@ -1990,33 +2028,22 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
         <label class="check" id="prefs-autosync-row" hidden><input type="checkbox" id="prefs-autosync"> Morgens automatisch abrufen
           <span class="sub" id="prefs-autosync-sub">Öffnest du das Dashboard nach 8 Uhr und lief heute noch kein Abruf, startet es ihn selbst. Gilt für diesen Browser.</span></label>
       </div>
-      <div class="prefs-group">
-        <h3>Dateien</h3>
-        <p class="sub">Eine Zeile pro Datei mit Zahl der Einträge und dem ersten und letzten Datum. Fehlt eine Datei, steht darunter, wie sie entsteht.</p>
-        <ul class="rows" id="sources"></ul>
-        <details class="token-help">
-          <summary>Was bedeuten die Angaben?</summary>
-            <p>Oben steht, woher die Seite liest: aus deinem Daten-Repository auf GitHub, aus dem Ordner data/ neben dem Dashboard oder aus im Browser erzeugten Beispieldaten. Darunter eine Zeile pro Datei mit Zahl der Einträge und dem ersten und letzten Datum.</p>
-            <p><b>geladen</b>: gelesen und aktuell. <b>Tage alt</b>: Der neueste Garmin-Tag liegt 2 oder mehr Tage zurück. <b>leer</b>, <b>fehlt</b> und <b>unlesbar</b> nennen darunter die Abhilfe. <b>nicht eingerichtet</b> gilt nur für das optionale YAZIO.</p>
-            <p>Der Workflow im Daten-Repository soll die Daten täglich um 07:30 Uhr holen, während der Sommerzeit um 08:30 Uhr. GitHub startet geplante Läufe aber oft Stunden später. Wann der letzte Abruf wirklich lief, steht oben unter Daten-Repository; dort lässt er sich auch sofort starten.</p>
-            <p class="source">Quelle: garmin_daily.csv · garmin_activities.csv · hevy_sets.csv · nutrition_daily.csv · insights.json · Workflow: .github/workflows/sync.yml</p>
-        </details>
-      </div>
-      <form class="prefs-group" id="connect-form" novalidate>
-        <h3 id="connect-title">Verbinden</h3>
-        <p class="sub">Die Seite liest deine CSV-Dateien direkt aus deinem privaten Daten-Repository und speichert dort deine Einstellungen. Dafür braucht sie einen Token nur für dieses eine Repository.</p>
-        <div class="field">
-          <label for="gh-repo">Daten-Repository</label>
-          <input id="gh-repo" name="repo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="besitzer/name">
-        </div>
-        <div class="field">
-          <label for="gh-token">Fine-grained Token</label>
-          <input id="gh-token" name="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
-        </div>
-        <label class="check" for="gh-remember"><input id="gh-remember" type="checkbox" checked><span>Auf diesem Gerät merken</span><span class="sub">Ohne Haken gilt die Verbindung nur, bis du den Tab schließt.</span></label>
-        <p class="form-status" id="connect-status" role="status" aria-live="polite"></p>
-        <div class="picker-actions"><button class="primary-btn" type="submit" id="connect-submit">Verbinden</button></div>
-        <details class="token-help">
+      <details class="prefs-group prefs-fold" id="connect-box">
+        <summary><h3 id="connect-title">Verbinden</h3></summary>
+        <form class="prefs-fold-body" id="connect-form" novalidate>
+          <p class="sub">Die Seite liest deine Daten direkt aus deinem privaten Daten-Repository. Dafür braucht sie einen Token nur für dieses Repository.</p>
+          <div class="field">
+            <label for="gh-repo">Daten-Repository</label>
+            <input id="gh-repo" name="repo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="besitzer/name">
+          </div>
+          <div class="field">
+            <label for="gh-token">Fine-grained Token</label>
+            <input id="gh-token" name="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+          </div>
+          <label class="check" for="gh-remember"><input id="gh-remember" type="checkbox" checked><span>Auf diesem Gerät merken</span><span class="sub">Ohne Haken gilt die Verbindung nur, bis du den Tab schließt.</span></label>
+          <p class="form-status" id="connect-status" role="status" aria-live="polite"></p>
+          <div class="picker-actions"><button class="primary-btn" type="submit" id="connect-submit">Verbinden</button></div>
+          <details class="token-help">
           <summary>So erstellst du den Token</summary>
           <ol>
             <li>Auf GitHub <a href="https://github.com/settings/personal-access-tokens/new?name=selftopo+dashboard&amp;description=selftopo+dashboard:+read+data,+save+settings,+start+sync&amp;expires_in=366&amp;contents=write&amp;actions=write" target="_blank" rel="noopener">einen neuen Fine-grained Token anlegen</a>. Der Weg dorthin: Profilbild → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
@@ -2027,10 +2054,34 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
           </ol>
           <p class="sub">Der Token geht nur an api.github.com und bleibt in diesem Browser. Er gilt nur für dieses eine Repository. Mit Schreibrecht kann er dort Dateien ändern und mit „Actions: Read and write“ den Abruf starten, aber keine Workflows ändern und keine Secrets lesen.</p>
         </details>
-      </form>
+        </form>
+      </details>
+      <details class="prefs-group prefs-fold">
+        <summary><h3>Dateien</h3></summary>
+        <div class="prefs-fold-body">
+          <p class="sub">Was die Seite geladen hat, mit Zahl der Einträge und Zeitraum. Fehlt etwas, steht darunter, wie es entsteht.</p>
+          <ul class="rows" id="sources"></ul>
+          <p class="sub"><b>Tage alt</b>: Der neueste Garmin-Tag liegt 2 oder mehr Tage zurück. Der Abruf soll täglich um 07:30 Uhr laufen, im Sommer um 08:30 Uhr; GitHub startet ihn aber oft Stunden später.</p>
+        </div>
+      </details>
+      <details class="prefs-group prefs-fold">
+        <summary><h3>Einstellungsdatei</h3></summary>
+        <div class="prefs-fold-body">
+          <p class="sub">Ziele und Berechnung stehen in settings.json in deinem Daten-Repository. Der tägliche Abruf liest dieselbe Datei.</p>
+          <div class="picker-actions">
+            <button class="ghost-btn" type="button" id="settings-copy">Inhalt kopieren</button>
+            <span class="sub" id="settings-copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <pre class="code settings-json" id="settings-json"></pre>
+        </div>
+      </details>
     </section>
-    <section class="prefs-pane" id="pane-setup" role="tabpanel" aria-labelledby="tab-setup" hidden>
-      <p class="sub">Rund 15 Minuten, alles im Browser. Deine Daten landen in einem privaten GitHub-Repository, das nur du lesen kannst. Ein Ablauf dort holt sie jeden Morgen von Garmin und Hevy, und diese Seite liest sie direkt von GitHub. Einen Server von selftopo gibt es nicht. Du brauchst Garmin Connect und für das Krafttraining Hevy Pro.</p>
+    <section class="prefs-pane" id="pane-setup" role="tabpanel" aria-labelledby="setup-title" hidden>
+      <div class="prefs-group">
+        <button class="ghost-btn setup-back" type="button" id="setup-back">← Zurück zu Daten</button>
+        <h3 id="setup-title">Eigene Daten einrichten</h3>
+        <p class="sub">Rund 15 Minuten, alles im Browser. Deine Daten landen in einem privaten GitHub-Repository; ein Ablauf dort holt sie jeden Morgen von Garmin und Hevy. Du brauchst Garmin Connect und für das Krafttraining Hevy Pro.</p>
+      </div>
       <div class="setup-names">
         <div class="field">
           <label for="setup-owner">Dein GitHub-Benutzername</label>
@@ -2046,8 +2097,16 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     </section>
     <section class="prefs-pane" id="pane-app" role="tabpanel" aria-labelledby="tab-app" hidden>
       <div class="prefs-group">
+        <h3>Sprache</h3>
+        <p class="sub">Gilt für diesen Browser, auch für Zahlen und Datumsangaben.</p>
+        <div class="seg" role="group" aria-label="Sprache" id="lang-seg">
+          <button type="button" data-lang="de" lang="de">Deutsch</button>
+          <button type="button" data-lang="en" lang="en">English</button>
+        </div>
+      </div>
+      <div class="prefs-group">
         <h3>Als App verwenden</h3>
-        <p class="sub">Installiert öffnet sich die Seite wie eine App, ohne Browserleiste, und zeigt ohne Verbindung den zuletzt geladenen Stand. Auf dem iPhone: Teilen → Zum Home-Bildschirm.</p>
+        <p class="sub">Installiert öffnet sich selftopo ohne Browserleiste und zeigt ohne Netz den letzten Stand. Auf dem iPhone: Teilen → Zum Home-Bildschirm.</p>
         <div class="picker-actions">
           <button class="ghost-btn" type="button" data-action="install" hidden>Installieren</button>
           <button class="ghost-btn" type="button" data-action="refresh">Daten neu laden</button>
@@ -2056,31 +2115,42 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
       </div>
       <div class="prefs-group" id="push-group">
         <h3>Push-Benachrichtigungen</h3>
-        <p class="sub">An Tagen, an denen die Heute-Karte erscheint, schickt der tägliche Workflow sie als Benachrichtigung auf dieses Gerät. Auf dem iPhone nur in der installierten App (Teilen → Zum Home-Bildschirm, ab iOS 16.4).</p>
-        <div class="field push-key">
-          <label for="push-key">Öffentlicher Schlüssel</label>
-          <input id="push-key" type="text" autocomplete="off" spellcheck="false" placeholder="B…">
-          <p class="sub">Einmal erzeugen mit <code>python -m selftopo push-keys</code>. Den privaten Schlüssel als Secret <code>VAPID_PRIVATE_KEY</code> im Daten-Repository hinterlegen; der öffentliche steht danach in settings.json.</p>
-        </div>
+        <p class="sub">Schickt dir die Heute-Karte auf dieses Gerät, an den Tagen, an denen es eine gibt.</p>
         <p class="sub" id="push-status" role="status"></p>
         <div class="picker-actions">
           <button class="primary-btn" type="button" id="push-on">Auf diesem Gerät einschalten</button>
           <button class="ghost-btn" type="button" id="push-off" hidden>Ausschalten</button>
           <button class="ghost-btn" type="button" id="push-save" hidden>Speichern</button>
         </div>
+        <details class="token-help" id="push-key-box">
+          <summary>Schlüssel einrichten</summary>
+          <div class="field push-key">
+            <label for="push-key">Öffentlicher Schlüssel</label>
+            <input id="push-key" type="text" autocomplete="off" spellcheck="false" placeholder="B…">
+            <p class="sub">Einmal erzeugen mit <code>python -m selftopo push-keys</code>. Den privaten Schlüssel als Secret <code>VAPID_PRIVATE_KEY</code> im Daten-Repository hinterlegen; der öffentliche steht danach in settings.json. Auf dem iPhone geht Push nur in der installierten App, ab iOS 16.4.</p>
+          </div>
+        </details>
       </div>
       <div class="prefs-group">
         <h3>Über selftopo</h3>
         <p class="sub" id="about-version"></p>
-        <p class="sub">Open Source unter MIT-Lizenz. Deine Daten liegen nur in deinem privaten Repository und in diesem Browser; einen Server von selftopo gibt es nicht.</p>
-        <p class="sub">Kein Medizinprodukt: Die Werte sind Schätzungen von Verbrauchergeräten und Apps. Garmin Connect und YAZIO werden über inoffizielle Schnittstellen gelesen. selftopo steht in keiner Verbindung zu Garmin, Hevy oder YAZIO.</p>
+        <p class="sub">Open Source unter MIT-Lizenz, ohne eigenen Server: Deine Daten liegen nur in deinem privaten Repository und in diesem Browser.</p>
         <div class="picker-actions">
           <a class="ghost-btn" href="https://github.com/sh4rkfx/selftopo" target="_blank" rel="noopener">Projekt auf GitHub</a>
           <a class="ghost-btn" href="https://github.com/sh4rkfx/selftopo/issues" target="_blank" rel="noopener">Fehler melden</a>
           <a class="ghost-btn" href="tests.html">Testergebnisse</a>
         </div>
+        <p class="sub">Kein Medizinprodukt: Die Werte sind Schätzungen von Verbrauchergeräten und Apps. Garmin Connect und YAZIO werden über inoffizielle Schnittstellen gelesen; selftopo steht in keiner Verbindung zu Garmin, Hevy oder YAZIO.</p>
       </div>
     </section>
+  </div>
+  <div class="prefs-foot" id="prefs-foot">
+    <ul class="settings-problems" id="settings-problems" hidden></ul>
+    <div class="prefs-foot-row">
+      <span class="sub prefs-foot-note"><span id="settings-sub"></span> <span id="settings-status" role="status" aria-live="polite"></span></span>
+      <button class="primary-btn" type="button" id="settings-save" hidden>Speichern</button>
+      <a class="primary-btn" id="settings-github" target="_blank" rel="noopener" hidden>Auf GitHub speichern</a>
+    </div>
   </div>
 </dialog>
 
@@ -3252,6 +3322,38 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 "Persönliche Einstellungen": "Personal settings",
 "Sie stehen in der Datei settings.json in deinem Daten-Repository, und der tägliche Abruf liest dieselbe Datei. „Speichern“ schreibt sie direkt ins Repository, wenn der Token Schreibrecht hat; mit einem Lese-Token speicherst du auf GitHub mit „Commit changes“. Ohne Zeitzone nimmt die Seite die des Browsers, der Abruf auf GitHub aber UTC.": "They live in the file settings.json in your data repository, and the daily sync reads the same file. “Save” writes it straight to the repository when the token may write; with a read-only token you save on GitHub with “Commit changes”. Without a time zone the page uses the browser's, but the sync on GitHub uses UTC.",
 "Zeitzone": "Time zone",
+"Berechnung": "Calculation",
+"Daten": "Data",
+"Gilt für jeden Tag, auch ohne eigenes Ziel unter Aktivitäten.": "Applies every day, also without a goal of your own under Activities.",
+"Ziele je Bereich": "Goals per area",
+"Höchstens eines pro Bereich. Kacheln und Empfehlungen messen dich daran.": "At most one per area. Tiles and recommendations measure you against it.",
+"Legt fest, wann ein Tag beginnt, hier und beim täglichen Abruf.": "Sets when a day begins, here and in the daily sync.",
+"Welche Hevy-Übungen als Handkraft zählen. Mehrere Namen trennst du mit Komma.": "Which Hevy exercises count as grip strength. Separate several names with commas.",
+"Links": "Left",
+"Rechts": "Right",
+"Wie selftopo deinen Verbrauch aus Garmins Werten schätzt. Ohne Änderung gelten Garmins Werte.": "How selftopo estimates your expenditure from Garmin's values. Unchanged, Garmin's values apply.",
+"Grundlage": "Basis",
+"Garmins Ruheumsatz": "Garmin's resting kcal",
+"Verdauung": "Digestion",
+"Abgleich mit Aufnahme und Gewicht": "Check against intake and weight",
+"Zeitraum in Tagen": "Period in days",
+"Die Seite liest deine Daten direkt aus deinem privaten Daten-Repository. Dafür braucht sie einen Token nur für dieses Repository.": "The page reads your data straight from your private data repository. For that it needs a token for this repository only.",
+"Was die Seite geladen hat, mit Zahl der Einträge und Zeitraum. Fehlt etwas, steht darunter, wie es entsteht.": "What the page loaded, with the number of entries and the period. If something is missing, the line below says how it is created.",
+"<b>Tage alt</b>: Der neueste Garmin-Tag liegt 2 oder mehr Tage zurück. Der Abruf soll täglich um 07:30 Uhr laufen, im Sommer um 08:30 Uhr; GitHub startet ihn aber oft Stunden später.": "<b>days old</b>: the newest Garmin day is 2 or more days back. The sync is meant to run daily at 07:30, in summer at 08:30; GitHub often starts it hours later, though.",
+"Einstellungsdatei": "Settings file",
+"Ziele und Berechnung stehen in settings.json in deinem Daten-Repository. Der tägliche Abruf liest dieselbe Datei.": "Goals and calculation are stored in settings.json in your data repository. The daily sync reads the same file.",
+"← Zurück zu Daten": "← Back to Data",
+"Rund 15 Minuten, alles im Browser. Deine Daten landen in einem privaten GitHub-Repository; ein Ablauf dort holt sie jeden Morgen von Garmin und Hevy. Du brauchst Garmin Connect und für das Krafttraining Hevy Pro.": "About 15 minutes, all in the browser. Your data goes into a private GitHub repository; a workflow there fetches it from Garmin and Hevy every morning. You need Garmin Connect and, for strength training, Hevy Pro.",
+"Gilt für diesen Browser, auch für Zahlen und Datumsangaben.": "Applies to this browser, including numbers and dates.",
+"Installiert öffnet sich selftopo ohne Browserleiste und zeigt ohne Netz den letzten Stand. Auf dem iPhone: Teilen → Zum Home-Bildschirm.": "Installed, selftopo opens without the browser bar and shows the last state when offline. On the iPhone: Share → Add to Home Screen.",
+"Schickt dir die Heute-Karte auf dieses Gerät, an den Tagen, an denen es eine gibt.": "Sends you the Today card on this device, on the days there is one.",
+"Schlüssel einrichten": "Set up the key",
+"Einmal erzeugen mit <code>python -m selftopo push-keys</code>. Den privaten Schlüssel als Secret <code>VAPID_PRIVATE_KEY</code> im Daten-Repository hinterlegen; der öffentliche steht danach in settings.json. Auf dem iPhone geht Push nur in der installierten App, ab iOS 16.4.": "Create once with <code>python -m selftopo push-keys</code>. Store the private key as the secret <code>VAPID_PRIVATE_KEY</code> in the data repository; the public one is then kept in settings.json. On the iPhone, push only works in the installed app, from iOS 16.4.",
+"Open Source unter MIT-Lizenz, ohne eigenen Server: Deine Daten liegen nur in deinem privaten Repository und in diesem Browser.": "Open source under the MIT licence, with no server of its own: your data lives only in your private repository and in this browser.",
+"Kein Medizinprodukt: Die Werte sind Schätzungen von Verbrauchergeräten und Apps. Garmin Connect und YAZIO werden über inoffizielle Schnittstellen gelesen; selftopo steht in keiner Verbindung zu Garmin, Hevy oder YAZIO.": "Not a medical device: the values are estimates from consumer devices and apps. Garmin Connect and YAZIO are read through unofficial interfaces; selftopo is not affiliated with Garmin, Hevy or YAZIO.",
+"Bereich": "Area",
+"Nach dem Verbinden unter Berechnung die Zeitzone prüfen und unten speichern. Ohne settings.json zählt der tägliche Abruf die Tage in UTC.": "After connecting, check the time zone under Calculation and save at the bottom. Without settings.json the daily sync counts days in UTC.",
+"Zur Zeitzone": "To the time zone",
 "Schrittziel pro Tag": "Step goal per day",
 "Handkraft links (Hevy-Übung)": "Grip strength left (Hevy exercise)",
 "Handkraft rechts (Hevy-Übung)": "Grip strength right (Hevy exercise)",
@@ -3777,7 +3879,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   const DATE_LOCALE = LANG === "de" ? "de-AT" : "en-GB";
   // Semantic version of this dashboard, the same as selftopo.__version__ and the newest entry in
   // CHANGELOG.md (tests/test_versions.py keeps the three equal)
-  const APP_VERSION = "2.28.0";
+  const APP_VERSION = "2.29.0";
   // Day and month: "24.11." in German; in English "24 Nov", because "24/11" reads as a fraction
   // or, to US readers, as month/day
   const DM = LANG === "de" ? { day: "2-digit", month: "2-digit" } : { day: "numeric", month: "short" };
@@ -6385,7 +6487,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     const rawBtn = html("button", { type: "button", class: "link-btn", text: T("Rohdaten") });
     rawBtn.addEventListener("click", () => goTo("daten"));
     const prefsBtn = html("button", { type: "button", class: "link-btn", text: T("Einstellungen") });
-    prefsBtn.addEventListener("click", () => openPrefs("general"));
+    prefsBtn.addEventListener("click", () => openPrefs("goals"));
     const testsLink = html("a", { class: "link-btn", href: "tests.html", text: T("Tests") });
     $("footer").replaceChildren(html("span", { text: T("{0} · {1} bis {2}", [sourceText, ddmm(x0), dmy(x1)]) }), rawBtn, prefsBtn, helpBtn, testsLink);
     for (const area of AREAS) syncTabs(area);
@@ -6411,7 +6513,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
         node.setAttribute("role", "button");
         node.tabIndex = 0;
         node.style.cursor = "pointer";
-        const open = () => openPrefs("connection");
+        const open = () => openPrefs("data");
         node.addEventListener("click", open);
         node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
       }
@@ -6451,7 +6553,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
       ]));
       if (state.source === "github") {
         const now = html("button", { type: "button", class: "ghost-btn", text: T("Jetzt abrufen") });
-        now.addEventListener("click", () => { openPrefs("connection"); triggerSync(); });
+        now.addEventListener("click", () => { openPrefs("data"); triggerSync(); });
         parts.push(html("div", { class: "notice-actions" }, [now]));
       }
     }
@@ -6897,9 +6999,9 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     const bad = info.filter((s) => !s.found || !s.rows).length;
     put("daten", state.source === "demo"
       ? [C(() => openPrefs("setup"), T("Eigene Daten einrichten"), "alert", T("Beispieldaten"), "warn"), C("weeks", T("Wochenübersicht"), "calendar", T("{0} Tage", [fmt(M.days.length)]))]
-      : [bad || fr.stale ? C(() => openPrefs("connection"), T("Dateien in den Einstellungen"), "alert", bad ? `${bad} ${bad === 1 ? T("Quelle fehlt") : T("Quellen fehlen")}` : T("Abruf prüfen"), "warn")
-          : C(() => openPrefs("connection"), T("Dateien in den Einstellungen"), "check", T("{0} Quellen geladen", [info.length]), "good"),
-        C(() => openPrefs("connection"), T("Verbindung"), state.source === "github" ? "cloud" : "daten", state.source === "github" ? `GitHub · ${syncInfo() ? T("Abruf {0}", [whenText(syncInfo().at)]) : clockOf(state.loadedAt)}` : T("Lokal")),
+      : [bad || fr.stale ? C(() => openPrefs("data"), T("Dateien in den Einstellungen"), "alert", bad ? `${bad} ${bad === 1 ? T("Quelle fehlt") : T("Quellen fehlen")}` : T("Abruf prüfen"), "warn")
+          : C(() => openPrefs("data"), T("Dateien in den Einstellungen"), "check", T("{0} Quellen geladen", [info.length]), "good"),
+        C(() => openPrefs("data"), T("Verbindung"), state.source === "github" ? "cloud" : "daten", state.source === "github" ? `GitHub · ${syncInfo() ? T("Abruf {0}", [whenText(syncInfo().at)]) : clockOf(state.loadedAt)}` : T("Lokal")),
         C("weeks", T("Wochenübersicht"), "calendar", T("{0} Tage", [fmt(M.days.length)]))],
     info.map((s) => `${s.label} ${!s.found ? T("fehlen") : s.last != null ? T("bis {0}", [ddmm(s.last)]) : T("geladen")}`).join(", ") + T(", zusammen {0} Tage.", [fmt(M.days.length)]));
   }
@@ -9019,7 +9121,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
       $("lift-copy-status").textContent = T("Standard wiederhergestellt.");
     });
     $("lift-copy").dataset.save = "";
-    $("lift-copy").addEventListener("click", () => (state.source === "github" ? saveSettings($("lift-copy-status")) : openPrefs("general")));
+    $("lift-copy").addEventListener("click", () => (state.source === "github" ? saveSettings($("lift-copy-status")) : openPrefs("goals")));
   }
 
   // ------------------------------------------------------------------ recommendations
@@ -9322,7 +9424,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
       : T("Gerade keine Empfehlung: deine Daten lösen keine Regel aus.");
 
     const editGoals = html("button", { type: "button", class: "ghost-btn", text: goalCount ? T("Ziele bearbeiten") : T("Ziele festlegen") });
-    editGoals.addEventListener("click", () => { openPrefs("general"); $("goal-fields").scrollIntoView({ block: "start" }); });
+    editGoals.addEventListener("click", () => { openPrefs("goals"); $("goal-fields").scrollIntoView({ block: "start" }); });
     const goalViews = (R?.goals || []).filter((g) => goals[g.area]).map(goalView).filter(Boolean);
     $("reco-goals-sub").textContent = goalCount ? T("Abstand, Tempo und Prognose") : T("Noch keine Ziele");
     $("reco-goals").replaceChildren(
@@ -9373,6 +9475,9 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   // Goal rows in the settings: one per area with metric, target and an optional date
   function buildGoalFields() {
     const box = $("goal-fields");
+    box.append(html("div", { class: "goal-row goal-head", "aria-hidden": "true" }, [
+      html("span", { text: T("Bereich") }), html("span", { text: T("Kennzahl") }), html("span", { text: T("Zielwert") }), html("span", { text: T("bis (optional)") }),
+    ]));
     for (const area of Object.keys(GOAL_METRICS)) {
       const id = `goal-${area}`;
       const select = html("select", { id: `${id}-metric` }, [
@@ -9383,9 +9488,9 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
       const by = html("input", { id: `${id}-by`, type: "date" });
       box.append(html("div", { class: "goal-row" }, [
         html("span", { class: "area-name", text: GOAL_AREA_LABELS[area] }),
-        html("label", {}, [T("Kennzahl"), select]),
-        html("label", {}, [T("Zielwert"), target]),
-        html("label", {}, [T("bis (optional)"), by]),
+        html("label", {}, [html("span", { class: "lbl", text: T("Kennzahl") }), select]),
+        html("label", {}, [html("span", { class: "lbl", text: T("Zielwert") }), target]),
+        html("label", {}, [html("span", { class: "lbl", text: T("bis (optional)") }), by]),
       ]));
       select.addEventListener("change", () => syncGoalRow(area));
     }
@@ -9485,7 +9590,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
   }
   async function pushOn() {
     const key = $("push-key").value.trim();
-    if (!PUSH_KEY.test(key)) { pushStatus(T("Trage zuerst den öffentlichen Schlüssel ein (python -m selftopo push-keys).")); $("push-key").focus(); return; }
+    if (!PUSH_KEY.test(key)) { pushStatus(T("Trage zuerst den öffentlichen Schlüssel ein (python -m selftopo push-keys).")); $("push-key-box").open = true; $("push-key").focus(); return; }
     try {
       if (await Notification.requestPermission() !== "granted") { refreshPush(); return; }
       const reg = await navigator.serviceWorker.ready;
@@ -9682,7 +9787,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
         if (!result.ok) {
           if (result.readOnly) state.settingsReadOnly = true;
           updateSettingsPreview();
-          if (status !== $("settings-status")) { status.textContent = ""; openPrefs("general"); }
+          if (status !== $("settings-status")) { status.textContent = ""; openPrefs("goals"); }
           $("settings-status").textContent = result.error;
           return false;
         }
@@ -9751,6 +9856,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     ])));
     $("set-tef-info").textContent = tefInfoText(st.energy, (state.model?.rmr || []).length > 0);
     $("push-key").value = typeof st.raw?.push?.public_key === "string" ? st.raw.push.public_key : "";
+    if (!$("push-key").value) $("push-key-box").open = true;
     refreshPush();
     for (const el of document.querySelectorAll("[data-step-goal]")) el.textContent = fmt(STEP_GOAL);
     const problems = [...st.problems];
@@ -9789,7 +9895,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     $("settings-save").dataset.save = "";
     $("settings-save").addEventListener("click", () => saveSettings());
     $("settings-copy").addEventListener("click", async () => {
-      $("settings-status").textContent = (await copySettings())
+      $("settings-copy-status").textContent = (await copySettings())
         ? T("Kopiert.")
         : T("Kopieren geht hier nicht automatisch. Der Inhalt unten ist markiert, kopiere ihn mit ⌘C oder Strg+C.");
     });
@@ -10100,7 +10206,8 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     $("gh-token").value = "";
     $("gh-remember").checked = cred ? cred.remembered : true;
     setConnectStatus("");
-    openPrefs("connection", false);
+    openPrefs("data", false);
+    $("connect-box").open = true;
     ($("gh-repo").value ? $("gh-token") : $("gh-repo")).focus();
   }
   function setupConnect() {
@@ -10126,20 +10233,26 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
 
   // ------------------------------------------------------------------ settings overlay
 
-  const PANES = ["general", "connection", "setup", "app"];
+  // Tabs of the settings; the setup guide is a page of "Daten" without a tab of its own.
+  // The save bar shows under the tabs whose fields go into settings.json.
+  const PANES = ["goals", "calc", "data", "app"];
+  const SAVE_PANES = ["goals", "calc"];
   function showPane(pane, focusTab = false) {
+    const tabPane = pane === "setup" ? "data" : pane;
     for (const name of PANES) {
-      const on = name === pane, tab = $(`tab-${name}`);
-      $(`pane-${name}`).hidden = !on;
+      const on = name === tabPane, tab = $(`tab-${name}`);
+      $(`pane-${name}`).hidden = name !== pane;
       tab.setAttribute("aria-selected", String(on));
       tab.tabIndex = on ? 0 : -1;
     }
+    $("pane-setup").hidden = pane !== "setup";
+    $("prefs-foot").hidden = !SAVE_PANES.includes(pane);
     if (pane === "setup") renderSetup();
-    if (pane === "connection") renderPrefsConnection();
+    if (pane === "data") renderPrefsConnection();
     document.querySelector("#prefs .prefs-body").scrollTop = 0;
-    if (focusTab) $(`tab-${pane}`).focus();
+    if (focusTab) (pane === "setup" ? $("setup-back") : $(`tab-${pane}`)).focus();
   }
-  function openPrefs(pane = "general", focusTab = true) {
+  function openPrefs(pane = "goals", focusTab = true) {
     const dlg = $("prefs");
     if (!dlg.open) {
       fillSetupNames();
@@ -10177,6 +10290,7 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
         sync.runUrl ? html("a", { href: sync.runUrl, target: "_blank", rel: "noopener", text: T("Lauf auf GitHub") }) : "");
     }
     $("connect-title").textContent = cred ? T("Neu verbinden") : T("Verbinden");
+    if (!cred) $("connect-box").open = true;
     if (!$("gh-repo").value && cred) $("gh-repo").value = cred.repo;
     const autoPrefs = autoSyncPrefs();
     $("prefs-autosync-row").hidden = state.source !== "github";
@@ -10206,13 +10320,14 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
     $("about-version").replaceChildren(T("Version {0} · ", [APP_VERSION]), html("a", {
       href: `https://github.com/sh4rkfx/selftopo/releases/tag/v${APP_VERSION}`, target: "_blank", rel: "noopener", text: T("Was ist neu") }));
     setupLanguage();
-    for (const b of document.querySelectorAll('[data-action="settings"]')) b.addEventListener("click", () => openPrefs("general"));
+    for (const b of document.querySelectorAll('[data-action="settings"]')) b.addEventListener("click", () => openPrefs("goals"));
     $("prefs-close").addEventListener("click", closePrefs);
     $("prefs-autosync").addEventListener("change", (e) => {
       const { off, ...rest } = autoSyncPrefs();
       saveAutoSyncPrefs(e.target.checked ? rest : { ...rest, off: true });
     });
     $("prefs-help").addEventListener("click", () => { closePrefs(); openHelp(); });
+    $("setup-back").addEventListener("click", () => showPane("data", true));
     $("prefs").addEventListener("click", (e) => { if (e.target === $("prefs")) closePrefs(); });
     const tabs = PANES.map((name) => $(`tab-${name}`));
     tabs.forEach((tab, i) => {
@@ -10267,8 +10382,8 @@ footer .link-btn { background: none; border: 0; padding: 0; color: var(--ink-2);
       { id: "connect", title: T("Seite verbinden"), text: T("Repository und Token eintragen. Danach zeigt die Seite deine Daten, auf jedem Gerät, das du so verbindest."),
         actions: [[T("Verbinden"), () => openConnect(full || undefined), true]] },
       { id: "settings", title: T("Zeitzone speichern"),
-        text: T("Nach dem Verbinden unter Allgemein bei den persönlichen Einstellungen auf „Auf GitHub anlegen“ tippen und dort speichern. Ohne diese Datei zählt der tägliche Abruf die Tage in UTC."),
-        actions: [[T("Zu den persönlichen Einstellungen"), () => showPane("general")]] },
+        text: T("Nach dem Verbinden unter Berechnung die Zeitzone prüfen und unten speichern. Ohne settings.json zählt der tägliche Abruf die Tage in UTC."),
+        actions: [[T("Zur Zeitzone"), () => showPane("calc")]] },
     ];
   }
   function renderSetup() {
