@@ -6,6 +6,15 @@ wording change the patch version; within a major version, data files and setting
 compatible. The workflow in each data repository follows the tag of its major version (`v2`,
 before that `v1`).
 
+## 2.29.1 – 2026-12-12
+
+[#168](https://github.com/sh4rkfx/selftopo/pull/168)
+
+### Dashboard
+
+- The fibre chart's legend *25 and 30 g* is translated on the English page. A test now checks
+  every chart legend for its English entry.
+
 ## 2.29.0 – 2026-12-12
 
 [#166](https://github.com/sh4rkfx/selftopo/pull/166)
