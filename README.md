@@ -101,9 +101,10 @@ and remembers which steps you have done.
    the workflow. Under *Repository access* choose *Only select repositories* and your data
    repository. *Read-only* also works; then you save settings by hand on GitHub and start the
    workflow there.
-8. **Connect.** Paste repository and token under gear icon → *Connection*. Do this once on every
+8. **Connect.** Paste repository and token under gear icon → *Data* → *Connect*. Do this once on every
    device.
-9. **Time zone.** Gear icon → *General* → *Create on GitHub*, then *Commit changes*. Without
+9. **Time zone.** Gear icon → *Calculation* → *Time zone*, then *Create on GitHub* in the save bar
+   and *Commit changes*. Without
    `settings.json` the daily sync counts days in UTC.
 
 ### With Python
@@ -211,7 +212,7 @@ connected; a yellow notice says so.
 | Control | Effect |
 |---|---|
 | Range: 1 week, 4 weeks, 12 weeks, 1 year, all | Whole weeks, so weekly charts have at most one partial week at each end. 12 weeks is the default; with 1 week the time axis has a tick per day. The overview and *Notable* always show the last 7 days |
-| Gear icon | Settings: General (language, personal settings), Connection (repository, token, file status), Setup (guide), App (install, reload, help, about) |
+| Gear icon | Settings in four tabs: Goals (step goal, one goal per area), Calculation (time zone, grip strength, energy expenditure), Data (connection, files, settings file, setup guide), App (language, install, push, about). Goals and Calculation share one save bar |
 | Round chevron | Collapse or expand an area; its chips and conclusion stay visible |
 | Phone tabs | On phones an open area shows one card at a time |
 | Keys | `1`–`8` areas, `0` overview, `Z` / `Shift+Z` next or previous range, `R` reload, `?` help. In a selected chart, arrow keys move day by day (`Shift`: week by week) |
@@ -222,7 +223,7 @@ language and the findings filter are remembered in the browser.
 ### Language
 
 German and English. The page starts in German when the browser's first language is German and in
-English otherwise. Gear icon → *General* → *Language* switches it for this browser;
+English otherwise. Gear icon → *App* → *Language* switches it for this browser;
 `?lang=de` or `?lang=en` in the address does so for one visit. Numbers and dates follow the
 language.
 
@@ -278,7 +279,7 @@ the dashboard read the same file, and every key is optional.
 | `activeKcalFactor` | `1` | both | Factor (0.5–1.5) on Garmin's active kcal; set it yourself, for example after the adaptive check |
 | `adaptiveTdeeDays` | `28` | dashboard | Window (21–90 days) of the adaptive check |
 
-Edit the file under gear icon → *General* and press *Save*. With a token that has *Contents: Read
+Edit the file under gear icon → *Goals* and *Calculation* and press *Save* in the bar at the bottom. With a token that has *Contents: Read
 and write*, the dashboard commits `settings.json` to the data repository itself
 ("Dashboard: update settings (…)"), keeping changes made elsewhere in the meantime, and the next
 workflow run uses it. The same *Save* works for goals, *Mach ich*, *Later*, *Does not fit* and experiments in
@@ -344,7 +345,7 @@ Garmin's daily expenditure (`calories_total`) is resting kcal plus active kcal. 
 comes from a formula on your profile (age, sex, height, weight), not from a measurement, and can
 be off by 10 % or more for a single person. A resting metabolic rate (RMR) measured by indirect
 calorimetry, entered under Rohdaten → Befunde → *Ruheumsatz* with its 95 % and 99 % range,
-replaces it. Choose how under gear icon → *General* → *Energy expenditure*:
+replaces it. Choose how under gear icon → *Calculation* → *Energy expenditure*:
 
 | `rmrCorrectionMode` | Resting kcal per day | Expenditure |
 |---|---|---|
@@ -475,12 +476,12 @@ for a fork, `SELFTOPO_CODE_REF` (default `v2`) for another version, see below.
 
 | Symptom | Cause and fix |
 |---|---|
-| Dashboard shows sample data | Not connected, or the token expired or was revoked. The yellow notice says which; reconnect under gear icon → *Connection* |
+| Dashboard shows sample data | Not connected, or the token expired or was revoked. The yellow notice says which; reconnect under gear icon → *Data* → *Connect* |
 | `No usable Garmin tokens` | Log in again, see [Garmin login](#garmin-login) |
 | `Garmin refused the login with GARMIN_EMAIL and GARMIN_PASSWORD` | Check both secrets. If they are right, Garmin blocked the login from GitHub: use `GARMIN_TOKENS_JSON` |
 | `Your Garmin account uses two-step verification` | Use `GARMIN_TOKENS_JSON` and delete `GARMIN_PASSWORD` |
 | `YAZIO refused the login` | `python -m selftopo yazio-login` and update `YAZIO_TOKENS_JSON`, or set the YAZIO secrets for one run |
-| Days are shifted by one, sleep times are off | No time zone set: save the settings with your time zone (gear icon → *General*) |
+| Days are shifted by one, sleep times are off | No time zone set: save the settings with your time zone (gear icon → *Calculation*) |
 | A column stays empty | Garmin's field names are undocumented. Run a raw dump for an affected day and compare it with the `parse_*` functions in `selftopo/` |
 | HTTP 429 from Garmin | Too many requests. Fetched days are saved; run again after an hour |
 | Push from the workflow fails with 403 | *Settings → Actions → General → Workflow permissions → Read and write permissions* in the data repository |

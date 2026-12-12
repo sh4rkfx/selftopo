@@ -24,7 +24,7 @@ metrics and activities, Hevy sets and the relationship analysis.
 | `hevy_exercises.csv` | Muscle groups of the exercises used |
 | `nutrition_daily.csv` | Optional, from YAZIO: calories, protein, carbohydrates, fat and water per logged day |
 | `insights.json` | Result of `python -m selftopo analyze` |
-| `settings.json` | Your settings: time zone, step goal, main lifts, grip-strength exercises. Edit it in the dashboard under gear icon → *General* |
+| `settings.json` | Your settings: time zone, step goal, main lifts, grip-strength exercises. Edit it in the dashboard under gear icon → *Goals* and *Calculation* |
 
 The workflow in `.github/workflows/sync.yml` runs every morning. It checks out the public
 selftopo code at the tag `v2` (the newest 2.x release), fetches the last 30 days and commits
