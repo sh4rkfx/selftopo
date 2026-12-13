@@ -50,3 +50,15 @@ def test_service_worker_has_a_version(given):
     given(file="dashboard/sw.js")
     sw = (Path(__file__).resolve().parent.parent / "dashboard" / "sw.js").read_text(encoding="utf-8")
     assert re.search(r'const VERSION = "\d+";', sw)
+
+
+def test_every_chart_legend_has_an_english_entry(given):
+    """Each entry of a chart legend (a key mark followed by its text) has an English entry, so the
+    English page shows no German legend, such as the fibre chart's 25 and 30 g lines."""
+    start = HTML.index('<script type="application/json" id="i18n-en">')
+    english = json.loads(HTML[HTML.index(">", start) + 1:HTML.index("</script>", start)])
+    keys = re.findall(r'<span>(<i class="key-[^"]+"[^>]*></i>[^<]+)</span>', HTML[:start])
+    missing = [k for k in keys if k not in english]
+    given(legend_entries=len(keys), missing=missing)
+    assert len(keys) >= 60
+    assert missing == []
